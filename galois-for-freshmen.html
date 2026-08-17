@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>给大一学生的 Galois 理论 I —— 修订版问题序列</title>
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)'], ['$', '$']],
+    displayMath: [['\\[', '\\]']],
+    macros: {
+      Q: '{\\mathbb{Q}}',
+      R: '{\\mathbb{R}}',
+      C: '{\\mathbb{C}}',
+      Z: '{\\mathbb{Z}}',
+      Qbar: '{\\overline{\\mathbb{Q}}}',
+      dg: '{\\operatorname{deg}}',
+      Ker: '{\\operatorname{ker}}'
+    }
+  },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+<style>
+  :root{
+    --bg:#fbfaf7; --panel:#ffffff; --ink:#1c1c1e; --ink-soft:#4a4a52; --line:#e3e0d8;
+    --accent:#7c3f18; --accent-soft:#f4ece3;
+    --must:#2f6b3f; --must-bg:#e9f2ea;
+    --calc:#1f5b86; --calc-bg:#e6eff6;
+    --note:#5b5b66; --note-bg:#eeeeee;
+    --opt:#8a5a06;  --opt-bg:#fbf0da;
+    --edit:#6b3fa0; --edit-bg:#f3edfa;
+    --orig:#8a6d0b; --orig-bg:#fdf8e3;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,"Times New Roman",serif;
+    font-size:17px; line-height:1.85;
+  }
+  .wrap{max-width:840px;margin:0 auto;padding:56px 26px 120px}
+
+  header.title{border-bottom:2px solid var(--ink);padding-bottom:26px;margin-bottom:14px}
+  header.title .kicker{
+    font-family:-apple-system,"PingFang SC",sans-serif;
+    font-size:13px;letter-spacing:.18em;color:var(--accent);
+    text-transform:uppercase;margin-bottom:12px;
+  }
+  h1{font-size:33px;line-height:1.35;margin:0 0 10px;letter-spacing:.01em}
+  header.title .sub{color:var(--ink-soft);font-size:15.5px;margin:0}
+
+  .meta{
+    font-family:-apple-system,"PingFang SC",sans-serif;
+    font-size:13.5px;color:var(--ink-soft);margin:18px 0 40px;line-height:1.75;
+  }
+
+  h2{font-size:23px;margin:64px 0 6px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  h2 .num{color:var(--accent);font-family:-apple-system,sans-serif;font-size:15px;margin-right:12px;letter-spacing:.06em}
+  h3{font-size:18.5px;margin:36px 0 4px}
+  p{margin:14px 0}
+
+  .prob{
+    background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);
+    border-radius:3px;padding:18px 22px 16px;margin:26px 0;
+  }
+  .prob.note{border-left-color:#a8a8b0;background:#fafafa}
+  .prob.opt{border-left-color:#c9962c}
+  .prob.calc{border-left-color:#3d80b5}
+  .prob > .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:6px}
+  .prob .label{font-family:-apple-system,"PingFang SC",sans-serif;font-weight:700;font-size:15.5px}
+  .badge{
+    font-family:-apple-system,"PingFang SC",sans-serif;
+    font-size:11.5px;font-weight:600;letter-spacing:.06em;
+    padding:2px 8px;border-radius:20px;white-space:nowrap;
+  }
+  .b-must{color:var(--must);background:var(--must-bg)}
+  .b-calc{color:var(--calc);background:var(--calc-bg)}
+  .b-note{color:var(--note);background:var(--note-bg)}
+  .b-opt{color:var(--opt);background:var(--opt-bg)}
+  .b-orig{color:var(--orig);background:var(--orig-bg);border:1px solid #ecdfb8}
+  .stars{font-size:12.5px;color:#b08d57;letter-spacing:.12em;font-family:-apple-system,sans-serif}
+  ol.sub{margin:8px 0 4px;padding-left:26px}
+  ol.sub > li{margin:7px 0}
+
+  .hint{margin-top:10px;padding:9px 14px;background:var(--accent-soft);border-radius:3px;font-size:15.3px;color:#5a3312}
+  .hint b{font-family:-apple-system,"PingFang SC",sans-serif;font-size:13.5px;letter-spacing:.04em}
+
+  .ed{border:1px dashed #c3aade;background:var(--edit-bg);border-radius:3px;padding:14px 20px;margin:22px 0;font-size:15.4px;color:#3f2a5c}
+  .ed .tag{
+    display:inline-block;font-family:-apple-system,"PingFang SC",sans-serif;
+    font-size:11.5px;font-weight:700;letter-spacing:.1em;color:#fff;background:var(--edit);
+    padding:2px 9px;border-radius:20px;margin-right:10px;vertical-align:2px;
+  }
+  .ed p{margin:8px 0}
+  .ed p:first-of-type{display:inline}
+
+  .errata{border:1px solid #e8b4b4;background:#fdf1f1;border-radius:3px;padding:14px 20px;margin:22px 0;font-size:15.4px;color:#6d2020}
+  .errata .tag{
+    display:inline-block;font-family:-apple-system,"PingFang SC",sans-serif;
+    font-size:11.5px;font-weight:700;letter-spacing:.1em;color:#fff;background:#a33;
+    padding:2px 9px;border-radius:20px;margin-right:10px;vertical-align:2px;
+  }
+  .errata p{margin:8px 0}
+  .errata p:first-of-type{display:inline}
+
+  .legend{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:20px 24px;margin:34px 0 10px}
+  .legend h3{margin:0 0 12px;font-size:16.5px;font-family:-apple-system,"PingFang SC",sans-serif}
+  .legend ul{margin:0;padding-left:0;list-style:none}
+  .legend li{margin:9px 0;font-size:15.4px}
+  .legend .badge{margin-right:10px}
+
+  .callout{background:#fffdf5;border:1px solid #ecdfb8;border-radius:3px;padding:16px 22px;margin:24px 0;font-size:16px}
+  .callout .ttl{
+    font-family:-apple-system,"PingFang SC",sans-serif;font-weight:700;
+    font-size:14.5px;letter-spacing:.05em;color:var(--opt);display:block;margin-bottom:4px;
+  }
+
+  table.diff{width:100%;border-collapse:collapse;margin:22px 0;font-size:14.5px;font-family:-apple-system,"PingFang SC",sans-serif}
+  table.diff th,table.diff td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top;line-height:1.6}
+  table.diff th{background:#f3f1ea;font-size:13.5px;letter-spacing:.04em}
+  table.diff td.n{white-space:nowrap;color:var(--ink-soft)}
+
+  .toc{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:18px 24px;margin:34px 0 0;font-family:-apple-system,"PingFang SC",sans-serif;font-size:15px}
+  .toc h3{margin:0 0 10px;font-size:16px}
+  .toc ol{margin:0;padding-left:22px}
+  .toc li{margin:5px 0}
+  .toc a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent}
+  .toc a:hover{border-bottom-color:var(--accent);color:var(--accent)}
+
+  footer.end{margin-top:70px;padding-top:22px;border-top:1px solid var(--line);font-family:-apple-system,"PingFang SC",sans-serif;font-size:13.5px;color:var(--ink-soft);line-height:1.8}
+  mjx-container[display="true"]{margin:1.1em 0 !important}
+  @media print{ body{background:#fff} .wrap{padding:0} .prob,.ed,.legend,.callout,.toc,.errata{break-inside:avoid} }
+  @media (max-width:600px){
+    body{font-size:16px} .wrap{padding:34px 16px 80px}
+    h1{font-size:26px} h2{font-size:20px}
+    mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden}
+    table.diff{font-size:13px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="title">
+  <div class="kicker">修订版问题序列 · 平顺化难度梯度</div>
+  <h1>给大一学生的 Galois 理论 I</h1>
+  <p class="sub">面向已学完<strong>数域、多项式、线性空间与线性变换</strong>、但尚未接触抽象代数的学生</p>
+</header>
+
+<div class="meta">
+  底本：朱富海《给大一学生的 Galois 理论 I》（公众号"数林广记"）。原文公式在网页中是 MathJax 生成的 SVG，本稿已从其中<strong>完整还原</strong>，所以下面的例子、记号与式子都与原文一致（\(f(x)=x^{4}-10x^{2}+1\)、\(m_{\alpha}(x)\)、\(L_{\alpha}\)、\(F_{i}\)、\(\xi_{i}\)、\(\bar\varphi_{\alpha}\) 等等），学生可以对照阅读。<br>
+  本稿只在<em>难度梯度</em>上做了四类调整：<strong>降格</strong>超出射程的问题为注记、<strong>推后</strong>缺工具的难点、<strong>插入</strong>计算型台阶与扩张次数乘法公式、<strong>补足</strong>商空间一节的铺垫；另外<strong>订正</strong>原文三处笔误。所有改动都有紫色"编者注"或红色"订正"说明理由。
+</div>
+
+<div class="legend">
+  <h3>标签与难度约定</h3>
+  <ul>
+    <li><span class="badge b-must">必做</span>主干，只用到前置知识，应当自己写出完整论证。</li>
+    <li><span class="badge b-calc">计算</span>动手算的具体例子。目的不是练技巧，而是让抽象概念有落脚点——"学完抽象代数举不出一个例子"这个病，药在这里。</li>
+    <li><span class="badge b-note">注记</span>只读不证。结论重要，但证明手段远超前置知识，读过知道有这件事即可，<em>不要在此停留</em>。</li>
+    <li><span class="badge b-opt">选做</span>方向正确但技巧性强，想不出来完全正常，主干不依赖它。</li>
+    <li><span class="badge b-orig">原文 问题 N</span>标出它对应原文的第几个问题，便于对照。</li>
+    <li><span class="stars">★★★☆☆</span>相对难度（五档），衡量"以大一下的知识独立完成"的难度。</li>
+  </ul>
+</div>
+
+<div class="toc">
+  <h3>目录</h3>
+  <ol>
+    <li><a href="#s0">原始问题：什么是根式解</a></li>
+    <li><a href="#s1">数域的扩张与赋值映射</a></li>
+    <li><a href="#s2">代数数与超越数</a></li>
+    <li><a href="#s3">最小多项式与理想</a></li>
+    <li><a href="#s4">三道计算题（新增）</a></li>
+    <li><a href="#s5">维数与基</a></li>
+    <li><a href="#s6">除法封闭性：\(\Q[\alpha]=\Q(\alpha)\)</a></li>
+    <li><a href="#s7">扩张次数的乘法公式（新增）</a></li>
+    <li><a href="#s8">商空间，以及"域"的诞生</a></li>
+    <li><a href="#s9">线性变换与伴随矩阵</a></li>
+    <li><a href="#s10">代数数域</a></li>
+    <li><a href="#next">下一步</a></li>
+    <li><a href="#diff">附一：与原文的改动对照</a></li>
+    <li><a href="#map">附二：问题编号对照表</a></li>
+  </ol>
+</div>
+
+
+<h2 id="s0"><span class="num">§ 0</span>原始问题：什么是根式解</h2>
+
+<p>所谓<strong>方程的根式解</strong>，就是把方程的根用它的系数经过加、减、乘、除和开方表示出来。先看一个例子，把这句话说清楚。</p>
+
+<p><strong>例 1.</strong>&ensp;设
+\[ f(x)=x^{4}-10x^{2}+1 ,\]
+则 \(f(x)=0\) 的所有根为 \(\pm\sqrt2\pm\sqrt3\)。（令 \(y=x^{2}\) 得 \(y^{2}-10y+1=0\)，故 \(y=5\pm2\sqrt6=(\sqrt3\pm\sqrt2)^{2}\)。）</p>
+
+<p>由于 \(f(x)\) 的系数都是整数，对它们作加、减、乘、除只能得到有理数。要表出 \(f(x)\) 的根，首先需要 \(\sqrt2\)。对有理数和 \(\sqrt2\) 作四则运算得到</p>
+\[ \Q(\sqrt2)=\{\,a+b\sqrt2 \mid a,b\in\Q\,\} . \]
+<p>然后需要 \(\sqrt3\)。利用 \(\Q(\sqrt2)\) 中的数以及 \(\sqrt3\) 作四则运算得到</p>
+\[
+\begin{aligned}
+\Q(\sqrt2)(\sqrt3)&=\{\,e+f\sqrt3 \mid e,f\in\Q(\sqrt2)\,\}\\
+&=\{\,a+b\sqrt2+c\sqrt3+d\sqrt6 \mid a,b,c,d\in\Q\,\} .
+\end{aligned}
+\]
+<p>这时四个根全部都在里面了。从而得到数域列</p>
+\[ \Q\subseteq\Q(\sqrt2)\subseteq\Q(\sqrt2)(\sqrt3) . \]
+
+<div class="callout">
+  <span class="ttl">两句要紧的提醒（否则这个例子会被记错）</span>
+  <p><strong>一、\(\{a+b\sqrt2\}\) 这个"两项"的形状绝不是普遍的。</strong>它之所以只有两项，是因为 \(\sqrt2\) 的最小多项式 \(x^{2}-2\) 恰好是<em>二次</em>的。一般的代数数 \(\alpha\) 要用 \(n=\dg m_{\alpha}(x)\) 项：</p>
+  \[ \Q(\alpha)=\{\,c_{0}+c_{1}\alpha+\cdots+c_{n-1}\alpha^{n-1}\mid c_{i}\in\Q\,\} , \]
+  <p>这是问题 14 与问题 15 的内容。最容易犯的错是把它写成 \(\{a+b\alpha\}\)：取 \(\theta=\sqrt[3]2\)，集合 \(\{a+b\theta\}\) 连<em>乘法</em>都不封闭，因为 \(\theta\cdot\theta=\sqrt[3]4\) 不在里面（见问题 10）。而若 \(\alpha\) 是超越数，就根本没有任何有限形状，必须允许分母（见问题 4）。</p>
+  <p><strong>二、上面那两个集合等式，此刻还没有被证明。</strong>它们各自都要说清"右端对四则运算封闭"，而其中除法那一半并不显然：\(\Q(\sqrt2)\) 的情形要用
+  \[ \frac{1}{a+b\sqrt2}=\frac{a-b\sqrt2}{a^{2}-2b^{2}} , \]
+  并且要说明 \(a,b\) 不全为零时 \(a^{2}-2b^{2}\neq0\)（否则 \(\sqrt2=|a/b|\) 是有理数）。四项那个更麻烦，得同时乘上 \(\sqrt2,\sqrt3\) 的四种符号组合。</p>
+  <p>这两个等式其实是全文<em>最后</em>才证出来的定理（问题 14 + 问题 15）在 \(n=2\) 和 \(n=4\) 时的特例。作为引子先用后证是完全正常的，但要心里有数：<strong>此处只是"先看现象"，理由在 <a href="#s5">§5</a>–<a href="#s6">§6</a>。</strong></p>
+</div>
+
+<p>再复杂一点。考虑</p>
+\[ x^{12}-10x^{6}+1=0 , \]
+<p>由 \(u=x^{6}\) 仍得 \(u=5\pm2\sqrt6\)，于是 \(x^{3}=\pm\sqrt2\pm\sqrt3\)，我们就还需要对 \(\pm\sqrt2\pm\sqrt3\) 开三次根，上述数域列还要延长。</p>
+
+<p>不过，这里的数域都是在前一个数域的基础上<em>只增加一个新的数</em> \(\xi\) 得到的，而 \(\xi\) 是由前一个数域中的数开根号得到的——换句话说，对某个自然数 \(n\)，\(\xi^{n}=b\) 属于前一个数域。因此最后得到的根就是由方程的系数通过加、减、乘、除和开方得到的，也就是有根式解。把这个观察写成定义：</p>
+
+<div class="callout">
+  <span class="ttl">定义（根式可解）</span>
+  称方程 \(f(x)=0\) <strong>有根式解</strong>，如果存在一列数域
+  \[ \Q=F_{0}\subseteq F_{1}\subseteq\cdots\subseteq F_{s} \]
+  使得 \(F_{s}\) 包含 \(f(x)\) 的所有根，并且每个 \(F_{i}=F_{i-1}(\xi_{i})\)（\(i=1,2,\dots,s\)）都是由前一个数域增加一个新的数 \(\xi_{i}\) 得到，而 \(\xi_{i}\) 是某个方程
+  \[ x^{n_{i}}=b_{i},\qquad b_{i}\in F_{i-1} \]
+  的根。
+</div>
+
+<div class="errata">
+  <span class="tag">订正</span>
+  <p>原文这段把塔的长度和开方的方次都记作 \(n\)（写成 \(F_{0}\subseteq\cdots\subseteq F_{n}\) 而 \(\xi_{i}\) 满足 \(x^{n}=b_{i}\)），一个符号两个含义。而且各层的方次本来就可以不同——例 1 的延长版就是先开平方再开三次方。这里把塔长记作 \(s\)、第 \(i\) 层的方次记作 \(n_{i}\)。</p>
+</div>
+
+<p>于是<strong>原始问题</strong>是：在<em>不知道根的表达式</em>的前提下，如何判断这样一个数域列存在与否？这个问题现在还没法碰，我们得先把最基本的事情弄清楚：给定一个复数，添进 \(\Q\) 里会得到什么。</p>
+
+
+<h2 id="s1"><span class="num">§ 1</span>数域的扩张与赋值映射</h2>
+
+<div class="prob">
+  <div class="head"><span class="label">问题 2</span><span class="badge b-must">必做</span><span class="badge b-orig">原文 问题 2</span><span class="stars">★★☆☆☆</span></div>
+  <ol class="sub">
+    <li><em>（存在性，新增的一小问）</em>设 \(\{K_{\lambda}\}_{\lambda\in\Lambda}\) 是 \(\C\) 的一族子域。证明 \(\bigcap_{\lambda}K_{\lambda}\) 仍是 \(\C\) 的子域。由此说明：<strong>"包含 \(\alpha\) 的最小数域"确实存在</strong>——取所有包含 \(\alpha\) 的子域之交即可（这一族非空，因为 \(\C\) 自己就在其中）。把它记作 \(\Q(\alpha)\)。</li>
+    <li>那么 \(\Q(\alpha)\) 到底<em>是什么</em>？</li>
+  </ol>
+  <p style="margin-bottom:4px">（专业术语：\(\Q(\alpha)\) 是 \(\Q\) 的<strong>扩张</strong>，\(\Q\) 是 \(\Q(\alpha)\) 的<strong>子域</strong>。）</p>
+  <div class="hint"><b>提示&ensp;</b>(1) 只需逐条验证：交集里含 \(0,1\)；两个元素都在每个 \(K_{\lambda}\) 里，故其和、差、积、商也在每个 \(K_{\lambda}\) 里。<br>"最小"的含义是：\(\Q(\alpha)\) 包含 \(\alpha\)，而且被<em>任何</em>包含 \(\alpha\) 的数域所包含。</div>
+</div>
+
+<div class="ed">
+  <span class="tag">编者注</span>
+  <p>第 (1) 小问是新增的，因为原文（以及本稿的上一版）直接问"最小数域 \(\Q(\alpha)\) 是什么"，把这个最小者的<strong>存在性</strong>当成了现成的东西。这不是吹毛求疵：一个由"最小"刻画的对象，凭什么保证存在？把交集那一步补上，\(\Q(\alpha)\) 才是一个合法的记号，后面写 \(\varphi_{\alpha}:\Q[x]\to\Q(\alpha)\) 才有意义。</p>
+  <p>补上之后还有一个附带的好处：学生会清楚地看到 \(\Q(\alpha)\) 与 \(\Q[\alpha]\) 的分工。<strong>\(\Q(\alpha)\) 是域，这是<em>定义</em>给的，没有内容；\(\Q[\alpha]\) 是不是域，才是真问题。</strong>整个 §1 到 §6 干的事情就是把这个"凭定义存在但看不见"的 \(\Q(\alpha)\) 换成一个"看得见、能算"的具体集合。</p>
+</div>
+
+<p>比如 \(\Q(\sqrt2),\Q(\sqrt{-1})\) 是比较简单的，而 \(\Q(\sqrt[3]{2})\) 就比较麻烦一点。更一般地，数域 \(\Q(\alpha)\) 包含 \(\alpha\)，故也包含</p>
+\[ 1,\ \alpha,\ \alpha^{2},\ \cdots,\ \alpha^{n},\ \cdots \]
+<p>于是对任意 \(b_{0},b_{1},\dots,b_{n-1}\in\Q\)，</p>
+\[ b_{0}+b_{1}\alpha+\cdots+b_{n-1}\alpha^{n-1}\in\Q(\alpha) . \]
+
+<p>我们可以用多项式的观点来处理这个问题。设</p>
+\[ f(x)=b_{0}+b_{1}x+\cdots+b_{n-1}x^{n-1}\in\Q[x] , \]
+<p>则 \(f(\alpha)=b_{0}+b_{1}\alpha+\cdots+b_{n-1}\alpha^{n-1}\)。我们考虑集合</p>
+\[ \Q[\alpha]=\{\,f(\alpha)\mid f(x)\in\Q[x]\,\} . \]
+<p>自然有 \(\Q[\alpha]\subseteq\Q(\alpha)\)。</p>
+
+<p>更好的说法是引进<strong>赋值映射</strong></p>
+\[ \varphi_{\alpha}:\Q[x]\longrightarrow\Q(\alpha),\qquad \varphi_{\alpha}(f(x))=f(\alpha) . \]
+<p>这个映射有很好的性质：</p>
+\[ \varphi_{\alpha}\bigl(f(x)+g(x)\bigr)=\varphi_{\alpha}(f(x))+\varphi_{\alpha}(g(x)); \]
+\[ \varphi_{\alpha}\bigl(f(x)g(x)\bigr)=\varphi_{\alpha}(f(x))\,\varphi_{\alpha}(g(x)) . \]
+<p>\(\varphi_{\alpha}\) 的像集自然是 \(\Q[\alpha]\)。接下来的全部内容，都可以看成在追问这一个映射：<strong>它是单射吗？它是满射吗？</strong></p>
+
+<div class="prob">
+  <div class="head"><span class="label">问题 3</span><span class="badge b-must">必做</span><span class="badge b-orig">原文 问题 3(2) 的前一半</span><span class="stars">★★☆☆☆</span></div>
+  <p>\(\Q[\alpha]\) 对于加、减、乘三个运算都是封闭的。不过，\(\Q[\alpha]\) 未必对除法封闭。</p>
+  <p>（用行话来说，\(\Q[\alpha]\) 是一个<strong>环</strong>，但不一定是数域。例如整数集 \(\Z\) 和多项式集 \(F[x]\) 都是环。）</p>
+</div>
+
+<div class="ed">
+  <span class="tag">编者注</span>
+  <p>原文的问题 3(2) 是"若 \(\varphi_{\alpha}\) 不是单射，则 \(\Q[\alpha]\) 是一个数域，且 \(\Q[\alpha]=\Q(\alpha)\)"。这一步里真正难的是<strong>除法封闭</strong>，而原文给出所需工具（\(m_{\alpha}(x)\) 的不可约性 + Bezout 定理）是在<em>九个问题之后</em>、问题 12 的末尾——最硬的一步被提到了最前面。</p>
+  <p>而且原文不止一处提前使用了这个结论：问题 11 之后的正文里又写了一次"\(\Q(\alpha)=\Q[\alpha]\)"，问题 12 里也直接把 \(\Q(\alpha)\)（而非 \(\Q[\alpha]\)）写成 \(\{c_{0}+c_{1}\alpha+\cdots+c_{n-1}\alpha^{n-1}\}\)。三处断言、一处提示，且提示在最后。</p>
+  <p>这里把它拆开：现在只问环（当场可做），除法封闭推后到 <a href="#s6">§6</a> 工具齐备时再问。</p>
+</div>
+
+
+<h2 id="s2"><span class="num">§ 2</span>代数数与超越数</h2>
+
+<p>先给两类 \(\alpha\) 起名字。若对任意非零 \(f(x)\in\Q[x]\) 都有 \(f(\alpha)\neq0\)——也就是说 \(\alpha\) 不是任何有理系数多项式的根——称 \(\alpha\) 为<strong>超越数</strong>；反之则称 \(\alpha\) 为<strong>代数数</strong>。用赋值映射来说：</p>
+\[ \alpha\ \text{是超越数}\iff \varphi_{\alpha}\ \text{是单射}. \]
+
+<div class="prob">
+  <div class="head"><span class="label">问题 4</span><span class="badge b-must">必做</span><span class="badge b-orig">原文 问题 3(1)</span><span class="stars">★★☆☆☆</span></div>
+  <p>如果 \(\varphi_{\alpha}\) 是单射，则它不是满射。此时</p>
+  \[ \Q(\alpha)=\left\{\left.\frac{f(\alpha)}{g(\alpha)}\in\C \;\right|\; f(x),g(x)\in\Q[x],\ g(x)\neq0\right\}. \]
+  <div class="hint"><b>提示&ensp;</b>\(\alpha\) 超越保证了 \(g(x)\neq0\Rightarrow g(\alpha)\neq0\)，所以上式右端每个分式都真的有意义。这正是"单射"这个条件在起作用。<br>要证的是右端那个集合 \(K\) 满足问题 2 的两条：它是数域，且被任何含 \(\alpha\) 的数域包含。</div>
+  <div class="hint"><b>顺便注意一件容易被忽略的事&ensp;</b>验证 \(K\) 对<em>除法</em>封闭是全程最省力的一步：若 \(\dfrac{f(\alpha)}{g(\alpha)}\neq0\)，则 \(f(\alpha)\neq0\)，于是 \(f(x)\) 自己就有资格当分母，倒数就是 \(\dfrac{g(\alpha)}{f(\alpha)}\in K\)。加法和乘法反而要通分：
+  \[ \frac{f_{1}(\alpha)}{g_{1}(\alpha)}+\frac{f_{2}(\alpha)}{g_{2}(\alpha)}=\frac{(f_{1}g_{2}+f_{2}g_{1})(\alpha)}{(g_{1}g_{2})(\alpha)}, \]
+  这里要用到 \(\C\) 中无零因子，才能保证新分母 \(g_{1}(\alpha)g_{2}(\alpha)\neq0\)。<br>
+  这件事说明：<strong>"除法封闭"的困难从来不在 \(\Q(\alpha)\) 身上，而在于 <a href="#s6">§6</a> 要证的那句"不用分母也够"</strong>，即 \(\Q[\alpha]=\Q(\alpha)\)。</div>
+</div>
+
+<div class="prob note">
+  <div class="head"><span class="label">注记 A</span><span class="badge b-note">注记</span><span class="badge b-orig">原文 问题 4</span><span class="stars">★★★★★</span></div>
+  <p>两件"诡异"的事实，<em>不要求证明，也不建议现在尝试</em>：</p>
+  <ol class="sub">
+    <li>代数数的全体与有理数域存在一一对应，换句话说，代数数与有理数一样多。（需要集合论中的势，不在本讨论班的前置知识内。）</li>
+    <li>超越数比代数数多得多，比如 \(\pi,\mathrm{e}\) 都是超越数（Hermite 1873；Lindemann 1882）。不过，证明一个数是超越数非常困难。</li>
+  </ol>
+</div>
+
+<div class="ed">
+  <span class="tag">编者注</span>
+  <p>这两条在原文中是编号的"问题 4"，混在同一串练习里。可数性要用集合论的势，\(\pi,\mathrm{e}\) 的超越性是 Lindemann–Weierstrass 定理，都远在大一下的射程之外。它们作为<em>世界观</em>非常值得知道，作为<em>习题</em>则会让认真的学生卡死在第四步并误判自己跟不上，所以降格为注记。</p>
+</div>
+
+<p>下面全部转向代数数。超越数的情形到问题 4 已经交代完了：\(\Q(\alpha)\) 就是一个有理函数域，结构简单但和方程求根无关。</p>
+
+
+<h2 id="s3"><span class="num">§ 3</span>最小多项式与理想</h2>
+
+<p>如果 \(\alpha\) 是代数数，我们考虑</p>
+\[ I=\{\,g(x)\in\Q[x]\mid g(\alpha)=0\,\} . \]
+<p>自然 \(I\) 中有非零多项式。（用 §8 的语言，\(I\) 就是 \(\Ker\varphi_{\alpha}\)。）</p>
+
+<div class="prob">
+  <div class="head"><span class="label">问题 5</span><span class="badge b-must">必做</span><span class="badge b-orig">原文 问题 5</span><span class="stars">★☆☆☆☆</span></div>
+  <p>设 \(f(x),g(x)\in I\)，\(h(x)\in\Q[x]\)，则</p>
+  <ol class="sub">
+    <li>\(f(x)+g(x)\in I\)；</li>
+    <li>\(f(x)h(x)\in I\)。</li>
+  </ol>
+  <div class="hint"><b>留意&ensp;</b>原文特别标注"性质 (2) 尤其重要"。它比"子空间"强：子空间只要求对 \(\Q\) 中的数乘封闭，这里却对乘<em>任意多项式</em>封闭（注意 \(h(x)\) 不必属于 \(I\)）。<a href="#s8">§8</a> 里正是这一条使得商空间上可以定义乘法。</div>
+</div>
+
+<div class="prob">
+  <div class="head"><span class="label">问题 6</span><span class="badge b-must">必做</span><span class="badge b-orig">原文 问题 6</span><span class="stars">★★★☆☆</span></div>
+  <ol class="sub">
+    <li>\(I\) 中存在唯一次数最小的首一多项式 \(m_{\alpha}(x)\)，称为 \(\alpha\) 的<strong>最小多项式</strong>；</li>
+    <li>\(m_{\alpha}(x)\) 是不可约的；</li>
+    <li>\(I\) 中任何多项式都是 \(m_{\alpha}(x)\) 的倍式，且
+      \[ I=\{\,m_{\alpha}(x)h(x)\mid h(x)\in\Q[x]\,\} . \]</li>
+  </ol>
+  <div class="hint"><b>提示&ensp;</b>三条都靠带余除法。(3)：对 \(f(x)\in I\) 作 \(f=qm_{\alpha}+r\)，\(\dg r\lt\dg m_{\alpha}\)，代入 \(\alpha\) 得 \(r(\alpha)=0\)，由 \(m_{\alpha}\) 的极小性得 \(r=0\)。</div>
+</div>
+
+<p>这样的子集 \(I\) 称为多项式环 \(\Q[x]\) 的一个<strong>理想</strong>。这不是一个需要背的新定义，而是我们刚刚<em>造出来</em>的东西的名字。类似的例子我们其实早就遇到过：</p>
+
+<div class="prob">
+  <div class="head"><span class="label">问题 7</span><span class="badge b-must">必做</span><span class="badge b-orig">原文 问题 7</span><span class="stars">★★☆☆☆</span></div>
+  <p>设 \(F\) 为数域，\(f(x),g(x)\in F[x]\) 不全为零，令</p>
+  \[ I=\{\,u(x)f(x)+v(x)g(x)\mid u(x),v(x)\in F[x]\,\} , \]
+  <p>则 \(I\) 中唯一的次数最小的首一多项式就是 \(\bigl(f(x),g(x)\bigr)\)，即 \(f\) 与 \(g\) 的最大公因式。</p>
+  <div class="hint"><b>留意&ensp;</b>这就是 Bezout 定理的理想版本：\((f,g)\) 落在 \(I\) 里，意味着它能写成 \(uf+vg\)。<a href="#s6">§6</a> 会直接用到它。</div>
+</div>
+
+<div class="prob opt">
+  <div class="head"><span class="label">问题 8</span><span class="badge b-opt">选做</span><span class="badge b-orig">原文 问题 8</span><span class="stars">★★★☆☆</span></div>
+  <p>试求整数环 \(\Z\) 与多项式环 \(F[x]\) 的<em>所有</em>理想。</p>
+  <div class="hint"><b>提示&ensp;</b>都是"取次数（绝对值）最小的非零元"，手法与问题 6(3) 完全相同。做完这题，你就证明了 \(\Z\) 和 \(F[x]\) 是主理想环。原文把它标为"好事者"可做，这个定位是合适的。</div>
+</div>
+
+
+<h2 id="s4"><span class="num">§ 4</span>三道计算题（新增）</h2>
+
+<div class="ed">
+  <span class="tag">编者注</span>
+  <p>原文从例 1 之后到最后，几乎全是结构性的问题，没有一处需要动手算。但"学完抽象代数却举不出一个群的例子"这个毛病，解药恰恰是计算量：概念必须先在具体对象上被摸过一遍。这一节是新增的，三道题都不难，但每一道都在为后面某个抽象步骤提供实感。第一道更是补一个真正的缺口：原文在例 1 里<em>默默用掉了</em>它却没有证。</p>
+</div>
+
+<div class="prob calc">
+  <div class="head"><span class="label">问题 9</span><span class="badge b-calc">计算</span><span class="stars">★★☆☆☆</span></div>
+  <p>回到例 1。原文把数域列写成</p>
+  \[ \Q\subseteq\Q(\sqrt2)\subseteq\Q(\sqrt2+\sqrt3), \]
+  <p>也就是说它用了</p>
+  \[ \Q(\sqrt2)(\sqrt3)=\Q(\sqrt2+\sqrt3) . \]
+  <p>请证明这个等式。</p>
+  <div class="hint"><b>提示&ensp;</b>"\(\supseteq\)"是显然的。"\(\subseteq\)"要从 \(\beta=\sqrt2+\sqrt3\) 把 \(\sqrt2\) 单独造出来：算 \(\beta^{3}\)。会得到 \(\beta^{3}=11\sqrt2+9\sqrt3\)，于是
+  \[ \beta^{3}-9\beta=2\sqrt2 \quad\Longrightarrow\quad \sqrt2=\frac{\beta^{3}-9\beta}{2},\quad \sqrt3=\beta-\sqrt2 . \]
+  顺便：\(\beta\) 的最小多项式就是例 1 的 \(x^{4}-10x^{2}+1\)，所以 \(\dim_{\Q}\Q(\beta)=4\)——这个数字在 <a href="#s7">§7</a> 还会再遇见一次。</div>
+</div>
+
+<div class="prob calc">
+  <div class="head"><span class="label">问题 10</span><span class="badge b-calc">计算</span><span class="stars">★☆☆☆☆</span></div>
+  <p>原文说"\(\Q(\sqrt[3]{2})\) 就比较麻烦一点"。把它算清楚：令 \(\theta=\sqrt[3]{2}\)，求 \(\theta\) 的最小多项式，并说明</p>
+  \[ \Q[\theta]=\{\,a+b\theta+c\theta^{2}\mid a,b,c\in\Q\,\} . \]
+  <p>再验证一件事：把项数从三减到二就不行了——集合 \(\{\,a+b\theta\mid a,b\in\Q\,\}\) 连乘法都不封闭。</p>
+  <div class="hint"><b>提示&ensp;</b>最小多项式是 \(x^{3}-2\)，不可约性用 \(p=2\) 的 Eisenstein 判别法（或直接说它在 \(\Q\) 中无根且次数为 3）。集合等式的"\(\subseteq\)"用带余除法：任意 \(f(x)\) 写成 \(f=q\cdot(x^{3}-2)+r\)，\(\dg r\le2\)。<br>最后一问只要算 \(\theta\cdot\theta=\theta^{2}=\sqrt[3]4\)，再说明 \(\sqrt[3]4\neq a+b\sqrt[3]2\)——否则 \(1,\theta,\theta^{2}\) 就在 \(\Q\) 上线性相关，与 \(\dg m_{\theta}=3\) 矛盾。<br><em>这一问是专门用来防止把例 1 的 \(\{a+b\sqrt2\}\) 过度推广的。</em></div>
+</div>
+
+<div class="prob calc">
+  <div class="head"><span class="label">问题 11</span><span class="badge b-calc">计算</span><span class="stars">★★☆☆☆</span></div>
+  <p>接上题，把 \(\dfrac{1}{1+\theta}\) 写成 \(a+b\theta+c\theta^{2}\)（\(a,b,c\in\Q\)）的形式，用两种办法：</p>
+  <ol class="sub">
+    <li>待定系数：把 \((1+\theta)(a+b\theta+c\theta^{2})\) 展开，用 \(\theta^{3}=2\) 化简，与 \(1\) 比较系数；</li>
+    <li>Bezout：对 \(f(x)=1+x\) 与 \(m_{\theta}(x)=x^{3}-2\) 用问题 7。</li>
+  </ol>
+  <div class="hint"><b>答案&ensp;</b>\(\dfrac{1}{1+\theta}=\dfrac{1-\theta+\theta^{2}}{3}\)。第二种办法的关键一步是恒等式
+  \[ (1+x)(x^{2}-x+1)-(x^{3}-2)=3 , \]
+  在 \(x=\theta\) 处它就变成 \((1+\theta)(\theta^{2}-\theta+1)=3\)。<br>
+  这道题是整个 §6 的缩影：<em>"不可约 \(\Rightarrow\) 互素 \(\Rightarrow\) Bezout \(\Rightarrow\) 求出逆元"</em>。先在这里算一遍，到 §6 就只是把 \(1+\theta\) 换成一般的 \(f(\alpha)\) 而已。这也正是原文在问题 12 末尾那句提示（"利用 \(m_{\alpha}(x)\) 的不可约性和 Bezout 定理"）的具体版本。</div>
+</div>
+
+
+<h2 id="s5"><span class="num">§ 5</span>维数与基</h2>
+
+<p>我们换一个观点来看待数域 \(\Q(\alpha)\)。很容易验证：</p>
+
+<div class="prob">
+  <div class="head"><span class="label">问题 12</span><span class="badge b-must">必做</span><span class="badge b-orig">原文 问题 9、10</span><span class="stars">★☆☆☆☆</span></div>
+  <ol class="sub">
+    <li>\(\Q(\alpha)\) 是 \(\Q\) 上的线性空间。</li>
+    <li>更一般地，设 \(F\subseteq E\) 都是数域，则 \(E\) 可以看作 \(F\) 上的线性空间。记
+      \[ [E:F]:=\dim_{F}E , \]
+      称为扩张 \(E/F\) 的<strong>次数</strong>。</li>
+  </ol>
+  <div class="hint"><b>留意&ensp;</b>验证几乎是平凡的——加法就是 \(E\) 的加法，数乘就是 \(E\) 的乘法限制在 \(F\times E\) 上。但按原文的说法，这个"几乎平凡"的观察<em>"是尺规作图问题的关键点，也是方程根式解的问题的出发点"</em>：它把域的问题变成了可以数维数的问题。</div>
+</div>
+
+<div class="prob">
+  <div class="head"><span class="label">问题 13</span><span class="badge b-must">必做</span><span class="badge b-orig">原文 问题 11(1)</span><span class="stars">★★☆☆☆</span></div>
+  <p>\(\dim_{\Q}\Q(\alpha)=\infty\) 当且仅当 \(\alpha\) 是超越数。</p>
+  <div class="hint"><b>提示&ensp;</b>\(\alpha\) 超越 \(\iff\) \(1,\alpha,\alpha^{2},\dots\) 中任意有限多个都线性无关。</div>
+</div>
+
+<div class="prob note">
+  <div class="head"><span class="label">注记 B</span><span class="badge b-note">注记</span><span class="badge b-orig">原文 问题 11(2)</span><span class="stars">★★★★☆</span></div>
+  <p>设 \(\alpha,\beta\) 都是超越数，则 \(\Q(\alpha)\) 与 \(\Q(\beta)\) 这两个数域没有本质区别，也就是说存在一一对应 \(\varphi:\Q(\alpha)\to\Q(\beta)\) 使得对任意 \(a,b\in\Q(\alpha)\) 有</p>
+  \[ \varphi(a+b)=\varphi(a)+\varphi(b);\qquad \varphi(ab)=\varphi(a)\varphi(b) . \]
+  <p>这样的 \(\varphi\) 叫<strong>同构</strong>。（把 \(f(\alpha)/g(\alpha)\) 映到 \(f(\beta)/g(\beta)\) 即可，但要验证它定义得好。）</p>
+</div>
+
+<div class="ed">
+  <span class="tag">编者注</span>
+  <p>原文把这一条与前一条并列为同一个问题的 (1)(2)。但它是全文<em>第一次</em>真正使用"同构"这个概念，而且用在超越扩张上——一个后面完全不再需要的对象。这里降为注记，只给"同构"一个初次露面的机会；真正要认真对待的同构在 <a href="#s8">§8</a>（问题 19），那里的对象是我们关心的代数扩张。</p>
+</div>
+
+<p>当 \(\alpha\) 是代数数时，内容就丰富多了。此时 \(\dim_{\Q}\Q(\alpha)\lt\infty\)，且 \(\Q(\alpha)=\Q[\alpha]\)（这一点见 <a href="#s6">§6</a>），也就是说 \(\Q[\alpha]\) 是由</p>
+\[ 1,\ \alpha,\ \cdots,\ \alpha^{n},\ \cdots \]
+<p>生成的。于是我们需要找出上述向量组在 \(\Q\) 上的极大线性无关组。设 \(\alpha\) 的最小多项式为</p>
+\[ m_{\alpha}(x)=x^{n}+a_{n-1}x^{n-1}+\cdots+a_{0} , \]
+<p>于是</p>
+\[ m_{\alpha}(\alpha)=\alpha^{n}+a_{n-1}\alpha^{n-1}+\cdots+a_{0}=0 , \]
+<p>这说明 \(\alpha^{n}\) 已经被前面的向量表出了。这意味着：</p>
+
+<div class="errata">
+  <span class="tag">订正</span>
+  <p>原文此处作"\(\dim_{\Q}\Q(\alpha)\lt n\)"。但在这一句里 \(n\) 还没有定义（\(n=\dg m_{\alpha}(x)\) 要到下面才引进），而且真正的结论是 \(\dim_{\Q}\Q(\alpha)=n\)，并非小于 \(n\)。应作 \(\lt\infty\)，这也正是它要从问题 13 承接下来的内容。</p>
+</div>
+
+<div class="prob">
+  <div class="head"><span class="label">问题 14</span><span class="badge b-must">必做</span><span class="badge b-orig">原文 问题 12</span><span class="stars">★★★☆☆</span></div>
+  <ol class="sub">
+    <li>\(1,\alpha,\cdots,\alpha^{n}\) 在有理数域上线性相关；</li>
+    <li>\(1,\alpha,\cdots,\alpha^{n-1}\) 在有理数域上线性无关；</li>
+    <li>因此
+      \[ \dim_{\Q}\Q[\alpha]=\dg m_{\alpha}(x)=n , \]
+      且
+      \[ \Q[\alpha]=\{\,c_{0}+c_{1}\alpha+\cdots+c_{n-1}\alpha^{n-1}\mid c_{i}\in\Q\,\} . \]</li>
+  </ol>
+  <div class="hint"><b>提示&ensp;</b>(2) 用 \(m_{\alpha}(x)\) 的极小性。(3) 的"\(\subseteq\)"要用带余除法：对任意 \(f(x)\in\Q[x]\) 写 \(f=qm_{\alpha}+r\)，\(\dg r\lt n\)，则 \(f(\alpha)=r(\alpha)\)。<br>先在 \(\alpha=\sqrt[3]2\)、\(n=3\) 的情形对照问题 10 看一遍。</div>
+  <div class="hint"><b>与原文的差别&ensp;</b>原文这里写的是 \(\Q(\alpha)=\{c_{0}+\cdots+c_{n-1}\alpha^{n-1}\}\)。但此刻我们还只知道左边是 \(\Q[\alpha]\)；\(\Q[\alpha]=\Q(\alpha)\) 要等到下一节证完除法封闭才成立。所以这里一律写 \(\Q[\alpha]\)。</div>
+</div>
+
+
+<h2 id="s6"><span class="num">§ 6</span>除法封闭性：\(\Q[\alpha]=\Q(\alpha)\)</h2>
+
+<p>问题 14(3) 右端的集合自然是在加、减、乘三种运算下封闭的（验证乘法的时候需要带余除法）。剩下唯一的问题是除法。这是原文问题 3(2) 里被推后的那一半，现在工具齐了。</p>
+
+<div class="prob">
+  <div class="head"><span class="label">问题 15</span><span class="badge b-must">必做</span><span class="badge b-orig">原文 问题 3(2) 的后一半</span><span class="stars">★★★☆☆</span></div>
+  <p>设 \(\alpha\) 是代数数。则 \(\Q[\alpha]\) 对除法封闭，因而</p>
+  \[ \Q[\alpha]=\Q(\alpha),\qquad \dim_{\Q}\Q(\alpha)=\dg m_{\alpha}(x)=n . \]
+  <div class="hint"><b>提示（路线一，Bezout）&ensp;</b>这正是原文给出的提示。设 \(0\neq\beta=f(\alpha)\in\Q[\alpha]\)。由 \(\beta\neq0\) 知 \(m_{\alpha}(x)\nmid f(x)\)；由 \(m_{\alpha}(x)\) <em>不可约</em>得 \(\bigl(f(x),m_{\alpha}(x)\bigr)=1\)，于是由问题 7 存在 \(u(x),v(x)\in\Q[x]\) 使
+  \[ u(x)f(x)+v(x)m_{\alpha}(x)=1 . \]
+  在 \(x=\alpha\) 处代入即得 \(u(\alpha)\beta=1\)，故 \(\beta^{-1}=u(\alpha)\in\Q[\alpha]\)。<br>
+  这就是问题 11(2) 那一步的一般化。</div>
+  <div class="hint"><b>提示（路线二，纯线性代数）&ensp;</b>固定 \(0\neq\beta\in\Q[\alpha]\)，考虑 \(\Q\)-线性映射
+  \[ L_{\beta}:\Q[\alpha]\to\Q[\alpha],\qquad L_{\beta}(\gamma)=\beta\gamma . \]
+  由 \(\Q[\alpha]\subseteq\C\) 中无零因子，\(L_{\beta}\) 是单射；而 \(\Q[\alpha]\) 是<em>有限维</em>的（问题 14），有限维空间上单射的线性变换必是满射。于是 \(1\) 在像里，即存在 \(\gamma\) 使 \(\beta\gamma=1\)。</div>
+</div>
+
+<div class="ed">
+  <span class="tag">编者注</span>
+  <p>路线二是新加的。它值得单独写出来，有三个理由：一是它<em>只</em>用"有限维空间上单射等价于满射"这一条，是学生刚学过、印象最深的定理；二是它解释了为什么"有限维"是整件事的枢纽；三是它引进的映射 \(L_{\beta}\) 正是原文 <a href="#s9">§9</a> 的主角 \(L_{\alpha}\)，提前见一面可以减轻后面的突然感。</p>
+</div>
+
+
+<h2 id="s7"><span class="num">§ 7</span>扩张次数的乘法公式（新增）</h2>
+
+<div class="ed">
+  <span class="tag">编者注</span>
+  <p>原文没有把这条公式列为问题，只在问题 10 处点了一句"这是尺规作图问题的关键点"。但它是由问题 12 最自然地推出的下一级台阶，而且第二部分讲根式塔时必然要用（塔的每一层升多少次，全靠它累乘），问题 23 也依赖它。补上之后梯度明显平顺。</p>
+</div>
+
+<div class="prob">
+  <div class="head"><span class="label">问题 16</span><span class="badge b-must">必做</span><span class="stars">★★★☆☆</span></div>
+  <p>设 \(F\subseteq E\subseteq K\) 都是数域，且 \([E:F]=m\)、\([K:E]=\ell\) 都有限。则</p>
+  \[ [K:F]=[K:E]\cdot[E:F]=\ell m . \]
+  <div class="hint"><b>提示&ensp;</b>取 \(E\) 作为 \(F\)-空间的基 \(u_{1},\dots,u_{m}\)，取 \(K\) 作为 \(E\)-空间的基 \(v_{1},\dots,v_{\ell}\)，证明那 \(\ell m\) 个乘积 \(u_{i}v_{j}\) 是 \(K\) 作为 \(F\)-空间的一组基。这是一道纯粹的线性空间习题，唯一的技巧是把求和分组。</div>
+</div>
+
+<div class="prob calc">
+  <div class="head"><span class="label">问题 17</span><span class="badge b-calc">计算</span><span class="stars">★★☆☆☆</span></div>
+  <p>回到例 1 的数域列 \(\Q\subseteq\Q(\sqrt2)\subseteq\Q(\sqrt2)(\sqrt3)\)。</p>
+  <ol class="sub">
+    <li>说明 \([\Q(\sqrt2):\Q]=2\)、\(\bigl[\Q(\sqrt2)(\sqrt3):\Q(\sqrt2)\bigr]=2\)，从而 \(\bigl[\Q(\sqrt2)(\sqrt3):\Q\bigr]=4\)；</li>
+    <li>与问题 9 的结论 \(\dim_{\Q}\Q(\sqrt2+\sqrt3)=4\) 比较，再一次得到 \(\Q(\sqrt2)(\sqrt3)=\Q(\sqrt2+\sqrt3)\)——这回是靠数维数，不用算 \(\beta^{3}\)；</li>
+    <li>顺便验证例 1 给出的那组基：\(1,\sqrt2,\sqrt3,\sqrt6\) 恰好是 \(2\times2=4\) 个乘积 \(u_{i}v_{j}\)。</li>
+  </ol>
+  <div class="hint"><b>留意&ensp;</b>根式塔的每一层次数都是 \(n_{i}\) 的因子，所以整个塔的次数是一串因子之积。第二部分判别根式可解性时，"次数只允许是哪些数"正是最初的线索。</div>
+</div>
+
+
+<h2 id="s8"><span class="num">§ 8</span>商空间，以及"域"的诞生</h2>
+
+<p>我们可以换一个观点来解释前文提到的赋值映射</p>
+\[ \varphi_{\alpha}:\Q[x]\longrightarrow\Q(\alpha),\qquad \varphi_{\alpha}(f(x))=f(\alpha) . \]
+<p>把 \(\Q[x],\Q(\alpha)\) 都看作 \(\Q\) 上的线性空间，则 \(\varphi_{\alpha}\) 是两者之间的线性映射（保持加法和数乘）。这个映射的核为</p>
+\[ \Ker\varphi_{\alpha}=\{\,g(x)\in\Q[x]\mid g(\alpha)=0\,\}=I=\{\,m_{\alpha}(x)h(x)\mid h(x)\in\Q[x]\,\} . \]
+<p>于是有商空间 \(\Q[x]/\Ker\varphi_{\alpha}\) 及商映射</p>
+\[ \bar\varphi_{\alpha}:\ \Q[x]/\Ker\varphi_{\alpha}\longrightarrow\Q(\alpha) . \]
+<p>这个商映射是一个单射；当 \(\alpha\) 是代数数时（由问题 15）它也是满射。于是：</p>
+
+<div class="prob">
+  <div class="head"><span class="label">问题 18</span><span class="badge b-must">必做</span><span class="stars">★★★☆☆</span></div>
+  <ol class="sub">
+    <li>\(\bar\varphi_{\alpha}\) 是线性空间的同构，故 \(\dim_{\Q}\bigl(\Q[x]/\Ker\varphi_{\alpha}\bigr)=n\)，且
+      \[ \bar1,\ \bar x,\ \overline{x^{2}},\ \dots,\ \overline{x^{n-1}} \]
+      是它的一组基（这里 \(\bar f\) 表示陪集 \(f+\Ker\varphi_{\alpha}\)）。</li>
+    <li>\(\bar\varphi_{\alpha}\) 还保持乘法。</li>
+  </ol>
+</div>
+
+<div class="callout">
+  <span class="ttl">这一步为什么值得慢下来</span>
+  <p>商空间 \(\Q[x]/\Ker\varphi_{\alpha}\) 作为<em>线性空间</em>是学过的东西。但我们现在要在它上面谈<strong>乘法</strong>，即定义</p>
+  \[ \bar f\cdot\bar g:=\overline{fg} . \]
+  <p>这需要检验它<em>定义得好</em>：若 \(\bar f=\bar{f'}\)、\(\bar g=\bar{g'}\)，是否 \(\overline{fg}=\overline{f'g'}\)？把 \(f'=f+hm_{\alpha}\)、\(g'=g+km_{\alpha}\) 代进去展开，会看到多出来的项全都带因子 \(m_{\alpha}(x)\)——<em>这正是因为 \(I\) 对乘任意多项式封闭</em>，也就是问题 5(2) 那条被原文标为"尤其重要"的性质。如果 \(I\) 只是个子空间而不是理想，这个乘法就无法定义。</p>
+  <p>（原文走的是另一条路：既然 \(\bar\varphi_{\alpha}\) 已经是双射，就把 \(\Q(\alpha)\) 的加、减、乘、除运算<em>沿着这个双射搬</em>到商空间上。两条路都对，原文那条还回避了验证，但第一条能让你看见理想这个概念是为什么被造出来的。）</p>
+  <p>无论走哪条路，结论是同一件事，而且是本文最重要的观念转折：<strong>\(\Q[x]/\Ker\varphi_{\alpha}\) 本身就有了加减乘除，它是一个"域"，尽管它的元素不是复数，而是一堆多项式的陪集。</strong>从此"域"不再只意味着 \(\C\) 的子集——这就是从<em>数</em>域走向<em>抽象</em>域的一步。</p>
+</div>
+
+<div class="ed">
+  <span class="tag">编者注</span>
+  <p>原文这里只有一句"商空间 \(\Q[x]/\Ker\varphi_{\alpha}\) 也具有了数域的特性，这就是更一般的域"。这是全文唯一一次真正的抽象化跃迁，也是学生最容易掉队的地方：一方面商空间本身多数人是刚学完、并不熟练，另一方面把乘法搬上去这件事隐含了"核是理想而不只是子空间"这个要点。上面的方框把两条路都摆出来，并明确指回问题 5(2)。</p>
+</div>
+
+<p>其中 \(m_{\alpha}(x)\) 是 \(\alpha\) 的最小多项式。当 \(\alpha\) 不是有理数时，\(m_{\alpha}(x)\) 的次数大于 \(1\)，从而 \(m_{\alpha}(x)\) 还有其他根 \(\alpha_{2},\cdots,\alpha_{n}\)。于是我们可以得到不同的数域 \(\Q(\alpha_{2}),\cdots,\Q(\alpha_{n})\)。利用前文的观点，我们有：</p>
+
+<div class="prob">
+  <div class="head"><span class="label">问题 19</span><span class="badge b-must">必做</span><span class="badge b-orig">原文 问题 13</span><span class="stars">★★★☆☆</span></div>
+  <p>这些数域都与商空间 \(\Q[x]/\Ker\varphi_{\alpha}\) 同构，从而它们彼此同构：</p>
+  \[ \Q(\alpha_{1})\;\cong\;\Q[x]/\Ker\varphi_{\alpha}\;\cong\;\Q(\alpha_{i})\qquad(i=1,2,\dots,n),\quad \alpha_{1}=\alpha . \]
+  <div class="hint"><b>提示&ensp;</b>每个 \(\alpha_{i}\) 的最小多项式都是同一个 \(m_{\alpha}(x)\)（因为 \(m_{\alpha}\) 不可约），所以对每个 \(i\) 重复问题 18 即可。中间那个商空间不依赖于 \(i\)，它是把这些域粘起来的枢纽。（诸 \(\alpha_{i}\) 互不相同，因为 \(\bigl(m_{\alpha},m_{\alpha}'\bigr)=1\)。）</div>
+  <div class="hint"><b>务必看的例子&ensp;</b>取 \(m_{\alpha}(x)=x^{3}-2\)，三根为 \(\sqrt[3]2,\ \omega\sqrt[3]2,\ \omega^{2}\sqrt[3]2\)（\(\omega=\mathrm{e}^{2\pi\mathrm{i}/3}\)）。于是
+  \[ \Q(\sqrt[3]2)\;\cong\;\Q(\omega\sqrt[3]2)\;\cong\;\Q(\omega^{2}\sqrt[3]2), \]
+  但 \(\Q(\sqrt[3]2)\subset\R\)，后两个都不含在 \(\R\) 里，三者作为 \(\C\) 的子集互不相同。<em>同构不等于相等</em>——这句话务必在这个例子上体会一次。</div>
+</div>
+
+<p>这个观点有一点抽象，不过非常有用，因为它让我们更清楚地看到了不同数域之间的关系，这在探索方程根式解的过程中非常有用。<strong>把这些互不相同却彼此同构的域来回搬动的那些同构，就是 Galois 理论里"对称性"的来源；它们全体构成一个群。</strong>第二部分从这里开始。</p>
+
+
+<h2 id="s9"><span class="num">§ 9</span>线性变换与伴随矩阵</h2>
+
+<p>我们终于来到最重要的环节了。考虑 \(\Q(\alpha)\) 上的变换</p>
+\[ L_{\alpha}:\Q(\alpha)\longrightarrow\Q(\alpha),\qquad L_{\alpha}(\beta)=\alpha\beta \]
+<p>——"乘以 \(\alpha\)"。它在 §6 的路线二里已经出现过。很容易验证：</p>
+
+<div class="prob">
+  <div class="head"><span class="label">问题 20</span><span class="badge b-must">必做</span><span class="badge b-orig">原文 问题 14</span><span class="stars">★★★☆☆</span></div>
+  <ol class="sub">
+    <li>\(L_{\alpha}\) 是 \(\Q(\alpha)\) 上的（\(\Q\)-）线性变换；</li>
+    <li>\(L_{\alpha}\) 在基 \(1,\alpha,\cdots,\alpha^{n-1}\) 下的矩阵为
+      \[ A=\begin{pmatrix}
+      0&0&\cdots&0&-a_{0}\\
+      1&0&\cdots&0&-a_{1}\\
+      0&1&\cdots&0&-a_{2}\\
+      \vdots&\vdots&\ddots&\vdots&\vdots\\
+      0&0&\cdots&1&-a_{n-1}
+      \end{pmatrix};\]</li>
+    <li>\(A\) 的特征多项式为
+      \[ |xI_{n}-A|=\begin{vmatrix}
+      x&0&\cdots&0&a_{0}\\
+      -1&x&\cdots&0&a_{1}\\
+      0&-1&\cdots&0&a_{2}\\
+      \vdots&\vdots&\ddots&\vdots&\vdots\\
+      0&0&\cdots&-1&x+a_{n-1}
+      \end{vmatrix}
+      =x^{n}+a_{n-1}x^{n-1}+\cdots+a_{0} , \]
+      这恰好是 \(\alpha\) 的最小多项式 \(m_{\alpha}(x)\)。</li>
+  </ol>
+  <div class="hint"><b>提示&ensp;</b>(2)：\(L_{\alpha}(\alpha^{i})=\alpha^{i+1}\)（\(i\lt n-1\)），而最后一列来自 \(L_{\alpha}(\alpha^{n-1})=\alpha^{n}=-a_{0}-a_{1}\alpha-\cdots-a_{n-1}\alpha^{n-1}\)。(3)：按第一行展开并对 \(n\) 归纳。<br>请务必在 \(m_{\alpha}(x)=x^{3}-2\) 上把 \(A\) 写出来，再验证 \(|xI_{3}-A|=x^{3}-2\)。</div>
+</div>
+
+<div class="errata">
+  <span class="tag">订正</span>
+  <p>原文行列式的右下角写作 \(x+a_{k-1}\)，其中的 \(k\) 未出现过，应为 \(x+a_{n-1}\)。</p>
+</div>
+
+<div class="callout">
+  <span class="ttl">这就是这一路走来的报酬</span>
+  <p>用原文的话：这个问题"把数域、多项式、行列式、矩阵、线性空间、线性变换都用到了"——大一下学的全部东西在这里汇成一个结论。而且它给出了一个此前完全看不出来的事实：一个数的"最小多项式"（多项式论的概念）和一个矩阵的"特征多项式"（线性代数的概念），在这里是同一个东西。</p>
+</div>
+
+<div class="prob">
+  <div class="head"><span class="label">问题 21</span><span class="badge b-must">必做</span><span class="stars">★★★☆☆</span></div>
+  <p>把问题 20 推广到任意有限扩张。设 \(K\) 是数域且 \([K:\Q]=N\lt\infty\)，取 \(\beta\in K\)，令 \(L_{\beta}(\gamma)=\beta\gamma\)。</p>
+  <ol class="sub">
+    <li>\(L_{\beta}\) 是 \(K\) 上的 \(\Q\)-线性变换；</li>
+    <li>设 \(F_{\beta}(x)=|xI_{N}-A_{\beta}|\) 为 \(L_{\beta}\) 的特征多项式（\(A_{\beta}\) 为任一基下的矩阵），则 \(F_{\beta}(x)\) 是 \(N\) 次首一有理系数多项式，且
+      \[ F_{\beta}(\beta)=0 . \]</li>
+  </ol>
+  <div class="hint"><b>提示&ensp;</b>关键是对任意 \(f(x)\in\Q[x]\) 有 \(f(L_{\beta})=L_{f(\beta)}\)（先对 \(f=x^{k}\) 验证）。由 Cayley–Hamilton 定理 \(F_{\beta}(L_{\beta})=0\)，即 \(L_{F_{\beta}(\beta)}=0\)；把这个零变换作用在 \(1\in K\) 上就得到 \(F_{\beta}(\beta)=0\)。</div>
+</div>
+
+<div class="prob">
+  <div class="head"><span class="label">问题 22</span><span class="badge b-must">必做</span><span class="badge b-orig">原文 问题 15</span><span class="stars">★★☆☆☆</span></div>
+  <ol class="sub">
+    <li>任何代数数都是某个首一有理系数多项式的根；</li>
+    <li>任何代数数都是某个有理方阵的特征值（特征多项式的根）；反之，有理方阵的每个特征值都是代数数。</li>
+  </ol>
+</div>
+
+
+<h2 id="s10"><span class="num">§ 10</span>代数数域</h2>
+
+<div class="prob">
+  <div class="head"><span class="label">问题 23</span><span class="badge b-must">必做</span><span class="badge b-orig">原文 问题 16</span><span class="stars">★★★☆☆</span></div>
+  <p>所有代数数的全体构成一个数域 \(\Qbar\)，称为 \(\Q\) 的<strong>代数闭包</strong>。</p>
+  <p>即要验证代数数的和、差、积、商都是代数数。分三步：</p>
+  <ol class="sub">
+    <li>容易的部分（原文也是这样说的）：非零代数数的倒数也是代数数（把最小多项式的系数<em>倒过来</em>写）；代数数的相反数也是代数数。</li>
+    <li>麻烦的是加法和乘法。设 \(\alpha,\beta\) 代数，\(\dim_{\Q}\Q(\alpha)=m\)、\(\dim_{\Q}\Q(\beta)=\ell\)。用问题 16 证明
+      \[ \bigl[\Q(\alpha,\beta):\Q\bigr]=\bigl[\Q(\alpha)(\beta):\Q(\alpha)\bigr]\cdot\bigl[\Q(\alpha):\Q\bigr]\le \ell m\lt\infty . \]</li>
+    <li>于是 \(K=\Q(\alpha,\beta)\) 是 \(\Q\) 的<em>有限</em>扩张，而 \(\alpha\pm\beta,\ \alpha\beta,\ \alpha/\beta\) 全都落在 \(K\) 里。由问题 21，\(K\) 中每个元素都是代数数。证毕。</li>
+  </ol>
+  <div class="hint"><b>提示&ensp;</b>第 2 步中要说明 \(\beta\) 在 \(\Q(\alpha)\) 上的最小多项式整除它在 \(\Q\) 上的最小多项式，故次数不超过 \(\ell\)。<br>做完请回头看问题 9：那里 \(\sqrt2+\sqrt3\) 的最小多项式是硬算出来的，现在你知道<em>为什么一定存在</em>，而且知道次数不超过 \(4\)。</div>
+</div>
+
+<div class="ed">
+  <span class="tag">编者注</span>
+  <p>原文这里建议的路线是"构造一个有理方阵使得代数数的和或积是它的特征值"（本质上是 Kronecker 和），并且诚实地承认"这也不容易想到""离主题有点远，不再赘述"。确实：那个构造对大一学生几乎不可能自己想出来。</p>
+  <p>但如果按 <a href="#s7">§7</a> 补上了扩张次数的乘法公式，这道题就变成了三行：<em>有限维 + Cayley–Hamilton</em>，全在射程之内，而且不需要写出任何矩阵。这是插入 §7 带来的最直接的红利，也说明原文这处"难"并非题目本身难，而是缺了一级台阶。（原文那句"利用抽象的线性变换会把问题变得容易一些"，指的大概就是这个意思。）</p>
+</div>
+
+<div class="prob opt">
+  <div class="head"><span class="label">问题 24</span><span class="badge b-opt">选做</span><span class="stars">★★★★☆</span></div>
+  <p>对具体的 \(\alpha,\beta\)，直接构造一个有理方阵，使 \(\alpha+\beta\)（相应地 \(\alpha\beta\)）是它的特征值。</p>
+  <div class="hint"><b>提示&ensp;</b>在 \(\Q(\alpha,\beta)\) 的基 \(\{\alpha^{i}\beta^{j}\}\) 下写出 \(L_{\alpha+\beta}\) 的矩阵。这是问题 21 的显式版本，算一个 \(\alpha=\sqrt2,\ \beta=\sqrt3\) 的例子（\(4\times4\)，基取 \(1,\sqrt2,\sqrt3,\sqrt6\)）就很有收获——顺便还能再算出一次 \(x^{4}-10x^{2}+1\)。</div>
+</div>
+
+
+<h2 id="next"><span class="num">§ 11</span>下一步</h2>
+
+<p>用原文的话，"我们现在已经做好了充分的准备研究方程根式解"。手上有三样东西：</p>
+<ol>
+  <li><strong>塔与次数</strong>（§0、§7）：根式可解意味着存在一列 \(F_{i}=F_{i-1}(\xi_{i})\)、\(\xi_{i}^{n_{i}}=b_{i}\in F_{i-1}\)，而各层次数相乘给出总次数——这是第一个可计算的限制。</li>
+  <li><strong>同构</strong>（§8）：同一个不可约多项式的不同根生成彼此同构的域。这些同构可以复合、可以求逆，于是它们全体构成一个<em>群</em>——群不是凭空定义出来的，它是这里自己长出来的。</li>
+  <li><strong>线性化</strong>（§9）：域上的乘法可以化成矩阵，域的问题因此可以用维数和特征多项式来算。</li>
+</ol>
+<p>第二部分要做的，就是把 (1) 的"塔"与 (2) 的"群"对应起来，让塔的每一层对应群的一个子群。到那时"方程为什么五次以上不能根式解"才会真正显出形状。</p>
+
+
+<h2 id="diff">附一：与原文的改动对照</h2>
+
+<table class="diff">
+  <thead>
+    <tr><th>原文</th><th>本稿</th><th>理由</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="n">问题 2：直接问"最小数域 \(\Q(\alpha)\) 是什么"</td>
+      <td class="n">问题 2 先加一小问：子域之交仍是子域，故最小者存在</td>
+      <td>由"最小"刻画的对象需要先保证存在，否则 \(\Q(\alpha)\) 这个记号（以及 \(\varphi_{\alpha}:\Q[x]\to\Q(\alpha)\)）是悬空的。补上后也顺带划清了分工：\(\Q(\alpha)\) 是域由定义保证，\(\Q[\alpha]\) 是不是域才是真问题。</td>
+    </tr>
+    <tr>
+      <td class="n">问题 3(2)：\(\Q[\alpha]\) 是数域</td>
+      <td class="n">拆成问题 3（是环，当场做）+ 问题 15（是域，§6）</td>
+      <td>除法封闭需要不可约 + Bezout，而原文这两件工具直到问题 12 末尾才作为提示出现，属于顺序倒挂。原文另有两处（问题 11 后的正文、问题 12 本身）也提前用了这个结论。</td>
+    </tr>
+    <tr>
+      <td class="n">问题 4：代数数可数、\(\pi,\mathrm{e}\) 超越</td>
+      <td class="n">降为注记 A，标"不要求证明"</td>
+      <td>需要集合论的势与 Lindemann–Weierstrass，远超前置知识；作为编号习题会让学生误判自己跟不上。</td>
+    </tr>
+    <tr>
+      <td class="n">问题 11(2)：两个超越数生成的域同构</td>
+      <td class="n">降为注记 B</td>
+      <td>是"同构"一词的首次出场，却用在后面不再需要的超越扩张上。真正要认真做的同构是问题 19。</td>
+    </tr>
+    <tr>
+      <td class="n">（无）</td>
+      <td class="n">新增 §4 三道计算题</td>
+      <td>原文除例 1 外几乎无计算。问题 9 补的是原文<em>默默用掉却没证</em>的 \(\Q(\sqrt2)(\sqrt3)=\Q(\sqrt2+\sqrt3)\)；问题 11 是 §6 抽象论证的具体缩影。</td>
+    </tr>
+    <tr>
+      <td class="n">仅一句"这是尺规作图问题的关键点"</td>
+      <td class="n">新增 §7：\([K:F]=[K:E][E:F]\) 及例 1 的验算</td>
+      <td>由问题 12 最自然的下一步；第二部分讲根式塔必用；且它让问题 23 从"想不到"变成"三行"。</td>
+    </tr>
+    <tr>
+      <td class="n">一句"商空间也具有了数域的特性，这就是更一般的域"</td>
+      <td class="n">加方框铺垫：乘法的良定义性、为何要用理想、两条路线的取舍</td>
+      <td>全文唯一一次真正的抽象化跃迁，且隐含"核是理想而非仅子空间"这个要点，原文一句带过。</td>
+    </tr>
+    <tr>
+      <td class="n">问题 13：诸 \(\Q(\alpha_{i})\) 彼此同构</td>
+      <td class="n">问题 19，补 \(x^{3}-2\) 的例子</td>
+      <td>"同构不等于相等"必须在一个具体例子上被摸到：\(\Q(\sqrt[3]2)\subset\R\) 而另两个不是。</td>
+    </tr>
+    <tr>
+      <td class="n">问题 16：代数数全体成域，提示走 Kronecker 和</td>
+      <td class="n">问题 23 走"有限维 + Cayley–Hamilton"，Kronecker 和留作选做问题 24</td>
+      <td>新路线全在射程内，且不必写出任何矩阵。</td>
+    </tr>
+    <tr>
+      <td class="n">（无）</td>
+      <td class="n">§6 增加"路线二：纯线性代数"</td>
+      <td>只用"有限维空间上单射 \(\iff\) 满射"，并提前引出 \(L_{\beta}\)，为 §9 减震。</td>
+    </tr>
+    <tr>
+      <td class="n">\(\dim_{\Q}\Q(\alpha)\lt n\)</td>
+      <td class="n">\(\dim_{\Q}\Q(\alpha)\lt\infty\)</td>
+      <td><strong>订正。</strong>该处 \(n\) 尚未定义，且正确结论是 \(\dim=n\) 而非 \(\lt n\)。</td>
+    </tr>
+    <tr>
+      <td class="n">特征多项式行列式右下角 \(x+a_{k-1}\)</td>
+      <td class="n">\(x+a_{n-1}\)</td>
+      <td><strong>订正。</strong>\(k\) 未出现过。</td>
+    </tr>
+    <tr>
+      <td class="n">\(F_{0}\subseteq\cdots\subseteq F_{n}\) 且 \(\xi_{i}\) 满足 \(x^{n}=b_{i}\)</td>
+      <td class="n">\(F_{0}\subseteq\cdots\subseteq F_{s}\) 且 \(\xi_{i}^{n_{i}}=b_{i}\)</td>
+      <td><strong>订正。</strong>原文 \(n\) 一符两用（塔长与方次），且各层方次本可不同。</td>
+    </tr>
+    <tr>
+      <td class="n">（无）</td>
+      <td class="n">全篇加必做／计算／注记／选做四类标签与难度星级</td>
+      <td>让学生知道<em>哪里该停下来死磕、哪里该抬脚就走</em>。这是自学时最容易判断错、也最容易造成挫败的一件事。</td>
+    </tr>
+  </tbody>
+</table>
+
+
+<h2 id="map">附二：问题编号对照表</h2>
+
+<table class="diff">
+  <thead><tr><th>原文</th><th>本稿</th><th>标签</th></tr></thead>
+  <tbody>
+    <tr><td class="n">例 1（\(x^{4}-10x^{2}+1\)）</td><td class="n">例 1，原样保留</td><td class="n">—</td></tr>
+    <tr><td class="n">问题 2</td><td class="n">问题 2</td><td class="n">必做</td></tr>
+    <tr><td class="n">问题 3(1)</td><td class="n">问题 4</td><td class="n">必做</td></tr>
+    <tr><td class="n">问题 3(2)</td><td class="n">问题 3（环）+ 问题 15（域）</td><td class="n">必做，拆分并推后</td></tr>
+    <tr><td class="n">问题 4</td><td class="n">注记 A</td><td class="n">降格</td></tr>
+    <tr><td class="n">问题 5</td><td class="n">问题 5</td><td class="n">必做</td></tr>
+    <tr><td class="n">问题 6</td><td class="n">问题 6</td><td class="n">必做</td></tr>
+    <tr><td class="n">问题 7</td><td class="n">问题 7</td><td class="n">必做</td></tr>
+    <tr><td class="n">问题 8</td><td class="n">问题 8</td><td class="n">选做（原文即如此定位）</td></tr>
+    <tr><td class="n">问题 9、10</td><td class="n">问题 12</td><td class="n">必做，合并</td></tr>
+    <tr><td class="n">问题 11(1)</td><td class="n">问题 13</td><td class="n">必做</td></tr>
+    <tr><td class="n">问题 11(2)</td><td class="n">注记 B</td><td class="n">降格</td></tr>
+    <tr><td class="n">问题 12</td><td class="n">问题 14</td><td class="n">必做</td></tr>
+    <tr><td class="n">问题 13</td><td class="n">问题 18 + 问题 19</td><td class="n">必做，补铺垫</td></tr>
+    <tr><td class="n">问题 14</td><td class="n">问题 20</td><td class="n">必做</td></tr>
+    <tr><td class="n">问题 15</td><td class="n">问题 22</td><td class="n">必做</td></tr>
+    <tr><td class="n">问题 16</td><td class="n">问题 23 + 问题 24</td><td class="n">必做 + 选做，换路线</td></tr>
+    <tr><td class="n">（无）</td><td class="n">问题 9、10、11</td><td class="n">新增：计算</td></tr>
+    <tr><td class="n">（无）</td><td class="n">问题 16、17</td><td class="n">新增：扩张次数乘法公式</td></tr>
+    <tr><td class="n">（无）</td><td class="n">问题 21</td><td class="n">新增：\(L_{\beta}\) 与 Cayley–Hamilton</td></tr>
+  </tbody>
+</table>
+
+<footer class="end">
+  改编自朱富海《给大一学生的 Galois 理论 I》（公众号"数林广记"）。原文的问题主干、例子、记号与"不从公理出发、先造对象再命名"的处理方式均属原作者；本稿只做梯度上的调整与三处订正，并对各处改动标注理由。<br>
+  原文公式为 MathJax 生成的 SVG，已逐个还原后校对；本稿中的算例（最小多项式、伴随矩阵的特征多项式、\(\beta^{3}-9\beta=2\sqrt2\)、\(1/(1+\sqrt[3]2)\)、各扩张次数）均经符号计算复核。<br>
+  公式由 MathJax 渲染，首次打开需要联网。
+</footer>
+
+</div>
+</body>
+</html>
