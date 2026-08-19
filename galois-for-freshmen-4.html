@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>给大一学生的 Galois 理论 IV —— 修订版问题序列</title>
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    macros: {
+      Q: '{\\mathbb{Q}}',
+      R: '{\\mathbb{R}}',
+      C: '{\\mathbb{C}}',
+      Z: '{\\mathbb{Z}}',
+      Qbar: '{\\overline{\\mathbb{Q}}}',
+      Gal: '{\\operatorname{Gal}}',
+      Aut: '{\\operatorname{Aut}}',
+      End: '{\\operatorname{End}}',
+      Inv: '{\\operatorname{Inv}}',
+      id: '{\\operatorname{id}}',
+      dg: '{\\operatorname{deg}}',
+      Ker: '{\\operatorname{Ker}}',
+      Img: '{\\operatorname{Im}}',
+      lcm: '{\\operatorname{lcm}}'
+    }
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+    menuOptions: { settings: { assistiveMml: false } }
+  },
+  svg: { fontCache: 'global', unknownFamily: '"Songti SC", "Source Han Serif SC", serif' }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+<style>
+  :root{
+    --bg:#fbfaf7; --panel:#ffffff; --ink:#1c1c1e; --ink-soft:#4a4a52; --line:#e3e0d8;
+    --accent:#7c3f18; --accent-soft:#f4ece3;
+    --must:#2f6b3f; --must-bg:#e9f2ea;
+    --calc:#1f5b86; --calc-bg:#e6eff6;
+    --note:#5b5b66; --note-bg:#eeeeee;
+    --opt:#8a5a06;  --opt-bg:#fbf0da;
+    --edit:#6b3fa0; --edit-bg:#f3edfa;
+    --orig:#8a6d0b; --orig-bg:#fdf8e3;
+    --side:#f4f1ea; --sidew:268px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:20px}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,"Times New Roman",serif;
+    font-size:17px; line-height:1.85;
+  }
+
+  #sidebar{
+    position:fixed; top:0; left:0; width:var(--sidew); height:100vh; overflow-y:auto;
+    background:var(--side); border-right:1px solid var(--line);
+    font-family:-apple-system,"PingFang SC",sans-serif; font-size:13.5px; line-height:1.6;
+    padding:22px 0 40px; z-index:40;
+  }
+  #sidebar .brand{padding:0 20px 14px; border-bottom:1px solid #e2ded4; margin-bottom:12px}
+  #sidebar .brand .t{font-size:14.5px; font-weight:700; letter-spacing:.02em}
+  #sidebar .brand .s{font-size:11.5px; color:#8b8578; letter-spacing:.12em; text-transform:uppercase; margin-bottom:4px}
+  #sidebar .series{padding:0 14px 14px; border-bottom:1px solid #e2ded4; margin-bottom:10px; display:flex; gap:6px; flex-wrap:wrap}
+  #sidebar .series a{
+    display:inline-block; padding:3px 9px; border-radius:14px; text-decoration:none;
+    font-size:12px; color:#6b6558; background:#fff; border:1px solid #e2ded4;
+  }
+  #sidebar .series a:hover{border-color:var(--accent); color:var(--accent)}
+  #sidebar .series a.here{background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600}
+  #sidebar nav a{
+    display:block; padding:5px 20px; color:#4b4640; text-decoration:none;
+    border-left:3px solid transparent;
+  }
+  #sidebar nav a .n{color:#a49c8c; margin-right:7px; font-size:12px}
+  #sidebar nav a:hover{background:#ece8de; color:var(--accent)}
+  #sidebar nav a.active{background:#fff; border-left-color:var(--accent); color:var(--accent); font-weight:600}
+  #sidebar nav a.lvl2{padding-left:36px; font-size:12.5px; color:#6d685e}
+  #sidebar .tools{margin-top:16px; padding:14px 20px 0; border-top:1px solid #e2ded4; font-size:12.5px; color:#6d685e}
+  #sidebar .tools label{display:flex; align-items:flex-start; gap:7px; cursor:pointer; line-height:1.5}
+  #sidebar .tools input{margin-top:3px}
+  #sidebar .tools p{margin:8px 0 0; color:#8b8578; font-size:11.5px; line-height:1.6}
+
+  #navToggle{
+    display:none; position:fixed; top:12px; left:12px; z-index:60;
+    background:#fff; border:1px solid var(--line); border-radius:6px;
+    font-family:-apple-system,"PingFang SC",sans-serif; font-size:13px;
+    padding:7px 12px; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.08);
+  }
+
+  .wrap{max-width:840px; margin:0 auto; padding:56px 26px 120px}
+  .page{margin-left:var(--sidew)}
+
+  header.title{border-bottom:2px solid var(--ink);padding-bottom:26px;margin-bottom:14px}
+  header.title .kicker{
+    font-family:-apple-system,"PingFang SC",sans-serif;
+    font-size:13px;letter-spacing:.18em;color:var(--accent);
+    text-transform:uppercase;margin-bottom:12px;
+  }
+  h1{font-size:33px;line-height:1.35;margin:0 0 10px;letter-spacing:.01em}
+  header.title .sub{color:var(--ink-soft);font-size:15.5px;margin:0}
+
+  .meta{
+    font-family:-apple-system,"PingFang SC",sans-serif;
+    font-size:13.5px;color:var(--ink-soft);margin:18px 0 40px;line-height:1.75;
+  }
+
+  h2{font-size:23px;margin:64px 0 6px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  h2 .num{color:var(--accent);font-family:-apple-system,sans-serif;font-size:15px;margin-right:12px;letter-spacing:.06em}
+  h3{font-size:18.5px;margin:36px 0 4px}
+  p{margin:14px 0}
+
+  .prob{
+    background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);
+    border-radius:3px;padding:18px 22px 16px;margin:26px 0;
+  }
+  .prob.note{border-left-color:#a8a8b0;background:#fafafa}
+  .prob.opt{border-left-color:#c9962c}
+  .prob.calc{border-left-color:#3d80b5}
+  .prob.peak{border-left-color:#a33;box-shadow:0 1px 0 #f0dede}
+  .prob > .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:6px}
+  .prob .label{font-family:-apple-system,"PingFang SC",sans-serif;font-weight:700;font-size:15.5px}
+  .badge{
+    font-family:-apple-system,"PingFang SC",sans-serif;
+    font-size:11.5px;font-weight:600;letter-spacing:.06em;
+    padding:2px 8px;border-radius:20px;white-space:nowrap;
+  }
+  .b-must{color:var(--must);background:var(--must-bg)}
+  .b-calc{color:var(--calc);background:var(--calc-bg)}
+  .b-note{color:var(--note);background:var(--note-bg)}
+  .b-opt{color:var(--opt);background:var(--opt-bg)}
+  .b-orig{color:var(--orig);background:var(--orig-bg);border:1px solid #ecdfb8}
+  .b-peak{color:#fff;background:#a33}
+  .stars{font-size:12.5px;color:#b08d57;letter-spacing:.12em;font-family:-apple-system,sans-serif}
+  ol.sub{margin:8px 0 4px;padding-left:26px}
+  ol.sub > li{margin:7px 0}
+  ol.steps{margin:8px 0 4px;padding-left:26px}
+  ol.steps > li{margin:10px 0}
+
+  .hint{margin-top:10px;padding:9px 14px;background:var(--accent-soft);border-radius:3px;font-size:15.3px;color:#5a3312}
+  .hint b{font-family:-apple-system,"PingFang SC",sans-serif;font-size:13.5px;letter-spacing:.04em}
+
+  .ed{border:1px dashed #c3aade;background:var(--edit-bg);border-radius:3px;padding:14px 20px;margin:22px 0;font-size:15.4px;color:#3f2a5c}
+  .ed .tag{
+    display:inline-block;font-family:-apple-system,"PingFang SC",sans-serif;
+    font-size:11.5px;font-weight:700;letter-spacing:.1em;color:#fff;background:var(--edit);
+    padding:2px 9px;border-radius:20px;margin-right:10px;vertical-align:2px;
+  }
+  .ed p{margin:8px 0}
+  .ed p:first-of-type{display:inline}
+
+  .errata{border:1px solid #e8b4b4;background:#fdf1f1;border-radius:3px;padding:14px 20px;margin:22px 0;font-size:15.4px;color:#6d2020}
+  .errata .tag{
+    display:inline-block;font-family:-apple-system,"PingFang SC",sans-serif;
+    font-size:11.5px;font-weight:700;letter-spacing:.1em;color:#fff;background:#a33;
+    padding:2px 9px;border-radius:20px;margin-right:10px;vertical-align:2px;
+  }
+  .errata p{margin:8px 0}
+  .errata p:first-of-type{display:inline}
+
+  .legend{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:20px 24px;margin:34px 0 10px}
+  .legend h3{margin:0 0 12px;font-size:16.5px;font-family:-apple-system,"PingFang SC",sans-serif}
+  .legend ul{margin:0;padding-left:0;list-style:none}
+  .legend li{margin:9px 0;font-size:15.4px}
+  .legend .badge{margin-right:10px}
+
+  .callout{background:#fffdf5;border:1px solid #ecdfb8;border-radius:3px;padding:16px 22px;margin:24px 0;font-size:16px}
+  .callout .ttl{
+    font-family:-apple-system,"PingFang SC",sans-serif;font-weight:700;
+    font-size:14.5px;letter-spacing:.05em;color:var(--opt);display:block;margin-bottom:4px;
+  }
+
+  table.diff{width:100%;border-collapse:collapse;margin:22px 0;font-size:14.5px;font-family:-apple-system,"PingFang SC",sans-serif}
+  table.diff th,table.diff td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top;line-height:1.6}
+  table.diff th{background:#f3f1ea;font-size:13.5px;letter-spacing:.04em}
+  table.diff td.n{white-space:nowrap;color:var(--ink-soft)}
+  table.diff td.c{text-align:center}
+  .scroll{overflow-x:auto}
+
+  footer.end{margin-top:70px;padding-top:22px;border-top:1px solid var(--line);font-family:-apple-system,"PingFang SC",sans-serif;font-size:13.5px;color:var(--ink-soft);line-height:1.8}
+
+  span.mb{display:block; margin:1.05em 0; text-align:center; overflow-x:auto; overflow-y:hidden}
+  span.m, span.mb{cursor:copy}
+  span.m:hover, span.mb:hover{background:#fdf3e2; border-radius:3px}
+  mjx-container[display="true"]{margin:0 !important}
+  #toast{
+    position:fixed; bottom:26px; left:50%; transform:translate(-50%,14px);
+    background:#26262b; color:#fff; padding:9px 18px; border-radius:20px;
+    font-family:-apple-system,"PingFang SC",sans-serif; font-size:13px;
+    opacity:0; pointer-events:none; transition:opacity .18s, transform .18s; z-index:80;
+  }
+  #toast.on{opacity:.94; transform:translate(-50%,0)}
+
+  @media print{
+    body{background:#fff} #sidebar,#navToggle,#toast{display:none !important}
+    .page{margin-left:0} .wrap{padding:0}
+    .prob,.ed,.legend,.callout,.errata{break-inside:avoid}
+  }
+  @media (max-width:1040px){
+    .page{margin-left:0}
+    #navToggle{display:block}
+    #sidebar{transform:translateX(-100%); transition:transform .22s; box-shadow:0 0 30px rgba(0,0,0,.12)}
+    body.nav-open #sidebar{transform:none}
+    .wrap{padding-top:64px}
+  }
+  @media (max-width:600px){
+    body{font-size:16px} .wrap{padding:64px 16px 80px}
+    h1{font-size:26px} h2{font-size:20px}
+    table.diff{font-size:13px}
+  }
+</style>
+</head>
+<body>
+
+<button id="navToggle" aria-label="目录">☰ 目录</button>
+
+<aside id="sidebar">
+  <div class="brand">
+    <div class="s">修订版问题序列</div>
+    <div class="t">给大一学生的 Galois 理论 IV</div>
+  </div>
+  <div class="series">
+    <a href="galois-for-freshmen.html">I 预备</a>
+    <a href="galois-for-freshmen-2.html">II 群与域</a>
+    <a href="galois-for-freshmen-3.html">III 对应</a>
+    <a class="here" href="galois-for-freshmen-4.html">IV 可解性</a>
+  </div>
+  <nav id="toc">
+    <a href="#s0"><span class="n">§0</span>本篇地图</a>
+    <a href="#s1"><span class="n">§1</span>为什么塔尖不能就是分裂域</a>
+    <a href="#s2"><span class="n">§2</span>把塔标准化：添单位根</a>
+    <a href="#s3"><span class="n">§3</span>Kummer 扩张塔</a>
+    <a href="#s4"><span class="n">§4</span>Galois 对应</a>
+    <a href="#s5"><span class="n">§5</span>同态、核与陪集</a>
+    <a href="#s6"><span class="n">§6</span>可解群与 Galois 判别法则</a>
+    <a href="#s7"><span class="n">§7</span>后续问题</a>
+    <a href="#end"><span class="n">§8</span>结束语</a>
+    <a href="#diff" class="lvl2">附一：与原文的改动对照</a>
+    <a href="#map" class="lvl2">附二：问题编号对照表</a>
+  </nav>
+  <div class="tools">
+    <label><input type="checkbox" id="texCopy" checked>复制公式时带 <code>&#92;(&hellip;&#92;)</code> 分隔符</label>
+    <p>选中正文复制，公式一律还原成 LaTeX 源码；单击任一公式可单独复制它。取消勾选则只给裸的 LaTeX。</p>
+  </div>
+</aside>
+
+<div class="page">
+<div class="wrap">
+
+<header class="title">
+  <div class="kicker">修订版问题序列 · 平顺化难度梯度</div>
+  <h1>给大一学生的 Galois 理论 IV</h1>
+  <p class="sub">Kummer 塔、Galois 对应、可解群：<strong>方程为什么五次以上不能根式解</strong></p>
+</header>
+
+<div class="meta">
+  底本：朱富海《给大一学生的 Galois 理论 IV》（公众号"数林广记"），原文问题 54–68 及后续问题、结束语。原文公式在网页中是 MathJax 生成的 SVG（长公式为外链 SVG 文件），本稿已逐个解析还原，记号与式子都与原文一致（<span class="m" data-tex="E_{i}">\(E_{i}\)</span>、<span class="m" data-tex="K_{i}">\(K_{i}\)</span>、<span class="m" data-tex="\theta">\(\theta\)</span>、<span class="m" data-tex="\rho_{i}">\(\rho_{i}\)</span>、<span class="m" data-tex="\overline{G_{i}}">\(\overline{G_{i}}\)</span>、<span class="m" data-tex="\Inv(H)">\(\Inv(H)\)</span> 等等）。<br>
+  本稿在<em>难度梯度</em>上做了五类调整：<strong>替换</strong>原文问题 54 中一处不完整的论证（"不妨设 <span class="m" data-tex="\alpha^{3}=\beta">\(\alpha^{3}=\beta\)</span>"）为一个真正初等、完全严密的证明、<strong>重排</strong>原文第四次出现的顺序倒挂（问题 60 是问题 61 的推论却排在前面）、<strong>补足</strong>三处被跳过的关键步骤（商群的定义、"<span class="m" data-tex="\overline{G_{i}}">\(\overline{G_{i}}\)</span> 交换"的证明机制、"可解群的商群可解"）、<strong>拆解</strong>Kummer 塔的归纳构造、<strong>降格</strong>充分性方向为注记；另外<strong>订正</strong>原文六处笔误。
+</div>
+
+<div class="legend">
+  <h3>标签与难度约定</h3>
+  <ul>
+    <li><span class="badge b-must">必做</span>主干，只用到本系列前文，应当自己写出完整论证。</li>
+    <li><span class="badge b-calc">计算</span>动手算的具体例子。</li>
+    <li><span class="badge b-peak">高峰</span>真正困难的地方，已拆成可执行的步骤。</li>
+    <li><span class="badge b-note">注记</span>只读不证。</li>
+    <li><span class="badge b-opt">选做</span>方向正确但技巧性强，主干不依赖它。</li>
+    <li><span class="badge b-orig">原文 问题 N</span>标出它对应原文的第几个问题。</li>
+    <li><span class="stars">★★★☆☆</span>相对难度（五档）。</li>
+  </ul>
+</div>
+
+
+<h2 id="s0"><span class="num">§ 0</span>本篇地图</h2>
+
+<p>手上有两样东西，本篇要把它们对接起来。</p>
+
+<div class="callout">
+  <span class="ttl">左手：可解性的域论判据（第二篇问题 27）</span>
+  <p>方程 <span class="m" data-tex="f(x)=0">\(f(x)=0\)</span>（系数在数域 <span class="m" data-tex="F">\(F\)</span> 中）可用根式解，当且仅当存在<strong>根式扩张塔</strong></p>
+  <span class="mb" data-tex="F=F_{0}\subseteq F_{1}\subseteq\cdots\subseteq F_{m} ,">\[ F=F_{0}\subseteq F_{1}\subseteq\cdots\subseteq F_{m} , \]</span>
+  <p>其中每层 <span class="m" data-tex="F_{i+1}=F_{i}(\alpha_{i})">\(F_{i+1}=F_{i}(\alpha_{i})\)</span>、<span class="m" data-tex="\alpha_{i}^{n_{i}}=\beta_{i}\in F_{i}">\(\alpha_{i}^{n_{i}}=\beta_{i}\in F_{i}\)</span>，且 <span class="m" data-tex="F_{m}">\(F_{m}\)</span> 包含 <span class="m" data-tex="f(x)">\(f(x)\)</span> 的所有根，即 <span class="m" data-tex="F_{m}\supseteq E">\(F_{m}\supseteq E\)</span>（<span class="m" data-tex="E">\(E\)</span> 为分裂域）。</p>
+</div>
+
+<div class="callout">
+  <span class="ttl">右手：Galois 扩张的字典（第三篇问题 60）</span>
+  <p>对有限扩张 <span class="m" data-tex="E/F">\(E/F\)</span>，下列五条等价：<span class="m" data-tex="|\Gal(E/F)|=[E:F]">\(|\Gal(E/F)|=[E:F]\)</span>；<span class="m" data-tex="F=E^{\Gal(E/F)}">\(F=E^{\Gal(E/F)}\)</span>；<span class="m" data-tex="F=E^{G}">\(F=E^{G}\)</span> 对某个有限子群 <span class="m" data-tex="G">\(G\)</span>；<span class="m" data-tex="E/F">\(E/F\)</span> 正规；<span class="m" data-tex="E">\(E\)</span> 是某个 <span class="m" data-tex="f\in F[x]">\(f\in F[x]\)</span> 的分裂域。</p>
+</div>
+
+<p>对接的障碍有两个，本篇 §1–§3 逐个清除：</p>
+<ol>
+  <li><strong>不能要求 <span class="m" data-tex="F_{m}=E">\(F_{m}=E\)</span>。</strong>塔尖一般<em>严格大于</em>分裂域，这不是技术上的将就，而是无法回避的事实（§1）。</li>
+  <li><strong>塔的每一层未必是 Galois 扩张。</strong><span class="m" data-tex="F_{i+1}=F_{i}(\alpha_{i})">\(F_{i+1}=F_{i}(\alpha_{i})\)</span> 只装了 <span class="m" data-tex="x^{n_{i}}=\beta_{i}">\(x^{n_{i}}=\beta_{i}\)</span> 的<em>一个</em>根，凑不齐分裂域。补救办法是先把单位根添到塔基（§2），再逐层修补成对 <span class="m" data-tex="F">\(F\)</span> 都 Galois 的 <strong>Kummer 塔</strong>（§3）。</li>
+</ol>
+<p>清除之后，§4 建立子群与中间域的一一对应，§5 引入群同态与陪集，§6 把塔翻译成一串"由交换群拼成"的子群列，得到 Galois 的判别法则。</p>
+
+
+<h2 id="s1"><span class="num">§ 1</span>为什么塔尖不能就是分裂域</h2>
+
+<p>这一节处理第二篇 §3 那句预告过的反直觉事实：<strong>三次方程的三个根可以全是实数，但把它们写成根式表达式时必须借道复数。</strong></p>
+
+<div class="prob calc">
+  <div class="head"><span class="label">问题 69</span><span class="badge b-calc">计算</span><span class="badge b-orig">原文 问题 54(1)</span><span class="stars">★★☆☆☆</span></div>
+  <p>试举一个有理系数的三次<em>不可约</em>多项式 <span class="m" data-tex="f(x)">\(f(x)\)</span>，使 <span class="m" data-tex="f(x)">\(f(x)\)</span> 的根全是实数（从而其分裂域 <span class="m" data-tex="E">\(E\)</span> 只含实数），并且 <span class="m" data-tex="[E:\Q]=3">\([E:\Q]=3\)</span>。</p>
+  <div class="hint"><b>答案&ensp;</b>取
+  <span class="mb" data-tex="f(x)=x^{3}-3x+1 .">\[ f(x)=x^{3}-3x+1 . \]</span>
+  <em>不可约</em>：三次多项式可约必有有理根，而由有理根定理候选只有 <span class="m" data-tex="\pm1">\(\pm1\)</span>，<span class="m" data-tex="f(1)=-1">\(f(1)=-1\)</span>、<span class="m" data-tex="f(-1)=3">\(f(-1)=3\)</span>，都不是根。<br>
+  <em>三根全实</em>：<span class="m" data-tex="f(-2)=-1\lt0,\ f(-1)=3\gt0,\ f(0)=1\gt0,\ f(1)=-1\lt0,\ f(2)=3\gt0">\(f(-2)=-1\lt0,\ f(-1)=3\gt0,\ f(0)=1\gt0,\ f(1)=-1\lt0,\ f(2)=3\gt0\)</span>，由介值定理在 <span class="m" data-tex="(-2,-1),(0,1),(1,2)">\((-2,-1),(0,1),(1,2)\)</span> 中各有一根（数值约为 <span class="m" data-tex="-1.879,\ 0.347,\ 1.532">\(-1.879,\ 0.347,\ 1.532\)</span>；它们其实是 <span class="m" data-tex="2\cos\frac{2\pi}{9},2\cos\frac{4\pi}{9},2\cos\frac{8\pi}{9}">\(2\cos\frac{2\pi}{9},2\cos\frac{4\pi}{9},2\cos\frac{8\pi}{9}\)</span>）。<br>
+  <em><span class="m" data-tex="[E:\Q]=3">\([E:\Q]=3\)</span></em>：设三根为 <span class="m" data-tex="\theta_{1},\theta_{2},\theta_{3}">\(\theta_{1},\theta_{2},\theta_{3}\)</span>。直接验证 <span class="m" data-tex="\theta_{2}=\theta_{1}^{2}-2">\(\theta_{2}=\theta_{1}^{2}-2\)</span>（用 <span class="m" data-tex="\theta_{1}^{3}=3\theta_{1}-1">\(\theta_{1}^{3}=3\theta_{1}-1\)</span> 检查 <span class="m" data-tex="(\theta_{1}^{2}-2)^{3}-3(\theta_{1}^{2}-2)+1=0">\((\theta_{1}^{2}-2)^{3}-3(\theta_{1}^{2}-2)+1=0\)</span>），于是 <span class="m" data-tex="\theta_{2}\in\Q(\theta_{1})">\(\theta_{2}\in\Q(\theta_{1})\)</span>，同理 <span class="m" data-tex="\theta_{3}\in\Q(\theta_{1})">\(\theta_{3}\in\Q(\theta_{1})\)</span>，故 <span class="m" data-tex="E=\Q(\theta_{1})">\(E=\Q(\theta_{1})\)</span>，<span class="m" data-tex="[E:\Q]=\dg f=3">\([E:\Q]=\dg f=3\)</span>。</div>
+  <div class="hint"><b>提醒：这个 <span class="m" data-tex="[E:\Q]=3">\([E:\Q]=3\)</span> 不是自动的&ensp;</b>全实根的不可约三次多项式，分裂域的次数可以是 <span class="m" data-tex="3">\(3\)</span> 也可以是 <span class="m" data-tex="6">\(6\)</span>。例如 <span class="m" data-tex="x^{3}-4x+1">\(x^{3}-4x+1\)</span> 的三根也全是实数，但它的分裂域次数是 <span class="m" data-tex="6">\(6\)</span>（判别式 <span class="m" data-tex="-4p^{3}-27q^{2}=229">\(-4p^{3}-27q^{2}=229\)</span> 不是有理数的平方）。而 <span class="m" data-tex="x^{3}-3x+1">\(x^{3}-3x+1\)</span> 的判别式是 <span class="m" data-tex="81=9^{2}">\(81=9^{2}\)</span>，所以次数是 <span class="m" data-tex="3">\(3\)</span>。<br>
+  下面的论证需要 <span class="m" data-tex="[E:\Q]=3">\([E:\Q]=3\)</span>（原文那里的 <span class="m" data-tex="n=1">\(n=1\)</span> 或 <span class="m" data-tex="2">\(2\)</span> 的说法就是在暗示这个前提），所以选例子时要留意。</div>
+</div>
+
+<div class="ed">
+  <span class="tag">编者注</span>
+  <p>原文问题 54 的 (2)(3) 大意是："若存在根式塔使 <span class="m" data-tex="F_{m}=E">\(F_{m}=E\)</span>，则塔长很短，可以<em>不妨设</em> <span class="m" data-tex="F_{1}=\Q(\alpha)">\(F_{1}=\Q(\alpha)\)</span> 是三次根式扩张，即 <span class="m" data-tex="\alpha^{3}=\beta\in\Q">\(\alpha^{3}=\beta\in\Q\)</span>；再由 <span class="m" data-tex="x^{3}-\beta">\(x^{3}-\beta\)</span> 不可约、在 <span class="m" data-tex="E">\(E\)</span> 中有根 <span class="m" data-tex="\alpha">\(\alpha\)</span>，得 <span class="m" data-tex="\alpha\omega,\alpha\omega^{2}">\(\alpha\omega,\alpha\omega^{2}\)</span> 也在 <span class="m" data-tex="E">\(E\)</span> 中，与 <span class="m" data-tex="E\subseteq\R">\(E\subseteq\R\)</span> 矛盾。"</p>
+  <p>结论是对的，路线也是对的，但中间那句"<strong>不妨设 <span class="m" data-tex="\alpha^{3}=\beta">\(\alpha^{3}=\beta\)</span></strong>"需要论证：塔里给的只是 <span class="m" data-tex="\alpha^{n_{i}}=\beta_{i}">\(\alpha^{n_{i}}=\beta_{i}\)</span>，方次 <span class="m" data-tex="n_{i}">\(n_{i}\)</span> 未必是 <span class="m" data-tex="3">\(3\)</span>，也不能直接换成 <span class="m" data-tex="3">\(3\)</span>。要把它补严，通常得先把每层细化成<em>素数方次</em>（问题 70），再论证素数方次的根式扩张次数只能是 <span class="m" data-tex="1">\(1\)</span> 或那个素数——后面这一步对大一学生偏难。</p>
+  <p>本稿改走一条<strong>完全绕开这个问题</strong>的路（问题 71）：不去管方次是多少，直接比较"共轭"与"实数"。整个论证只用到三件已有的事实：正规扩张（第三篇问题 58）、不可约多项式无重根（第三篇问题 64）、以及"实数中的 <span class="m" data-tex="n">\(n\)</span> 次单位根只有 <span class="m" data-tex="\pm1">\(\pm1\)</span>"。三行写完，而且严密。</p>
+</div>
+
+<div class="prob opt">
+  <div class="head"><span class="label">问题 70</span><span class="badge b-opt">选做</span><span class="stars">★★☆☆☆</span></div>
+  <p><em>（细化引理，原文那条路线需要它；本稿的问题 71 不需要）</em>设 <span class="m" data-tex="E=F(\alpha)">\(E=F(\alpha)\)</span>、<span class="m" data-tex="\alpha^{m}=\beta\in F">\(\alpha^{m}=\beta\in F\)</span>，<span class="m" data-tex="m=pq">\(m=pq\)</span>。令 <span class="m" data-tex="\gamma=\alpha^{q}">\(\gamma=\alpha^{q}\)</span>。证明</p>
+  <span class="mb" data-tex="F\subseteq F(\gamma)\subseteq F(\gamma)(\alpha)=F(\alpha)=E">\[ F\subseteq F(\gamma)\subseteq F(\gamma)(\alpha)=F(\alpha)=E \]</span>
+  <p>是两层根式扩张（<span class="m" data-tex="\gamma^{p}=\beta\in F">\(\gamma^{p}=\beta\in F\)</span>，<span class="m" data-tex="\alpha^{q}=\gamma\in F(\gamma)">\(\alpha^{q}=\gamma\in F(\gamma)\)</span>）。由此归纳得到：<strong>任何根式扩张塔都可以细化成每层方次为素数的根式扩张塔。</strong></p>
+  <div class="hint"><b>留意&ensp;</b>这个引理本身很有用（第四篇之后的教材处理 Kummer 理论时几乎都要用它），但它对问题 71 不是必需的。把它标成选做，是为了让主线尽量短。</div>
+</div>
+
+<div class="prob">
+  <div class="head"><span class="label">问题 71</span><span class="badge b-must">必做</span><span class="badge b-orig">原文 问题 54(2)(3)</span><span class="stars">★★★☆☆</span></div>
+  <p>设 <span class="m" data-tex="f(x)\in\Q[x]">\(f(x)\in\Q[x]\)</span> 是问题 69 中那样的多项式：三次、不可约、三根全实、分裂域 <span class="m" data-tex="E\subseteq\R">\(E\subseteq\R\)</span> 且 <span class="m" data-tex="[E:\Q]=3">\([E:\Q]=3\)</span>。证明<strong>不存在</strong>根式扩张塔 <span class="m" data-tex="\Q=F_{0}\subseteq\cdots\subseteq F_{m}=E">\(\Q=F_{0}\subseteq\cdots\subseteq F_{m}=E\)</span>。</p>
+  <ol class="steps">
+    <li><strong>塔必然只有一层实质的。</strong>由扩张次数的乘法公式，<span class="m" data-tex="\prod_{i}[F_{i+1}:F_{i}]=[E:\Q]=3">\(\prod_{i}[F_{i+1}:F_{i}]=[E:\Q]=3\)</span>。<span class="m" data-tex="3">\(3\)</span> 是素数，故恰有一层次数为 <span class="m" data-tex="3">\(3\)</span>，其余各层次数为 <span class="m" data-tex="1">\(1\)</span>（即该层没有变化）。于是可设
+      <span class="mb" data-tex="\Q=F_{i}\subseteq F_{i+1}=\Q(\alpha)=E,\qquad \alpha^{n}=\beta\in\Q ,">\[ \Q=F_{i}\subseteq F_{i+1}=\Q(\alpha)=E,\qquad \alpha^{n}=\beta\in\Q , \]</span>
+      其中 <span class="m" data-tex="n=n_{i}">\(n=n_{i}\)</span>、<span class="m" data-tex="[\Q(\alpha):\Q]=3">\([\Q(\alpha):\Q]=3\)</span>。（注意 <span class="m" data-tex="\beta\neq0">\(\beta\neq0\)</span>，否则 <span class="m" data-tex="\alpha=0">\(\alpha=0\)</span>。）</li>
+    <li><strong><span class="m" data-tex="\alpha">\(\alpha\)</span> 的三个共轭都在 <span class="m" data-tex="E">\(E\)</span> 里，而且都是实数。</strong><span class="m" data-tex="E/\Q">\(E/\Q\)</span> 是分裂域，故是 Galois 扩张、进而是正规扩张（第三篇问题 58）。<span class="m" data-tex="\alpha">\(\alpha\)</span> 在 <span class="m" data-tex="\Q">\(\Q\)</span> 上的最小多项式 <span class="m" data-tex="p_{\alpha}">\(p_{\alpha}\)</span> 次数为 <span class="m" data-tex="3">\(3\)</span>，在 <span class="m" data-tex="E">\(E\)</span> 中有根 <span class="m" data-tex="\alpha">\(\alpha\)</span>，故它的三个根 <span class="m" data-tex="\alpha_{1}=\alpha,\alpha_{2},\alpha_{3}">\(\alpha_{1}=\alpha,\alpha_{2},\alpha_{3}\)</span> 全在 <span class="m" data-tex="E\subseteq\R">\(E\subseteq\R\)</span> 中；又由第三篇问题 64，它们<em>互不相同</em>。</li>
+    <li><strong>可是三个共轭只能取两个值。</strong>由 <span class="m" data-tex="\alpha^{n}=\beta">\(\alpha^{n}=\beta\)</span> 知 <span class="m" data-tex="\alpha">\(\alpha\)</span> 是 <span class="m" data-tex="x^{n}-\beta\in\Q[x]">\(x^{n}-\beta\in\Q[x]\)</span> 的根，故 <span class="m" data-tex="p_{\alpha}(x)\mid x^{n}-\beta">\(p_{\alpha}(x)\mid x^{n}-\beta\)</span>，于是每个 <span class="m" data-tex="\alpha_{j}">\(\alpha_{j}\)</span> 也满足
+      <span class="mb" data-tex="\alpha_{j}^{\,n}=\beta=\alpha_{1}^{\,n} \quad\Longrightarrow\quad \Bigl(\frac{\alpha_{j}}{\alpha_{1}}\Bigr)^{n}=1 .">\[ \alpha_{j}^{\,n}=\beta=\alpha_{1}^{\,n} \quad\Longrightarrow\quad \Bigl(\frac{\alpha_{j}}{\alpha_{1}}\Bigr)^{n}=1 . \]</span>
+      而 <span class="m" data-tex="\alpha_{j}/\alpha_{1}">\(\alpha_{j}/\alpha_{1}\)</span> 是<em>实数</em>，实数中满足 <span class="m" data-tex="t^{n}=1">\(t^{n}=1\)</span> 的只有 <span class="m" data-tex="t=\pm1">\(t=\pm1\)</span>。所以 <span class="m" data-tex="\alpha_{2},\alpha_{3}\in\{\alpha_{1},-\alpha_{1}\}">\(\alpha_{2},\alpha_{3}\in\{\alpha_{1},-\alpha_{1}\}\)</span>，三个互不相同的数挤在两个值里——矛盾。</li>
+  </ol>
+  <div class="hint"><b>结论怎么读&ensp;</b><span class="m" data-tex="x^{3}-3x+1=0">\(x^{3}-3x+1=0\)</span> 的根全是实数，可它<em>确实</em>可用根式解（三次方程都可以）。所以任何一个把它解出来的根式塔，塔尖 <span class="m" data-tex="F_{m}">\(F_{m}\)</span> 都必须<strong>严格大于</strong> <span class="m" data-tex="E">\(E\)</span>——也就是说，表达式里必须出现不在 <span class="m" data-tex="E">\(E\)</span> 中的数，而 <span class="m" data-tex="E">\(E\)</span> 已经含了全部三个根，多出来的只能是虚数。Cardano 公式里那个 <span class="m" data-tex="\sqrt{-3}">\(\sqrt{-3}\)</span> 躲不掉。<br>
+  这个现象叫 <em>casus irreducibilis</em>（不可约情形）。原文说"这个问题很容易被忽略，至少我本人就在相当长一段时间内没有意识到这一点"——它值得单独花二十分钟。</div>
+</div>
+
+<div class="prob note">
+  <div class="head"><span class="label">注记 F</span><span class="badge b-note">注记</span><span class="stars">★★★★☆</span></div>
+  <p>一般的 casus irreducibilis：设 <span class="m" data-tex="f\in\Q[x]">\(f\in\Q[x]\)</span> 不可约、三次、三根全实，则 <span class="m" data-tex="f">\(f\)</span> 的根不可能落在任何<em>实</em>根式塔里（不必假设 <span class="m" data-tex="[E:\Q]=3">\([E:\Q]=3\)</span>）。Wantzel 早在 1843 年就注意到了这件事。</p>
+  <p>推论：<strong>三、四次方程的求根公式中出现复数是不可避免的</strong>——不是公式不够聪明，而是原理上做不到。这也解释了为什么 Cardano 在 16 世纪会被"负数的平方根"逼得不得不认真对待复数：复数不是为了解 <span class="m" data-tex="x^{2}+1=0">\(x^{2}+1=0\)</span> 才被发明的（那个方程可以直接宣布无解），而是为了写出<em>实数解</em>才不得不引入的。</p>
+</div>
+
+
+<h2 id="s2"><span class="num">§ 2</span>把塔标准化：添单位根</h2>
+
+<p>现在开始改造塔。第一步只做两件事：把各层的方次<strong>统一</strong>，再把所有单位根<strong>一次性添到塔基</strong>。</p>
+
+<div class="prob">
+  <div class="head"><span class="label">问题 72</span><span class="badge b-must">必做</span><span class="badge b-orig">原文 问题 55</span><span class="stars">★★☆☆☆</span></div>
+  <p>设有根式扩张塔 <span class="m" data-tex="F=F_{0}\subseteq F_{1}\subseteq\cdots\subseteq F_{m}">\(F=F_{0}\subseteq F_{1}\subseteq\cdots\subseteq F_{m}\)</span>，其中 <span class="m" data-tex="F_{i+1}=F_{i}(\alpha_{i})">\(F_{i+1}=F_{i}(\alpha_{i})\)</span>、<span class="m" data-tex="\alpha_{i}^{n_{i}}=\beta_{i}\in F_{i}">\(\alpha_{i}^{n_{i}}=\beta_{i}\in F_{i}\)</span>。</p>
+  <ol class="sub">
+    <li>令 <span class="m" data-tex="n=\lcm(n_{0},\dots,n_{m-1})">\(n=\lcm(n_{0},\dots,n_{m-1})\)</span>。则可以假定所有方次都等于 <span class="m" data-tex="n">\(n\)</span>：只需把 <span class="m" data-tex="\beta_{i}">\(\beta_{i}\)</span> 换成 <span class="m" data-tex="\beta_{i}^{\,n/n_{i}}">\(\beta_{i}^{\,n/n_{i}}\)</span>，因为
+      <span class="mb" data-tex="\alpha_{i}^{\,n}=\bigl(\alpha_{i}^{\,n_{i}}\bigr)^{n/n_{i}}=\beta_{i}^{\,n/n_{i}}\in F_{i} .">\[ \alpha_{i}^{\,n}=\bigl(\alpha_{i}^{\,n_{i}}\bigr)^{n/n_{i}}=\beta_{i}^{\,n/n_{i}}\in F_{i} . \]</span></li>
+    <li>设 <span class="m" data-tex="\theta=\mathrm{e}^{2\pi\sqrt{-1}/n}">\(\theta=\mathrm{e}^{2\pi\sqrt{-1}/n}\)</span> 是（本原）<span class="m" data-tex="n">\(n\)</span> 次单位根，则 <span class="m" data-tex="E_{0}=F_{0}(\theta)">\(E_{0}=F_{0}(\theta)\)</span> 是 <span class="m" data-tex="F_{0}">\(F_{0}\)</span> 的根式扩张（因为 <span class="m" data-tex="\theta^{n}=1\in F_{0}">\(\theta^{n}=1\in F_{0}\)</span>）。</li>
+    <li>令 <span class="m" data-tex="E_{i+1}=E_{i}(\alpha_{i})">\(E_{i+1}=E_{i}(\alpha_{i})\)</span>（<span class="m" data-tex="i=0,1,\dots,m-1">\(i=0,1,\dots,m-1\)</span>），则 <span class="m" data-tex="F_{i}\subseteq E_{i}">\(F_{i}\subseteq E_{i}\)</span>，且
+      <span class="mb" data-tex="F\subseteq E_{0}\subseteq E_{1}\subseteq\cdots\subseteq E_{m}">\[ F\subseteq E_{0}\subseteq E_{1}\subseteq\cdots\subseteq E_{m} \]</span>
+      仍是根式扩张塔，并且 <span class="m" data-tex="F_{m}\subseteq E_{m}">\(F_{m}\subseteq E_{m}\)</span>。</li>
+  </ol>
+  <div class="hint"><b>提示&ensp;</b>(3) 对 <span class="m" data-tex="i">\(i\)</span> 归纳：<span class="m" data-tex="E_{i}=F(\theta,\alpha_{0},\dots,\alpha_{i-1})\supseteq F(\alpha_{0},\dots,\alpha_{i-1})=F_{i}">\(E_{i}=F(\theta,\alpha_{0},\dots,\alpha_{i-1})\supseteq F(\alpha_{0},\dots,\alpha_{i-1})=F_{i}\)</span>。每层仍是添一个 <span class="m" data-tex="n">\(n\)</span> 次根，故仍是根式塔。</div>
+  <div class="hint"><b>这一步买到的东西&ensp;</b><span class="m" data-tex="E_{i}">\(E_{i}\)</span> 里含<em>全部</em> <span class="m" data-tex="n">\(n\)</span> 次单位根 <span class="m" data-tex="1,\theta,\dots,\theta^{n-1}">\(1,\theta,\dots,\theta^{n-1}\)</span>。于是 <span class="m" data-tex="x^{n}-\beta_{i}">\(x^{n}-\beta_{i}\)</span> 的<strong>所有</strong>根
+  <span class="mb" data-tex="\alpha_{i},\ \alpha_{i}\theta,\ \alpha_{i}\theta^{2},\ \dots,\ \alpha_{i}\theta^{n-1}">\[ \alpha_{i},\ \alpha_{i}\theta,\ \alpha_{i}\theta^{2},\ \dots,\ \alpha_{i}\theta^{n-1} \]</span>
+  统统落在 <span class="m" data-tex="E_{i+1}=E_{i}(\alpha_{i})">\(E_{i+1}=E_{i}(\alpha_{i})\)</span> 里——原来的 <span class="m" data-tex="F_{i+1}">\(F_{i+1}\)</span> 只保证含一个根，现在含全部。也就是说 <span class="m" data-tex="E_{i+1}">\(E_{i+1}\)</span> 是 <span class="m" data-tex="x^{n}-\beta_{i}">\(x^{n}-\beta_{i}\)</span> 在 <span class="m" data-tex="E_{i}">\(E_{i}\)</span> 上的<strong>分裂域</strong>。<br>
+  <strong>把"只含一个根"变成"含全部根"，是本篇所有手术的共同目的。</strong>因为第三篇的字典只对分裂域说话。</div>
+</div>
+
+<div class="errata">
+  <span class="tag">订正</span>
+  <p>原文问题 55(1) 写作"用 <span class="m" data-tex="\beta_{n/n_{i}}^{i}">\(\beta_{n/n_{i}}^{i}\)</span> 替换 <span class="m" data-tex="\beta_{i}">\(\beta_{i}\)</span>"（下标 <span class="m" data-tex="n/n_{i}">\(n/n_{i}\)</span>、上标 <span class="m" data-tex="i">\(i\)</span>），应为 <strong><span class="m" data-tex="\beta_{i}^{\,n/n_{i}}">\(\beta_{i}^{\,n/n_{i}}\)</span></strong>：下标 <span class="m" data-tex="i">\(i\)</span> 标记第几层，上标 <span class="m" data-tex="n/n_{i}">\(n/n_{i}\)</span> 是幂次。</p>
+</div>
+
+<div class="prob">
+  <div class="head"><span class="label">问题 73</span><span class="badge b-must">必做</span><span class="badge b-orig">原文 问题 56</span><span class="stars">★★☆☆☆</span></div>
+  <p><span class="m" data-tex="E_{i+1}/E_{i}">\(E_{i+1}/E_{i}\)</span> 是 Galois 扩张。</p>
+  <div class="hint"><b>提示&ensp;</b>一句话：由问题 72 的讨论，<span class="m" data-tex="E_{i+1}">\(E_{i+1}\)</span> 是 <span class="m" data-tex="x^{n}-\beta_{i}\in E_{i}[x]">\(x^{n}-\beta_{i}\in E_{i}[x]\)</span> 的分裂域，再引用第三篇问题 60 的 <span class="m" data-tex="(5)\Rightarrow(1)">\((5)\Rightarrow(1)\)</span>（即第三篇问题 68）。<br>
+  <b>为什么这一步"至关重要"（原文语）&ensp;</b>要用 Galois 群处理方程，就必须在 Galois 扩张上考虑：一般扩张的 Galois 群可能小得毫无信息（第二篇问题 39：<span class="m" data-tex="\Gal(\Q(\sqrt[3]2)/\Q)=\{\id\}">\(\Gal(\Q(\sqrt[3]2)/\Q)=\{\id\}\)</span>，一个 3 次扩张的对称群只有一个元素，什么也算不出来）。</div>
+</div>
+
+<div class="prob">
+  <div class="head"><span class="label">问题 74</span><span class="badge b-must">必做</span><span class="badge b-orig">原文 问题 57</span><span class="stars">★★☆☆☆</span></div>
+  <p>可是我们要的不只是"每层对<em>下一层</em>是 Galois"，而是"每层对<strong>塔基 <span class="m" data-tex="F">\(F\)</span></strong> 都是 Galois"。看看现状：</p>
+  <ol class="sub">
+    <li><span class="m" data-tex="E_{0}=F(\theta)">\(E_{0}=F(\theta)\)</span> 是 <span class="m" data-tex="x^{n}-1\in F[x]">\(x^{n}-1\in F[x]\)</span> 的分裂域，故 <span class="m" data-tex="E_{0}/F">\(E_{0}/F\)</span> 是 Galois 扩张；</li>
+    <li><span class="m" data-tex="E_{1}=E_{0}(\alpha_{0})=F(\theta,\alpha_{0})">\(E_{1}=E_{0}(\alpha_{0})=F(\theta,\alpha_{0})\)</span> 是 <span class="m" data-tex="x^{n}-\beta_{0}\in F[x]">\(x^{n}-\beta_{0}\in F[x]\)</span> 的分裂域（注意 <span class="m" data-tex="\beta_{0}\in F_{0}=F">\(\beta_{0}\in F_{0}=F\)</span>），故 <span class="m" data-tex="E_{1}/F">\(E_{1}/F\)</span> 是 Galois 扩张；</li>
+    <li><span class="m" data-tex="E_{2}=E_{1}(\alpha_{1})">\(E_{2}=E_{1}(\alpha_{1})\)</span> 是 <span class="m" data-tex="x^{n}-\beta_{1}\in E_{1}[x]">\(x^{n}-\beta_{1}\in E_{1}[x]\)</span> 的分裂域，故 <span class="m" data-tex="E_{2}/E_{1}">\(E_{2}/E_{1}\)</span> 是 Galois 扩张；</li>
+    <li><strong>但 <span class="m" data-tex="\beta_{1}">\(\beta_{1}\)</span> 未必属于 <span class="m" data-tex="F">\(F\)</span>，所以 <span class="m" data-tex="E_{2}/F">\(E_{2}/F\)</span> 未必是 Galois 扩张。</strong></li>
+  </ol>
+  <div class="hint"><b>提示&ensp;</b>(2) 中要说明"分裂域恰是 <span class="m" data-tex="F(\theta,\alpha_{0})">\(F(\theta,\alpha_{0})\)</span>"：<span class="m" data-tex="x^{n}-\beta_{0}">\(x^{n}-\beta_{0}\)</span> 的根是 <span class="m" data-tex="\alpha_{0}\theta^{k}">\(\alpha_{0}\theta^{k}\)</span>，把它们全添进 <span class="m" data-tex="F">\(F\)</span> 就得到 <span class="m" data-tex="\alpha_{0}">\(\alpha_{0}\)</span> 与 <span class="m" data-tex="\theta=(\alpha_{0}\theta)/\alpha_{0}">\(\theta=(\alpha_{0}\theta)/\alpha_{0}\)</span>，反之显然。<br>
+  <b>(4) 就是本篇的核心困难&ensp;</b>"这就是困难所在！"——原文语。塔一层层往上，Galois 性只在<em>相邻</em>两层之间成立，跨层就断了。而我们要研究的 <span class="m" data-tex="\Gal(\ \cdot\ /F)">\(\Gal(\ \cdot\ /F)\)</span> 需要对 <span class="m" data-tex="F">\(F\)</span> 是 Galois 的。§3 就是把这个断裂补上。</div>
+</div>
+
+
+<h2 id="s3"><span class="num">§ 3</span>Kummer 扩张塔</h2>
+
+<div class="ed">
+  <span class="tag">编者注</span>
+  <p>这一节的想法可以先用一句话说清楚，原文没有明说，但说清楚之后两道题都会容易很多：</p>
+  <p><strong><span class="m" data-tex="E_{2}/F">\(E_{2}/F\)</span> 不是 Galois，是因为 <span class="m" data-tex="E_{2}">\(E_{2}\)</span> 只处理了 <span class="m" data-tex="\beta_{1}">\(\beta_{1}\)</span> 一个数，而 <span class="m" data-tex="\beta_{1}">\(\beta_{1}\)</span> 在 <span class="m" data-tex="F">\(F\)</span> 上还有别的共轭 <span class="m" data-tex="\gamma_{2},\dots,\gamma_{k}">\(\gamma_{2},\dots,\gamma_{k}\)</span>。补救办法就是"一视同仁"：把 <span class="m" data-tex="x^{n}-\gamma_{j}">\(x^{n}-\gamma_{j}\)</span> 的根也一并添进来。</strong>添完之后，得到的域是一个<em><span class="m" data-tex="F">\(F\)</span> 上</em>多项式的分裂域，于是自动对 <span class="m" data-tex="F">\(F\)</span> 是 Galois 的。</p>
+  <p>这就是所谓的"对称化"手法：<em>凡是想让某个东西对 <span class="m" data-tex="F">\(F\)</span> 是 Galois 的，就把它在 <span class="m" data-tex="F">\(F\)</span> 上的全部共轭一起拉进来。</em>与第三篇问题 57(2) 中"把 <span class="m" data-tex="\alpha">\(\alpha\)</span> 的全部轨道乘起来得到 <span class="m" data-tex="F">\(F\)</span> 上的多项式"是同一个动作。</p>
+</div>
+
+<div class="prob peak">
+  <div class="head"><span class="label">问题 75</span><span class="badge b-peak">高峰</span><span class="badge b-must">必做</span><span class="badge b-orig">原文 问题 58</span><span class="stars">★★★☆☆</span></div>
+  <p>取 <span class="m" data-tex="K_{0}=E_{0}">\(K_{0}=E_{0}\)</span>、<span class="m" data-tex="K_{1}=E_{1}">\(K_{1}=E_{1}\)</span>（问题 74 说它们已经对 <span class="m" data-tex="F">\(F\)</span> 是 Galois 的）。设 <span class="m" data-tex="\beta_{1}\in E_{1}">\(\beta_{1}\in E_{1}\)</span> 在 <span class="m" data-tex="F">\(F\)</span> 上的最小多项式为 <span class="m" data-tex="f_{1}(x)">\(f_{1}(x)\)</span>。</p>
+  <ol class="sub">
+    <li><span class="m" data-tex="E_{1}/F">\(E_{1}/F\)</span> 是 Galois 扩张，故（第三篇问题 58）<span class="m" data-tex="f_{1}(x)">\(f_{1}(x)\)</span> 的根全在 <span class="m" data-tex="E_{1}">\(E_{1}\)</span> 中，设为 <span class="m" data-tex="\beta_{1},\gamma_{2},\dots,\gamma_{k}">\(\beta_{1},\gamma_{2},\dots,\gamma_{k}\)</span>，于是
+      <span class="mb" data-tex="f_{1}(x)=(x-\beta_{1})(x-\gamma_{2})\cdots(x-\gamma_{k}) .">\[ f_{1}(x)=(x-\beta_{1})(x-\gamma_{2})\cdots(x-\gamma_{k}) . \]</span></li>
+    <li>令
+      <span class="mb" data-tex="g(x)=f_{1}(x^{n})=(x^{n}-\beta_{1})(x^{n}-\gamma_{2})\cdots(x^{n}-\gamma_{k}) ,">\[ g(x)=f_{1}(x^{n})=(x^{n}-\beta_{1})(x^{n}-\gamma_{2})\cdots(x^{n}-\gamma_{k}) , \]</span>
+      则 <span class="m" data-tex="g(x)\in F[x]">\(g(x)\in F[x]\)</span>。令 <span class="m" data-tex="K_{2}">\(K_{2}\)</span> 为 <span class="m" data-tex="g(x)\,(x^{n}-\beta_{0})">\(g(x)\,(x^{n}-\beta_{0})\)</span> 在 <span class="m" data-tex="F">\(F\)</span> 上的分裂域，则 <span class="m" data-tex="K_{2}/F">\(K_{2}/F\)</span> 是 Galois 扩张，且 <span class="m" data-tex="K_{1}\subseteq K_{2}">\(K_{1}\subseteq K_{2}\)</span>、<span class="m" data-tex="E_{2}\subseteq K_{2}">\(E_{2}\subseteq K_{2}\)</span>。</li>
+    <li><span class="m" data-tex="K_{2}/K_{1}">\(K_{2}/K_{1}\)</span> 是由一系列根式扩张得到的（逐个添 <span class="m" data-tex="x^{n}-\beta_{1},x^{n}-\gamma_{2},\dots">\(x^{n}-\beta_{1},x^{n}-\gamma_{2},\dots\)</span> 的根），称为 <strong>Kummer 扩张</strong>。</li>
+  </ol>
+  <div class="hint"><b>提示&ensp;</b>(2) 中"<span class="m" data-tex="g\in F[x]">\(g\in F[x]\)</span>"用的是第一个等式 <span class="m" data-tex="g(x)=f_{1}(x^{n})">\(g(x)=f_{1}(x^{n})\)</span>：<span class="m" data-tex="f_{1}\in F[x]">\(f_{1}\in F[x]\)</span>，代入 <span class="m" data-tex="x^{n}">\(x^{n}\)</span> 仍在 <span class="m" data-tex="F[x]">\(F[x]\)</span> 中。第二个等式（分解式）只是把 (1) 代进去，用来看清 <span class="m" data-tex="g">\(g\)</span> 的根是什么。<br>
+  <span class="m" data-tex="K_{1}\subseteq K_{2}">\(K_{1}\subseteq K_{2}\)</span>：<span class="m" data-tex="K_{2}">\(K_{2}\)</span> 含 <span class="m" data-tex="x^{n}-\beta_{0}">\(x^{n}-\beta_{0}\)</span> 的全部根，故含 <span class="m" data-tex="\alpha_{0}">\(\alpha_{0}\)</span> 与 <span class="m" data-tex="\theta">\(\theta\)</span>，于是含 <span class="m" data-tex="K_{1}=F(\theta,\alpha_{0})">\(K_{1}=F(\theta,\alpha_{0})\)</span>。<span class="m" data-tex="E_{2}\subseteq K_{2}">\(E_{2}\subseteq K_{2}\)</span>：<span class="m" data-tex="K_{2}">\(K_{2}\)</span> 还含 <span class="m" data-tex="x^{n}-\beta_{1}">\(x^{n}-\beta_{1}\)</span> 的根 <span class="m" data-tex="\alpha_{1}">\(\alpha_{1}\)</span>。<br>
+  <b>为什么要把 <span class="m" data-tex="x^{n}-\beta_{0}">\(x^{n}-\beta_{0}\)</span> 也乘进去&ensp;</b>否则 <span class="m" data-tex="g">\(g\)</span> 的分裂域未必含 <span class="m" data-tex="\theta">\(\theta\)</span> 和 <span class="m" data-tex="\alpha_{0}">\(\alpha_{0}\)</span>，就不能保证 <span class="m" data-tex="K_{1}\subseteq K_{2}">\(K_{1}\subseteq K_{2}\)</span>。这个细节原文写了（"令 <span class="m" data-tex="K_{2}">\(K_{2}\)</span> 为 <span class="m" data-tex="g(x)(x^{n}-\beta_{0})">\(g(x)(x^{n}-\beta_{0})\)</span> 的分裂域"），但没解释，容易被当成多余。</div>
+</div>
+
+<div class="prob peak">
+  <div class="head"><span class="label">问题 76</span><span class="badge b-peak">高峰</span><span class="badge b-must">必做</span><span class="badge b-orig">原文 问题 59</span><span class="stars">★★★★☆</span></div>
+  <p>设 <span class="m" data-tex="F=F_{0}\subseteq F_{1}\subseteq\cdots\subseteq F_{m}">\(F=F_{0}\subseteq F_{1}\subseteq\cdots\subseteq F_{m}\)</span> 为根式扩张塔，则存在 <strong>Kummer 扩张塔</strong></p>
+  <span class="mb" data-tex="F\subseteq K_{0}\subseteq K_{1}\subseteq\cdots\subseteq K_{m}">\[ F\subseteq K_{0}\subseteq K_{1}\subseteq\cdots\subseteq K_{m} \]</span>
+  <p>使得</p>
+  <ol class="sub">
+    <li><span class="m" data-tex="F_{i}\subseteq K_{i}">\(F_{i}\subseteq K_{i}\)</span>；</li>
+    <li><span class="m" data-tex="K_{i}/K_{i-1}">\(K_{i}/K_{i-1}\)</span> 是 Kummer 扩张（由一串添 <span class="m" data-tex="n">\(n\)</span> 次根得到）；</li>
+    <li><span class="m" data-tex="K_{i}/F">\(K_{i}/F\)</span> 是 Galois 扩张。</li>
+  </ol>
+  <div class="hint"><b>归纳的骨架（本稿补写）&ensp;</b>原文只说"以此类推"。把归纳步骤写出来是这样的：<br>
+  <em>归纳假设</em>：已造好 <span class="m" data-tex="K_{i}">\(K_{i}\)</span>，满足 <span class="m" data-tex="E_{i}\subseteq K_{i}">\(E_{i}\subseteq K_{i}\)</span>（从而 <span class="m" data-tex="F_{i}\subseteq K_{i}">\(F_{i}\subseteq K_{i}\)</span>）且 <span class="m" data-tex="K_{i}/F">\(K_{i}/F\)</span> 是 Galois 扩张，并且 <span class="m" data-tex="K_{i}">\(K_{i}\)</span> 是某个 <span class="m" data-tex="h_{i}(x)\in F[x]">\(h_{i}(x)\in F[x]\)</span> 在 <span class="m" data-tex="F">\(F\)</span> 上的分裂域。<br>
+  <em>归纳一步</em>：<span class="m" data-tex="\beta_{i}\in F_{i}\subseteq K_{i}">\(\beta_{i}\in F_{i}\subseteq K_{i}\)</span>。取 <span class="m" data-tex="\beta_{i}">\(\beta_{i}\)</span> 在 <span class="m" data-tex="F">\(F\)</span> 上的最小多项式 <span class="m" data-tex="f_{i}(x)">\(f_{i}(x)\)</span>；由 <span class="m" data-tex="K_{i}/F">\(K_{i}/F\)</span> 正规，<span class="m" data-tex="f_{i}">\(f_{i}\)</span> 的全部根 <span class="m" data-tex="\beta_{i}=\delta_{1},\delta_{2},\dots,\delta_{k}">\(\beta_{i}=\delta_{1},\delta_{2},\dots,\delta_{k}\)</span> 都在 <span class="m" data-tex="K_{i}">\(K_{i}\)</span> 中。令
+  <span class="mb" data-tex="K_{i+1}=\ h_{i}(x)\cdot f_{i}(x^{n})\ \text{在}\ F\ \text{上的分裂域} .">\[ K_{i+1}=\ h_{i}(x)\cdot f_{i}(x^{n})\ \text{在}\ F\ \text{上的分裂域} . \]</span>
+  则：<span class="m" data-tex="K_{i}\subseteq K_{i+1}">\(K_{i}\subseteq K_{i+1}\)</span>（因为 <span class="m" data-tex="h_{i}">\(h_{i}\)</span> 的根都在里面）；<span class="m" data-tex="\alpha_{i}">\(\alpha_{i}\)</span> 是 <span class="m" data-tex="x^{n}-\beta_{i}">\(x^{n}-\beta_{i}\)</span> 的根、而 <span class="m" data-tex="x^{n}-\beta_{i}\mid f_{i}(x^{n})">\(x^{n}-\beta_{i}\mid f_{i}(x^{n})\)</span>，故 <span class="m" data-tex="\alpha_{i}\in K_{i+1}">\(\alpha_{i}\in K_{i+1}\)</span>，于是 <span class="m" data-tex="E_{i+1}=E_{i}(\alpha_{i})\subseteq K_{i+1}">\(E_{i+1}=E_{i}(\alpha_{i})\subseteq K_{i+1}\)</span>；<span class="m" data-tex="K_{i+1}/F">\(K_{i+1}/F\)</span> 是 <span class="m" data-tex="F">\(F\)</span> 上多项式的分裂域故是 Galois 扩张；而 <span class="m" data-tex="K_{i+1}">\(K_{i+1}\)</span> 由 <span class="m" data-tex="K_{i}">\(K_{i}\)</span> 添上 <span class="m" data-tex="x^{n}-\delta_{j}">\(x^{n}-\delta_{j}\)</span>（<span class="m" data-tex="j=1,\dots,k">\(j=1,\dots,k\)</span>）的全部根得到，每一步都是添 <span class="m" data-tex="n">\(n\)</span> 次根，故 <span class="m" data-tex="K_{i+1}/K_{i}">\(K_{i+1}/K_{i}\)</span> 是 Kummer 扩张。归纳完成。</div>
+  <div class="hint"><b>本节做完之后手上有什么&ensp;</b>如果 <span class="m" data-tex="f(x)=0">\(f(x)=0\)</span> 可用根式解，那么把它的根式塔改造成 Kummer 塔，就得到
+  <span class="mb" data-tex="F\subseteq K_{0}\subseteq K_{1}\subseteq\cdots\subseteq K_{m},\qquad E\subseteq F_{m}\subseteq K_{m} ,">\[ F\subseteq K_{0}\subseteq K_{1}\subseteq\cdots\subseteq K_{m},\qquad E\subseteq F_{m}\subseteq K_{m} , \]</span>
+  其中<strong>每个 <span class="m" data-tex="K_{i}/F">\(K_{i}/F\)</span> 都是 Galois 扩张，每层 <span class="m" data-tex="K_{i}/K_{i-1}">\(K_{i}/K_{i-1}\)</span> 都是"添一串 <span class="m" data-tex="n">\(n\)</span> 次根"</strong>。这是一个完全可以用群来分析的对象。§4 起就只跟这个塔打交道。</div>
+</div>
+
+
+<h2 id="s4"><span class="num">§ 4</span>Galois 对应</h2>
+
+<div class="ed">
+  <span class="tag">编者注</span>
+  <p>原文这一节先列问题 60（<span class="m" data-tex="K_{j}/K_{i}">\(K_{j}/K_{i}\)</span> 是 Galois 扩张），紧接着说"它实际上是如下更一般的结论的推论"，然后才给问题 61。<strong>这是原文第四次出现的顺序倒挂</strong>（第二篇两次，第三篇一次）。本稿把一般结论提前。</p>
+  <p>顺带说一句：这类倒挂在写作时非常自然（先说自己关心的，再说为什么成立），但对<em>自学</em>的读者伤害很大，因为他会试图当场证明那个特例，而所需的一般工具还在后面。这也是本系列各篇最主要的一类改动。</p>
+</div>
+
+<div class="prob">
+  <div class="head"><span class="label">问题 77</span><span class="badge b-must">必做</span><span class="badge b-orig">原文 问题 61</span><span class="stars">★☆☆☆☆</span></div>
+  <p>设 <span class="m" data-tex="F\subseteq K\subseteq E">\(F\subseteq K\subseteq E\)</span>，且 <span class="m" data-tex="E/F">\(E/F\)</span> 为 Galois 扩张，则 <span class="m" data-tex="E/K">\(E/K\)</span> 也是 Galois 扩张。</p>
+  <div class="hint"><b>提示&ensp;</b>由第三篇问题 60，存在 <span class="m" data-tex="f(x)\in F[x]">\(f(x)\in F[x]\)</span> 使 <span class="m" data-tex="E">\(E\)</span> 是 <span class="m" data-tex="f">\(f\)</span> 在 <span class="m" data-tex="F">\(F\)</span> 上的分裂域。把 <span class="m" data-tex="f">\(f\)</span> 看成 <span class="m" data-tex="K[x]">\(K[x]\)</span> 中的元素：它的根不变，而 <span class="m" data-tex="K">\(K\)</span> 添上这些根得到的域夹在 <span class="m" data-tex="E">\(E\)</span> 与 <span class="m" data-tex="E">\(E\)</span> 之间，故仍是 <span class="m" data-tex="E">\(E\)</span>。于是 <span class="m" data-tex="E">\(E\)</span> 是 <span class="m" data-tex="f">\(f\)</span> 在 <span class="m" data-tex="K">\(K\)</span> 上的分裂域，再用第三篇问题 60 即得。<br>
+  <b>留意反向不成立&ensp;</b><span class="m" data-tex="E/K">\(E/K\)</span> 与 <span class="m" data-tex="K/F">\(K/F\)</span> 都 Galois，推不出 <span class="m" data-tex="E/F">\(E/F\)</span> Galois。例子就在手边：<span class="m" data-tex="\Q\subseteq\Q(\sqrt[3]2)\subseteq\Q(\sqrt[3]2,\omega)">\(\Q\subseteq\Q(\sqrt[3]2)\subseteq\Q(\sqrt[3]2,\omega)\)</span>，上面一层是 Galois（2 次分裂域），下面一层不是（第二篇问题 39）。<strong>Galois 性对"上半段"是继承的，对"下半段"不是。</strong>这个不对称正是 §5 要用正规子群来刻画的东西。</div>
+</div>
+
+<div class="prob">
+  <div class="head"><span class="label">问题 78</span><span class="badge b-must">必做</span><span class="badge b-orig">原文 问题 60</span><span class="stars">★☆☆☆☆</span></div>
+  <p>对 Kummer 扩张塔和任意 <span class="m" data-tex="i\lt j">\(i\lt j\)</span>，<span class="m" data-tex="K_{j}/K_{i}">\(K_{j}/K_{i}\)</span> 都是 Galois 扩张。</p>
+  <div class="hint"><b>提示&ensp;</b><span class="m" data-tex="K_{j}/F">\(K_{j}/F\)</span> 是 Galois（问题 76(3)），且 <span class="m" data-tex="F\subseteq K_{i}\subseteq K_{j}">\(F\subseteq K_{i}\subseteq K_{j}\)</span>，用问题 77。</div>
+</div>
+
+<div class="prob">
+  <div class="head"><span class="label">问题 79</span><span class="badge b-must">必做</span><span class="badge b-orig">原文 问题 62</span><span class="stars">★☆☆☆☆</span></div>
+  <p>设 <span class="m" data-tex="E/F">\(E/F\)</span> 是 Galois 扩张、<span class="m" data-tex="F\subseteq K\subseteq E">\(F\subseteq K\subseteq E\)</span>。则 <span class="m" data-tex="\Gal(E/K)">\(\Gal(E/K)\)</span> 是 <span class="m" data-tex="\Gal(E/F)">\(\Gal(E/F)\)</span> 的子群，且</p>
+  <span class="mb" data-tex="\Gal(E/K)=\{\,\sigma\in\Gal(E/F)\mid \sigma|_{K}=\id\,\} .">\[ \Gal(E/K)=\{\,\sigma\in\Gal(E/F)\mid \sigma|_{K}=\id\,\} . \]</span>
+  <div class="hint"><b>提示&ensp;</b>两边互相包含，都是定义展开：<span class="m" data-tex="\sigma">\(\sigma\)</span> 在 <span class="m" data-tex="K">\(K\)</span> 上恒等 <span class="m" data-tex="\iff">\(\iff\)</span> <span class="m" data-tex="\sigma">\(\sigma\)</span> 是 <span class="m" data-tex="K">\(K\)</span>-线性的。<strong>这个等式是整个 Galois 对应的接口</strong>：它把"中间域"翻译成"固定住这个域的那些对称"。</div>
+</div>
+
+<div class="prob">
+  <div class="head"><span class="label">问题 80（Galois 对应）</span><span class="badge b-must">必做</span><span class="badge b-orig">原文 问题 63</span><span class="stars">★★★☆☆</span></div>
+  <p>设 <span class="m" data-tex="E/F">\(E/F\)</span> 是 Galois 扩张，<span class="m" data-tex="G=\Gal(E/F)">\(G=\Gal(E/F)\)</span>。对 <span class="m" data-tex="G">\(G\)</span> 的任意子群 <span class="m" data-tex="H">\(H\)</span> 定义</p>
+  <span class="mb" data-tex="\Inv(H)=\{\,\alpha\in E\mid \sigma(\alpha)=\alpha,\ \forall\sigma\in H\,\}\ \ (=E^{H}) .">\[ \Inv(H)=\{\,\alpha\in E\mid \sigma(\alpha)=\alpha,\ \forall\sigma\in H\,\}\ \ (=E^{H}) . \]</span>
+  <ol class="sub">
+    <li><span class="m" data-tex="\Inv(H)">\(\Inv(H)\)</span> 是一个数域，且 <span class="m" data-tex="F\subseteq\Inv(H)\subseteq E">\(F\subseteq\Inv(H)\subseteq E\)</span>；</li>
+    <li>对任意子群 <span class="m" data-tex="H\le G">\(H\le G\)</span> 有 <span class="m" data-tex="\Gal\bigl(E/\Inv(H)\bigr)=H">\(\Gal\bigl(E/\Inv(H)\bigr)=H\)</span>；</li>
+    <li>对任意中间域 <span class="m" data-tex="F\subseteq K\subseteq E">\(F\subseteq K\subseteq E\)</span> 有 <span class="m" data-tex="\Inv\bigl(\Gal(E/K)\bigr)=K">\(\Inv\bigl(\Gal(E/K)\bigr)=K\)</span>；</li>
+    <li>于是 <span class="m" data-tex="H\mapsto\Inv(H)">\(H\mapsto\Inv(H)\)</span> 与 <span class="m" data-tex="K\mapsto\Gal(E/K)">\(K\mapsto\Gal(E/K)\)</span> 是互逆的一一对应：
+      <span class="mb" data-tex="\{\,G\ \text{的子群}\,\}\ \longleftrightarrow\ \{\,E/F\ \text{的中间域}\,\} ,">\[ \{\,G\ \text{的子群}\,\}\ \longleftrightarrow\ \{\,E/F\ \text{的中间域}\,\} , \]</span>
+      而且它<strong>反转包含关系</strong>：<span class="m" data-tex="H_{1}\subseteq H_{2}\iff\Inv(H_{1})\supseteq\Inv(H_{2})">\(H_{1}\subseteq H_{2}\iff\Inv(H_{1})\supseteq\Inv(H_{2})\)</span>；</li>
+    <li>词典：<span class="m" data-tex="|H|=[E:\Inv(H)]">\(|H|=[E:\Inv(H)]\)</span>，从而 <span class="m" data-tex="[\Inv(H):F]=|G|/|H|">\([\Inv(H):F]=|G|/|H|\)</span>（即 <span class="m" data-tex="H">\(H\)</span> 在 <span class="m" data-tex="G">\(G\)</span> 中的<strong>指数</strong>）。</li>
+  </ol>
+  <div class="hint"><b>提示&ensp;</b>(2) <span class="m" data-tex="H">\(H\)</span> 是 <span class="m" data-tex="\Aut(E)">\(\Aut(E)\)</span> 的有限子群、<span class="m" data-tex="\Inv(H)=E^{H}">\(\Inv(H)=E^{H}\)</span>，直接引用第三篇的 Artin 定理（问题 50）。<br>
+  (3) 由问题 77，<span class="m" data-tex="E/K">\(E/K\)</span> 是 Galois 扩张；再由第三篇问题 60 的 (1)<span class="m" data-tex="\Leftrightarrow">\(\Leftrightarrow\)</span>(2)，<span class="m" data-tex="K">\(K\)</span> 就是 <span class="m" data-tex="\Gal(E/K)">\(\Gal(E/K)\)</span> 的不变子域，即 <span class="m" data-tex="\Inv(\Gal(E/K))=K">\(\Inv(\Gal(E/K))=K\)</span>。<br>
+  (4) 就是 (2)(3) 合起来："两个方向复合都回到原处"正是互逆一一对应的定义。反序性：<span class="m" data-tex="H">\(H\)</span> 越大，被它全部固定的元素越少。<br>
+  (5) 第一式是 Artin 定理，第二式再用乘法公式 <span class="m" data-tex="[E:F]=[E:\Inv(H)]\,[\Inv(H):F]">\([E:F]=[E:\Inv(H)]\,[\Inv(H):F]\)</span> 与 <span class="m" data-tex="|G|=[E:F]">\(|G|=[E:F]\)</span>。<br>
+  <b>回头看两个例子&ensp;</b>第三篇问题 54、55 的两张表就是这个定理的实例：那里的"子群 <span class="m" data-tex="\leftrightarrow">\(\leftrightarrow\)</span> 不变子域"逐行对应，"<span class="m" data-tex="|H|=[E:E^{H}]">\(|H|=[E:E^{H}]\)</span>"逐行成立，格图上下颠倒。<strong>如果那两道题算过了，这道题只是给它起个名字。</strong>如果没算，现在回去算。</div>
+</div>
+
+<div class="prob">
+  <div class="head"><span class="label">问题 81</span><span class="badge b-must">必做</span><span class="badge b-orig">原文 问题 64</span><span class="stars">★☆☆☆☆</span></div>
+  <p>（有限）Galois 扩张 <span class="m" data-tex="E/F">\(E/F\)</span> 的中间域只有<em>有限</em>个。</p>
+  <div class="hint"><b>提示&ensp;</b><span class="m" data-tex="G">\(G\)</span> 是有限群，有限集合的子集只有有限个，故子群只有有限个；由问题 80 的一一对应，中间域也只有有限个。<br>
+  <b>这个结论其实很惊人&ensp;</b>比如 <span class="m" data-tex="[E:\Q]=4">\([E:\Q]=4\)</span> 的 Galois 扩张，中间域最多 5 个（第三篇问题 54 里正好 5 个）。而如果去掉 Galois 的假设，结论就可能不成立——例如特征 <span class="m" data-tex="p">\(p\)</span> 的域上的某些 4 次扩张有无穷多个中间域。在数域上，任何有限扩张都嵌在一个有限 Galois 扩张里，所以中间域也总是有限个。</div>
+</div>
+
+
+<h2 id="s5"><span class="num">§ 5</span>同态、核与陪集</h2>
+
+<p>设 <span class="m" data-tex="f(x)=0">\(f(x)=0\)</span> 可用根式解，取问题 76 的 Kummer 塔，于是</p>
+<span class="mb" data-tex="F\subseteq E\subseteq K_{m} ,">\[ F\subseteq E\subseteq K_{m} , \]</span>
+<p>三个扩张 <span class="m" data-tex="K_{m}/F,\ E/F,\ K_{m}/E">\(K_{m}/F,\ E/F,\ K_{m}/E\)</span> 全是 Galois 扩张（<span class="m" data-tex="E/F">\(E/F\)</span> 因为 <span class="m" data-tex="E">\(E\)</span> 是分裂域，另两个由问题 77、78）。记</p>
+<span class="mb" data-tex="G=\Gal(K_{m}/F),\qquad \overline G=\Gal(E/F) .">\[ G=\Gal(K_{m}/F),\qquad \overline G=\Gal(E/F) . \]</span>
+<p>由 <span class="m" data-tex="E/F">\(E/F\)</span> 是 Galois（进而正规）可以证明：对任意 <span class="m" data-tex="\alpha\in E,\ \sigma\in G">\(\alpha\in E,\ \sigma\in G\)</span> 有 <span class="m" data-tex="\sigma(\alpha)\in E">\(\sigma(\alpha)\in E\)</span>。于是 <span class="m" data-tex="\sigma|_{E}\in\overline G">\(\sigma|_{E}\in\overline G\)</span>，我们得到映射</p>
+<span class="mb" data-tex="\pi:G\longrightarrow\overline G,\qquad \pi(\sigma)=\sigma|_{E} .">\[ \pi:G\longrightarrow\overline G,\qquad \pi(\sigma)=\sigma|_{E} . \]</span>
+
+<div class="prob">
+  <div class="head"><span class="label">问题 82</span><span class="badge b-must">必做</span><span class="badge b-orig">原文 问题 65</span><span class="stars">★★★☆☆</span></div>
+  <ol class="sub">
+    <li>先补上面那句话：证明 <span class="m" data-tex="\sigma(E)=E">\(\sigma(E)=E\)</span>（提示：<span class="m" data-tex="E">\(E\)</span> 由 <span class="m" data-tex="f">\(f\)</span> 的全部根生成，<span class="m" data-tex="\sigma">\(\sigma\)</span> 把根排列一下）。再证对任意 <span class="m" data-tex="\sigma,\tau\in G">\(\sigma,\tau\in G\)</span>
+      <span class="mb" data-tex="\pi(\sigma\tau)=\pi(\sigma)\pi(\tau) ,">\[ \pi(\sigma\tau)=\pi(\sigma)\pi(\tau) , \]</span>
+      称 <span class="m" data-tex="\pi">\(\pi\)</span> 为<strong>群同态</strong>。</li>
+    <li><span class="m" data-tex="\overline G">\(\overline G\)</span> 中恒等变换 <span class="m" data-tex="\id_{E}">\(\id_{E}\)</span> 在 <span class="m" data-tex="\pi">\(\pi\)</span> 下的原像为
+      <span class="mb" data-tex="\Ker\pi=\{\,\sigma\in G\mid \sigma|_{E}=\id_{E}\,\}=\Gal(K_{m}/E) ,">\[ \Ker\pi=\{\,\sigma\in G\mid \sigma|_{E}=\id_{E}\,\}=\Gal(K_{m}/E) , \]</span>
+      故 <span class="m" data-tex="\Ker\pi">\(\Ker\pi\)</span> 的元素个数为
+      <span class="mb" data-tex="|\Gal(K_{m}/E)|=[K_{m}:E] .">\[ |\Gal(K_{m}/E)|=[K_{m}:E] . \]</span></li>
+    <li><span class="m" data-tex="\Ker\pi">\(\Ker\pi\)</span> 是 <span class="m" data-tex="G">\(G\)</span> 的子群；而且 <span class="m" data-tex="K_{m}/E">\(K_{m}/E\)</span> 是正规扩张、<span class="m" data-tex="E">\(E\)</span> 恰是 <span class="m" data-tex="\Ker\pi">\(\Ker\pi\)</span> 的不变子域，故称 <span class="m" data-tex="\Ker\pi">\(\Ker\pi\)</span> 为 <span class="m" data-tex="G">\(G\)</span> 的<strong>正规子群</strong>（这样的子群满足一个特别的性质，见下面的提示）。</li>
+    <li>对任意 <span class="m" data-tex="\overline\sigma=\pi(\sigma)\in\Img\pi">\(\overline\sigma=\pi(\sigma)\in\Img\pi\)</span>，其原像为
+      <span class="mb" data-tex="\sigma\Ker\pi=\{\,\sigma\sigma_{0}\mid\sigma_{0}\in\Ker\pi\,\} ,">\[ \sigma\Ker\pi=\{\,\sigma\sigma_{0}\mid\sigma_{0}\in\Ker\pi\,\} , \]</span>
+      称为 <span class="m" data-tex="\Gal(K_{m}/E)">\(\Gal(K_{m}/E)\)</span> 的<strong>左陪集</strong>，其元素个数也是 <span class="m" data-tex="[K_{m}:E]">\([K_{m}:E]\)</span>。</li>
+    <li><span class="m" data-tex="|\Img\pi|=[E:F]">\(|\Img\pi|=[E:F]\)</span>；</li>
+    <li><span class="m" data-tex="\pi">\(\pi\)</span> 是满射。</li>
+  </ol>
+  <div class="hint"><b>提示&ensp;</b>(4) 若 <span class="m" data-tex="\pi(\sigma&#x27;)=\pi(\sigma)">\(\pi(\sigma')=\pi(\sigma)\)</span> 则 <span class="m" data-tex="\pi(\sigma^{-1}\sigma&#x27;)=\id">\(\pi(\sigma^{-1}\sigma')=\id\)</span>，即 <span class="m" data-tex="\sigma^{-1}\sigma&#x27;\in\Ker\pi">\(\sigma^{-1}\sigma'\in\Ker\pi\)</span>，故 <span class="m" data-tex="\sigma&#x27;\in\sigma\Ker\pi">\(\sigma'\in\sigma\Ker\pi\)</span>；反之显然。而 <span class="m" data-tex="\sigma_{0}\mapsto\sigma\sigma_{0}">\(\sigma_{0}\mapsto\sigma\sigma_{0}\)</span> 是双射，所以每个陪集的大小都等于 <span class="m" data-tex="|\Ker\pi|">\(|\Ker\pi|\)</span>。<br>
+  (5) 陪集把 <span class="m" data-tex="G">\(G\)</span> 分成 <span class="m" data-tex="|\Img\pi|">\(|\Img\pi|\)</span> 块，每块 <span class="m" data-tex="[K_{m}:E]">\([K_{m}:E]\)</span> 个元素，故
+  <span class="mb" data-tex="|\Img\pi|=\frac{|G|}{[K_{m}:E]}=\frac{[K_{m}:F]}{[K_{m}:E]}=[E:F] .">\[ |\Img\pi|=\frac{|G|}{[K_{m}:E]}=\frac{[K_{m}:F]}{[K_{m}:E]}=[E:F] . \]</span>
+  (6) <span class="m" data-tex="\Img\pi\subseteq\overline G">\(\Img\pi\subseteq\overline G\)</span> 而 <span class="m" data-tex="|\overline G|=[E:F]=|\Img\pi|">\(|\overline G|=[E:F]=|\Img\pi|\)</span>，故相等。<br>
+  <b>"正规子群"的那个特别性质&ensp;</b>就是 <span class="m" data-tex="\sigma N\sigma^{-1}=N">\(\sigma N\sigma^{-1}=N\)</span> 对一切 <span class="m" data-tex="\sigma\in G">\(\sigma\in G\)</span> 成立（<span class="m" data-tex="N=\Ker\pi">\(N=\Ker\pi\)</span>）。请自己验证：若 <span class="m" data-tex="\sigma_{0}|_{E}=\id">\(\sigma_{0}|_{E}=\id\)</span>，则 <span class="m" data-tex="(\sigma\sigma_{0}\sigma^{-1})|_{E}=\id">\((\sigma\sigma_{0}\sigma^{-1})|_{E}=\id\)</span>（用到 <span class="m" data-tex="\sigma(E)=E">\(\sigma(E)=E\)</span>）。这一条使得下面的商群可以定义。</div>
+  <div class="hint"><b>用 Galois 对应重读一遍&ensp;</b>这道题的全部内容就是把塔 <span class="m" data-tex="F\subseteq E\subseteq K_{m}">\(F\subseteq E\subseteq K_{m}\)</span> 翻过来看：
+  <span class="mb" data-tex="G=\Gal(K_{m}/F)\ \supseteq\ N=\Gal(K_{m}/E)\ \supseteq\ \{\id\} ,">\[ G=\Gal(K_{m}/F)\ \supseteq\ N=\Gal(K_{m}/E)\ \supseteq\ \{\id\} , \]</span>
+  <span class="m" data-tex="N">\(N\)</span> 对应中间域 <span class="m" data-tex="E">\(E\)</span>；<span class="m" data-tex="|N|=[K_{m}:E]">\(|N|=[K_{m}:E]\)</span>、<span class="m" data-tex="[G:N]=[E:F]">\([G:N]=[E:F]\)</span>（问题 80(5)）；而 <span class="m" data-tex="N">\(N\)</span> 之所以是<em>正规</em>子群，恰恰因为 <span class="m" data-tex="E/F">\(E/F\)</span> 是<em>正规</em>扩张。<strong>"正规子群"与"正规扩张"这两个词到这里终于严格对上了</strong>（第三篇问题 55 已经在 <span class="m" data-tex="S_{3}">\(S_{3}\)</span> 的例子上看到过这个现象）。</div>
+</div>
+
+<div class="errata">
+  <span class="tag">订正</span>
+  <p>原文问题 65(3) 写作"故称 <span class="m" data-tex="\Ker\sigma">\(\Ker\sigma\)</span> 为 <span class="m" data-tex="G">\(G\)</span> 的正规子群"，其中 <span class="m" data-tex="\sigma">\(\sigma\)</span> 应为 <span class="m" data-tex="\pi">\(\pi\)</span>。另外正文中"（专业术语是<strong>群扩张</strong>））"多了一个右括号。</p>
+</div>
+
+<div class="prob">
+  <div class="head"><span class="label">问题 83</span><span class="badge b-must">必做</span><span class="stars">★★★☆☆</span></div>
+  <p><em>（新增：把"拼"这个字说清楚）</em>原文说"<span class="m" data-tex="G">\(G\)</span> 是 <span class="m" data-tex="\Ker\pi">\(\Ker\pi\)</span> 与 <span class="m" data-tex="\Img\pi">\(\Img\pi\)</span> 按照某种方式'拼'起来的（专业术语是<strong>群扩张</strong>）"。要在 §6 定义"可解群"，必须先把这个"拼"写成一个明确的对象。</p>
+  <p>设 <span class="m" data-tex="G">\(G\)</span> 是群，<span class="m" data-tex="N">\(N\)</span> 是 <span class="m" data-tex="G">\(G\)</span> 的正规子群（即 <span class="m" data-tex="\sigma N\sigma^{-1}=N">\(\sigma N\sigma^{-1}=N\)</span> 对一切 <span class="m" data-tex="\sigma\in G">\(\sigma\in G\)</span>）。</p>
+  <ol class="sub">
+    <li>证明左陪集的全体 <span class="m" data-tex="G/N=\{\sigma N\mid\sigma\in G\}">\(G/N=\{\sigma N\mid\sigma\in G\}\)</span> 上可以定义乘法
+      <span class="mb" data-tex="(\sigma N)\cdot(\tau N):=(\sigma\tau)N ,">\[ (\sigma N)\cdot(\tau N):=(\sigma\tau)N , \]</span>
+      并且这个定义<em>与代表元的选取无关</em>（这一步正是"正规"的用处）。于是 <span class="m" data-tex="G/N">\(G/N\)</span> 成为一个群，称为<strong>商群</strong>，且
+      <span class="mb" data-tex="|G/N|=\frac{|G|}{|N|} .">\[ |G/N|=\frac{|G|}{|N|} . \]</span></li>
+    <li>证明 <span class="m" data-tex="\pi:G\to\Img\pi">\(\pi:G\to\Img\pi\)</span> 诱导一个一一对应
+      <span class="mb" data-tex="G/\Ker\pi\ \xrightarrow{\ \cong\ }\ \Img\pi,\qquad \sigma\,\Ker\pi\longmapsto\pi(\sigma) ,">\[ G/\Ker\pi\ \xrightarrow{\ \cong\ }\ \Img\pi,\qquad \sigma\,\Ker\pi\longmapsto\pi(\sigma) , \]</span>
+      并且它保持乘法（这样的一一对应称为<strong>群同构</strong>）。</li>
+    <li>用在问题 82 的情形：
+      <span class="mb" data-tex="\Gal(E/F)\;\cong\;\Gal(K_{m}/F)\big/\Gal(K_{m}/E) .">\[ \Gal(E/F)\;\cong\;\Gal(K_{m}/F)\big/\Gal(K_{m}/E) . \]</span></li>
+  </ol>
+  <div class="hint"><b>提示&ensp;</b>(1) 要检验：若 <span class="m" data-tex="\sigma N=\sigma&#x27;N">\(\sigma N=\sigma'N\)</span>、<span class="m" data-tex="\tau N=\tau&#x27;N">\(\tau N=\tau'N\)</span>，是否 <span class="m" data-tex="\sigma\tau N=\sigma&#x27;\tau&#x27;N">\(\sigma\tau N=\sigma'\tau'N\)</span>？写 <span class="m" data-tex="\sigma&#x27;=\sigma n_{1}">\(\sigma'=\sigma n_{1}\)</span>、<span class="m" data-tex="\tau&#x27;=\tau n_{2}">\(\tau'=\tau n_{2}\)</span>，则
+  <span class="mb" data-tex="\sigma&#x27;\tau&#x27;=\sigma n_{1}\tau n_{2}=\sigma\tau\,(\tau^{-1}n_{1}\tau)\,n_{2} ,">\[ \sigma'\tau'=\sigma n_{1}\tau n_{2}=\sigma\tau\,(\tau^{-1}n_{1}\tau)\,n_{2} , \]</span>
+  而 <span class="m" data-tex="\tau^{-1}n_{1}\tau\in N">\(\tau^{-1}n_{1}\tau\in N\)</span> 正是因为 <span class="m" data-tex="N">\(N\)</span> 正规。<br>
+  <em>这个检验与第一篇 §8 里"商空间上定义乘法"的检验是同一件事</em>：那里靠的是"<span class="m" data-tex="I">\(I\)</span> 是理想（对乘任意多项式封闭）"，这里靠的是"<span class="m" data-tex="N">\(N\)</span> 是正规子群"。<strong>两处的角色完全平行：正规子群之于群，就是理想之于环。</strong><br>
+  (2) 由问题 82(4)，<span class="m" data-tex="\pi">\(\pi\)</span> 的纤维恰是陪集，所以这个映射既是单射又是满射；保持乘法由 <span class="m" data-tex="\pi">\(\pi\)</span> 是同态得到。</div>
+  <div class="hint"><b>为什么本稿要补这道题&ensp;</b>原文用引号里的"拼"字带过，然后在原文问题 68（本稿问题 87）中说"可解群就是由 Abel 群拼成的群"。可是<em>没有商群，"拼"就无法写成定义</em>，那条判别法则也就无法真正陈述，更无法证明它的必要性方向（那里要用"可解群的商群仍可解"，见问题 86）。这道题是把整条论证闭合所必需的一环，而它本身完全在射程之内——它就是第一篇 §8 的商空间那一招，换到群上重做一遍。</div>
+</div>
+
+
+<h2 id="s6"><span class="num">§ 6</span>可解群与 Galois 判别法则</h2>
+
+<p>回到 Kummer 塔 <span class="m" data-tex="F\subseteq K_{0}\subseteq K_{1}\subseteq\cdots\subseteq K_{m}">\(F\subseteq K_{0}\subseteq K_{1}\subseteq\cdots\subseteq K_{m}\)</span>（其中 <span class="m" data-tex="K_{m}\supseteq E">\(K_{m}\supseteq E\)</span>）。由 Galois 对应，它翻过来是一串递降的子群：</p>
+<span class="mb" data-tex="G\supseteq G_{0}\supseteq G_{1}\supseteq\cdots\supseteq G_{m-1}\supseteq\{\id\},\qquad G_{i}=\Gal(K_{m}/K_{i}) ,">\[ G\supseteq G_{0}\supseteq G_{1}\supseteq\cdots\supseteq G_{m-1}\supseteq\{\id\},\qquad G_{i}=\Gal(K_{m}/K_{i}) , \]</span>
+<p>即 <span class="m" data-tex="K_{i}">\(K_{i}\)</span> 是 <span class="m" data-tex="G_{i}">\(G_{i}\)</span> 的不变子域。对这个子群列的研究"打开了一扇通往群论的大门"。</p>
+
+<div class="prob">
+  <div class="head"><span class="label">问题 84</span><span class="badge b-must">必做</span><span class="badge b-orig">原文 问题 66</span><span class="stars">★★★☆☆</span></div>
+  <ol class="sub">
+    <li>由于 <span class="m" data-tex="K_{0}/F">\(K_{0}/F\)</span> 是 Galois 扩张，有 <span class="m" data-tex="G">\(G\)</span> 到 <span class="m" data-tex="\overline{G_{0}}=\Gal(K_{0}/F)">\(\overline{G_{0}}=\Gal(K_{0}/F)\)</span> 的自然满同态 <span class="m" data-tex="\rho_{0}">\(\rho_{0}\)</span>，且 <span class="m" data-tex="\Ker\rho_{0}=G_{0}">\(\Ker\rho_{0}=G_{0}\)</span>。粗略地说，<span class="m" data-tex="G">\(G\)</span> 是由 <span class="m" data-tex="G_{0}">\(G_{0}\)</span> 与 <span class="m" data-tex="\overline{G_{0}}">\(\overline{G_{0}}\)</span> "拼"成的；精确地说（问题 83）
+      <span class="mb" data-tex="\overline{G_{0}}\;\cong\;G/G_{0} .">\[ \overline{G_{0}}\;\cong\;G/G_{0} . \]</span></li>
+    <li>记 <span class="m" data-tex="\overline{G_{i}}=\Gal(K_{i}/K_{i-1})">\(\overline{G_{i}}=\Gal(K_{i}/K_{i-1})\)</span>，则有 <span class="m" data-tex="G_{i-1}">\(G_{i-1}\)</span> 到 <span class="m" data-tex="\overline{G_{i}}">\(\overline{G_{i}}\)</span> 的满同态 <span class="m" data-tex="\rho_{i}">\(\rho_{i}\)</span> 使 <span class="m" data-tex="\Ker\rho_{i}=G_{i}">\(\Ker\rho_{i}=G_{i}\)</span>，即
+      <span class="mb" data-tex="\overline{G_{i}}\;\cong\;G_{i-1}/G_{i} .">\[ \overline{G_{i}}\;\cong\;G_{i-1}/G_{i} . \]</span>
+      整个局面由下图表示：
+      <span class="mb" data-tex="\begin{array}{ccccccccccc}
+      \overline{G_{0}} &amp; &amp; \overline{G_{1}} &amp; &amp; \overline{G_{2}} &amp; &amp; \cdots &amp; &amp; \overline{G_{m}} &amp; &amp; \\
+      \big\uparrow{\scriptstyle\rho_{0}} &amp; &amp; \big\uparrow{\scriptstyle\rho_{1}} &amp; &amp; \big\uparrow{\scriptstyle\rho_{2}} &amp; &amp; &amp; &amp; \big\uparrow{\scriptstyle\rho_{m}} &amp; &amp; \\
+      G &amp; \supseteq &amp; G_{0} &amp; \supseteq &amp; G_{1} &amp; \supseteq &amp; \cdots &amp; \supseteq &amp; G_{m-1} &amp; \supseteq &amp; \{\id\}
+      \end{array}">\[ \begin{array}{ccccccccccc}
+      \overline{G_{0}} & & \overline{G_{1}} & & \overline{G_{2}} & & \cdots & & \overline{G_{m}} & & \\
+      \big\uparrow{\scriptstyle\rho_{0}} & & \big\uparrow{\scriptstyle\rho_{1}} & & \big\uparrow{\scriptstyle\rho_{2}} & & & & \big\uparrow{\scriptstyle\rho_{m}} & & \\
+      G & \supseteq & G_{0} & \supseteq & G_{1} & \supseteq & \cdots & \supseteq & G_{m-1} & \supseteq & \{\id\}
+      \end{array} \]</span></li>
+    <li>因此 <span class="m" data-tex="G">\(G\)</span> 是由 <span class="m" data-tex="\overline{G_{0}},\overline{G_{1}},\dots,\overline{G_{m}}">\(\overline{G_{0}},\overline{G_{1}},\dots,\overline{G_{m}}\)</span> 逐层"拼"成的。</li>
+  </ol>
+  <div class="hint"><b>提示&ensp;</b>(1)(2) 都是问题 82 的引用，只要把那里的 <span class="m" data-tex="(F,E,K_{m})">\((F,E,K_{m})\)</span> 依次换成 <span class="m" data-tex="(F,K_{0},K_{m})">\((F,K_{0},K_{m})\)</span> 与 <span class="m" data-tex="(K_{i-1},K_{i},K_{m})">\((K_{i-1},K_{i},K_{m})\)</span>。所需的三个 Galois 性分别由问题 76(3)、问题 78 提供。<br>
+  (3) 的"逐层"意思是：<span class="m" data-tex="|G|=|\overline{G_{0}}|\cdot|\overline{G_{1}}|\cdots|\overline{G_{m}}|">\(|G|=|\overline{G_{0}}|\cdot|\overline{G_{1}}|\cdots|\overline{G_{m}}|\)</span>，而且每一层的商群都被明确地算出来了。</div>
+</div>
+
+<div class="errata">
+  <span class="tag">订正</span>
+  <p>原文问题 66 中两处把 Galois 群写作 <span class="m" data-tex="\Gal(K_{0},F)">\(\Gal(K_{0},F)\)</span> 与 <span class="m" data-tex="\Gal(K_{i},K_{i-1})">\(\Gal(K_{i},K_{i-1})\)</span>，逗号应为斜杠：<span class="m" data-tex="\Gal(K_{0}/F)">\(\Gal(K_{0}/F)\)</span>、<span class="m" data-tex="\Gal(K_{i}/K_{i-1})">\(\Gal(K_{i}/K_{i-1})\)</span>。另外子群列末端写作 <span class="m" data-tex="\{\id_{F}\}">\(\{\id_{F}\}\)</span>，但这里的恒等变换是 <span class="m" data-tex="K_{m}">\(K_{m}\)</span> 上的，应作 <span class="m" data-tex="\{\id\}">\(\{\id\}\)</span> 或 <span class="m" data-tex="\{\id_{K_{m}}\}">\(\{\id_{K_{m}}\}\)</span>。</p>
+</div>
+
+<div class="prob">
+  <div class="head"><span class="label">问题 85</span><span class="badge b-must">必做</span><span class="badge b-orig">原文 问题 67</span><span class="stars">★★★☆☆</span></div>
+  <p>关键的一步：<strong>每个 <span class="m" data-tex="\overline{G_{i}}">\(\overline{G_{i}}\)</span> 都是交换群。</strong>分三段。</p>
+  <ol class="sub">
+    <li><strong><span class="m" data-tex="\overline{G_{0}}=\Gal(F(\theta)/F)">\(\overline{G_{0}}=\Gal(F(\theta)/F)\)</span>，即 <span class="m" data-tex="x^{n}-1">\(x^{n}-1\)</span> 的 Galois 群。</strong>对 <span class="m" data-tex="\sigma\in\overline{G_{0}}">\(\sigma\in\overline{G_{0}}\)</span>，<span class="m" data-tex="\sigma(\theta)">\(\sigma(\theta)\)</span> 仍是本原 <span class="m" data-tex="n">\(n\)</span> 次单位根，故 <span class="m" data-tex="\sigma(\theta)=\theta^{a_{\sigma}}">\(\sigma(\theta)=\theta^{a_{\sigma}}\)</span>，其中 <span class="m" data-tex="a_{\sigma}">\(a_{\sigma}\)</span> 与 <span class="m" data-tex="n">\(n\)</span> 互素。证明
+      <span class="mb" data-tex="\sigma\longmapsto a_{\sigma}\ (\mathrm{mod}\ n)">\[ \sigma\longmapsto a_{\sigma}\ (\mathrm{mod}\ n) \]</span>
+      是 <span class="m" data-tex="\overline{G_{0}}">\(\overline{G_{0}}\)</span> 到乘法群 <span class="m" data-tex="(\Z/n)^{\ast}">\((\Z/n)^{\ast}\)</span> 的<em>单</em>同态。因为 <span class="m" data-tex="(\Z/n)^{\ast}">\((\Z/n)^{\ast}\)</span> 交换，故 <span class="m" data-tex="\overline{G_{0}}">\(\overline{G_{0}}\)</span> 交换。</li>
+    <li><strong><span class="m" data-tex="\overline{G_{1}}=\Gal(K_{1}/K_{0})">\(\overline{G_{1}}=\Gal(K_{1}/K_{0})\)</span>，即 <span class="m" data-tex="x^{n}-\beta_{0}">\(x^{n}-\beta_{0}\)</span> 在含全部 <span class="m" data-tex="n">\(n\)</span> 次单位根的域 <span class="m" data-tex="K_{0}">\(K_{0}\)</span> 上的 Galois 群。</strong>对 <span class="m" data-tex="\sigma\in\overline{G_{1}}">\(\sigma\in\overline{G_{1}}\)</span>，<span class="m" data-tex="\sigma(\alpha_{0})">\(\sigma(\alpha_{0})\)</span> 也是 <span class="m" data-tex="x^{n}-\beta_{0}">\(x^{n}-\beta_{0}\)</span> 的根，故
+      <span class="mb" data-tex="\frac{\sigma(\alpha_{0})}{\alpha_{0}}=\theta^{\,c_{\sigma}}\quad\text{是一个 }n\text{ 次单位根} .">\[ \frac{\sigma(\alpha_{0})}{\alpha_{0}}=\theta^{\,c_{\sigma}}\quad\text{是一个 }n\text{ 次单位根} . \]</span>
+      证明 <span class="m" data-tex="\sigma\mapsto\sigma(\alpha_{0})/\alpha_{0}">\(\sigma\mapsto\sigma(\alpha_{0})/\alpha_{0}\)</span> 是 <span class="m" data-tex="\overline{G_{1}}">\(\overline{G_{1}}\)</span> 到 <span class="m" data-tex="n">\(n\)</span> 次单位根群 <span class="m" data-tex="\mu_{n}=\{1,\theta,\dots,\theta^{n-1}\}">\(\mu_{n}=\{1,\theta,\dots,\theta^{n-1}\}\)</span> 的<em>单</em>同态。因为 <span class="m" data-tex="\mu_{n}">\(\mu_{n}\)</span> 是<em>循环</em>群，故 <span class="m" data-tex="\overline{G_{1}}">\(\overline{G_{1}}\)</span> 循环，特别地交换。</li>
+    <li><strong>一般的 <span class="m" data-tex="\overline{G_{i}}=\Gal(K_{i}/K_{i-1})">\(\overline{G_{i}}=\Gal(K_{i}/K_{i-1})\)</span>（Kummer 扩张的 Galois 群）。</strong>此时 <span class="m" data-tex="K_{i}=K_{i-1}(\eta_{1},\dots,\eta_{r})">\(K_{i}=K_{i-1}(\eta_{1},\dots,\eta_{r})\)</span>，其中每个 <span class="m" data-tex="\eta_{s}^{\,n}\in K_{i-1}">\(\eta_{s}^{\,n}\in K_{i-1}\)</span>。证明
+      <span class="mb" data-tex="\sigma\longmapsto\Bigl(\frac{\sigma(\eta_{1})}{\eta_{1}},\dots,\frac{\sigma(\eta_{r})}{\eta_{r}}\Bigr)">\[ \sigma\longmapsto\Bigl(\frac{\sigma(\eta_{1})}{\eta_{1}},\dots,\frac{\sigma(\eta_{r})}{\eta_{r}}\Bigr) \]</span>
+      是 <span class="m" data-tex="\overline{G_{i}}">\(\overline{G_{i}}\)</span> 到 <span class="m" data-tex="\mu_{n}\times\cdots\times\mu_{n}">\(\mu_{n}\times\cdots\times\mu_{n}\)</span> 的单同态，故 <span class="m" data-tex="\overline{G_{i}}">\(\overline{G_{i}}\)</span> 交换。</li>
+  </ol>
+  <div class="hint"><b>提示（同态性的验证，三段一模一样）&ensp;</b>以 (2) 为例。记 <span class="m" data-tex="c_{\sigma}=\sigma(\alpha_{0})/\alpha_{0}\in\mu_{n}\subseteq K_{0}">\(c_{\sigma}=\sigma(\alpha_{0})/\alpha_{0}\in\mu_{n}\subseteq K_{0}\)</span>。因为 <span class="m" data-tex="\sigma">\(\sigma\)</span> 在 <span class="m" data-tex="K_{0}">\(K_{0}\)</span> 上恒等，<span class="m" data-tex="\sigma(c_{\tau})=c_{\tau}">\(\sigma(c_{\tau})=c_{\tau}\)</span>。于是
+  <span class="mb" data-tex="c_{\sigma\tau}=\frac{\sigma(\tau(\alpha_{0}))}{\alpha_{0}}=\frac{\sigma(c_{\tau}\alpha_{0})}{\alpha_{0}}=\frac{c_{\tau}\,\sigma(\alpha_{0})}{\alpha_{0}}=c_{\tau}c_{\sigma} .">\[ c_{\sigma\tau}=\frac{\sigma(\tau(\alpha_{0}))}{\alpha_{0}}=\frac{\sigma(c_{\tau}\alpha_{0})}{\alpha_{0}}=\frac{c_{\tau}\,\sigma(\alpha_{0})}{\alpha_{0}}=c_{\tau}c_{\sigma} . \]</span>
+  <em>单</em>：若 <span class="m" data-tex="c_{\sigma}=1">\(c_{\sigma}=1\)</span> 则 <span class="m" data-tex="\sigma(\alpha_{0})=\alpha_{0}">\(\sigma(\alpha_{0})=\alpha_{0}\)</span>，而 <span class="m" data-tex="K_{1}=K_{0}(\alpha_{0})">\(K_{1}=K_{0}(\alpha_{0})\)</span>，故 <span class="m" data-tex="\sigma=\id">\(\sigma=\id\)</span>。<br>
+  (1) 的验证同理：<span class="m" data-tex="\sigma\tau(\theta)=\sigma(\theta^{a_{\tau}})=\theta^{a_{\sigma}a_{\tau}}">\(\sigma\tau(\theta)=\sigma(\theta^{a_{\tau}})=\theta^{a_{\sigma}a_{\tau}}\)</span>。<br>
+  (3) 的验证同理，逐个坐标做。</div>
+  <div class="hint"><b>为什么本稿要把机制写出来&ensp;</b>原文只说"这些群的共同特点是：其中元素的乘法是交换的"，没有给理由。可是<strong>这一条正是整个判别法则的心脏</strong>——"根式解"这个假设的全部力量，最后就浓缩成"每一段商群交换"这一句话。而证明它只需要一个想法：<em>把 <span class="m" data-tex="\sigma">\(\sigma\)</span> 换成它在生成元上造成的"比值"<span class="m" data-tex="\sigma(\alpha)/\alpha">\(\sigma(\alpha)/\alpha\)</span></em>。这个比值落在一个现成的交换群 <span class="m" data-tex="\mu_{n}">\(\mu_{n}\)</span> 里，于是交换性是<em>继承</em>来的，不必手算。<br>
+  顺便：这里第二次看到"添 <span class="m" data-tex="n">\(n\)</span> 次单位根"的红利。第一次是让每层成为分裂域（问题 72），第二次是让 <span class="m" data-tex="\sigma(\alpha)/\alpha">\(\sigma(\alpha)/\alpha\)</span> 有地方落脚（必须 <span class="m" data-tex="\mu_{n}\subseteq K_{i-1}">\(\mu_{n}\subseteq K_{i-1}\)</span>，否则那个比值不在基域里，同态性的验证就断了）。<strong>§2 那一步手术的价值，全部兑现在这两处。</strong></div>
+</div>
+
+<div class="prob">
+  <div class="head"><span class="label">问题 86</span><span class="badge b-must">必做</span><span class="stars">★★★☆☆</span></div>
+  <p><em>（新增：把"拼"变成定义，并补上必要性论证缺的一步）</em></p>
+  <div class="callout" style="margin:10px 0">
+    <span class="ttl">定义（可解群）</span>
+    <p>称有限群 <span class="m" data-tex="G">\(G\)</span> <strong>可解</strong>，如果存在一串子群</p>
+    <span class="mb" data-tex="G=H_{0}\supseteq H_{1}\supseteq\cdots\supseteq H_{t}=\{\id\} ,">\[ G=H_{0}\supseteq H_{1}\supseteq\cdots\supseteq H_{t}=\{\id\} , \]</span>
+    <p>使得每个 <span class="m" data-tex="H_{j+1}">\(H_{j+1}\)</span> 是 <span class="m" data-tex="H_{j}">\(H_{j}\)</span> 的正规子群，且商群 <span class="m" data-tex="H_{j}/H_{j+1}">\(H_{j}/H_{j+1}\)</span> 都是<strong>交换群</strong>。</p>
+  </div>
+  <ol class="sub">
+    <li>证明 <span class="m" data-tex="G=\Gal(K_{m}/F)">\(G=\Gal(K_{m}/F)\)</span> 可解。</li>
+    <li>证明：若 <span class="m" data-tex="G">\(G\)</span> 可解、<span class="m" data-tex="N">\(N\)</span> 是 <span class="m" data-tex="G">\(G\)</span> 的正规子群，则商群 <span class="m" data-tex="G/N">\(G/N\)</span> 也可解。</li>
+    <li>由此证明 <span class="m" data-tex="\overline G=\Gal(E/F)">\(\overline G=\Gal(E/F)\)</span> 可解。</li>
+  </ol>
+  <div class="hint"><b>提示&ensp;</b>(1) 取问题 84 的子群列 <span class="m" data-tex="G\supseteq G_{0}\supseteq\cdots\supseteq\{\id\}">\(G\supseteq G_{0}\supseteq\cdots\supseteq\{\id\}\)</span>：每一项在前一项中正规（因为它是某个同态 <span class="m" data-tex="\rho_{i}">\(\rho_{i}\)</span> 的核），而商群 <span class="m" data-tex="G_{i-1}/G_{i}\cong\overline{G_{i}}">\(G_{i-1}/G_{i}\cong\overline{G_{i}}\)</span> 由问题 85 是交换群。定义逐条满足。<br>
+  (2) 记 <span class="m" data-tex="q:G\to G/N">\(q:G\to G/N\)</span> 为自然满同态。令 <span class="m" data-tex="\overline H_{j}=q(H_{j})">\(\overline H_{j}=q(H_{j})\)</span>，则
+  <span class="mb" data-tex="G/N=\overline H_{0}\supseteq\overline H_{1}\supseteq\cdots\supseteq\overline H_{t}=\{\id\} .">\[ G/N=\overline H_{0}\supseteq\overline H_{1}\supseteq\cdots\supseteq\overline H_{t}=\{\id\} . \]</span>
+  要验证两件事：<span class="m" data-tex="\overline H_{j+1}">\(\overline H_{j+1}\)</span> 在 <span class="m" data-tex="\overline H_{j}">\(\overline H_{j}\)</span> 中正规（把 <span class="m" data-tex="q">\(q\)</span> 作用在 <span class="m" data-tex="\sigma H_{j+1}\sigma^{-1}=H_{j+1}">\(\sigma H_{j+1}\sigma^{-1}=H_{j+1}\)</span> 上）；以及 <span class="m" data-tex="\overline H_{j}/\overline H_{j+1}">\(\overline H_{j}/\overline H_{j+1}\)</span> 交换——这一条只需注意 <span class="m" data-tex="q">\(q\)</span> 诱导了一个<em>满</em>同态
+  <span class="mb" data-tex="H_{j}/H_{j+1}\longrightarrow\overline H_{j}/\overline H_{j+1} ,">\[ H_{j}/H_{j+1}\longrightarrow\overline H_{j}/\overline H_{j+1} , \]</span>
+  而交换群的同态像仍然交换。<br>
+  (3) 由问题 83(3)，<span class="m" data-tex="\overline G\cong G/\Gal(K_{m}/E)">\(\overline G\cong G/\Gal(K_{m}/E)\)</span>，再用 (1)(2)。</div>
+  <div class="hint"><b>为什么这一步不能省&ensp;</b>我们真正想说的是"<em>方程的</em> Galois 群 <span class="m" data-tex="\Gal(E/F)">\(\Gal(E/F)\)</span> 可解"，而上面辛苦造出来的塔给的是 <span class="m" data-tex="\Gal(K_{m}/F)">\(\Gal(K_{m}/F)\)</span> 可解——两者不是同一个群，<span class="m" data-tex="K_{m}">\(K_{m}\)</span> 通常严格大于 <span class="m" data-tex="E">\(E\)</span>（这正是 §1 的内容！）。把结论从大群搬到小群，靠的就是 (2)。<strong>原文在这里直接说"必要性是我们上面分析过的"，跳过了这一步。</strong>它不难，但缺了它整条论证是断的。</div>
+</div>
+
+<div class="prob">
+  <div class="head"><span class="label">问题 87（Galois 判别法则）</span><span class="badge b-must">必做</span><span class="badge b-note">充分性推后</span><span class="badge b-orig">原文 问题 68</span><span class="stars">★★★★☆</span></div>
+  <p>设 <span class="m" data-tex="f(x)\in F[x]">\(f(x)\in F[x]\)</span>，<span class="m" data-tex="E">\(E\)</span> 为其分裂域。则</p>
+  <span class="mb" data-tex="f(x)=0\ \text{可用根式解}\quad\Longleftrightarrow\quad \Gal(E/F)\ \text{是可解群} .">\[ f(x)=0\ \text{可用根式解}\quad\Longleftrightarrow\quad \Gal(E/F)\ \text{是可解群} . \]</span>
+  <ol class="sub">
+    <li><strong>必要性（<span class="m" data-tex="\Rightarrow">\(\Rightarrow\)</span>，本篇已完成）。</strong>把它写成一条完整的推理链，每一步注明用到哪道题。</li>
+    <li><strong>充分性（<span class="m" data-tex="\Leftarrow">\(\Leftarrow\)</span>）。</strong>推后，见下面的注记。</li>
+  </ol>
+  <div class="hint"><b>必要性的推理链&ensp;</b>
+  <ol class="steps" style="margin-top:6px">
+    <li><span class="m" data-tex="f">\(f\)</span> 可用根式解 <em>（假设）</em></li>
+    <li><span class="m" data-tex="\Rightarrow">\(\Rightarrow\)</span> 存在根式塔 <span class="m" data-tex="F=F_{0}\subseteq\cdots\subseteq F_{m}">\(F=F_{0}\subseteq\cdots\subseteq F_{m}\)</span>、<span class="m" data-tex="F_{m}\supseteq E">\(F_{m}\supseteq E\)</span> <em>（第二篇问题 27）</em></li>
+    <li><span class="m" data-tex="\Rightarrow">\(\Rightarrow\)</span> 可设各层方次同为 <span class="m" data-tex="n">\(n\)</span>，且塔基含全部 <span class="m" data-tex="n">\(n\)</span> 次单位根 <em>（问题 72）</em></li>
+    <li><span class="m" data-tex="\Rightarrow">\(\Rightarrow\)</span> 存在 Kummer 塔 <span class="m" data-tex="F\subseteq K_{0}\subseteq\cdots\subseteq K_{m}">\(F\subseteq K_{0}\subseteq\cdots\subseteq K_{m}\)</span>，<span class="m" data-tex="K_{m}\supseteq E">\(K_{m}\supseteq E\)</span>，每个 <span class="m" data-tex="K_{i}/F">\(K_{i}/F\)</span> 是 Galois 扩张 <em>（问题 75、76）</em></li>
+    <li><span class="m" data-tex="\Rightarrow">\(\Rightarrow\)</span> 子群列 <span class="m" data-tex="G\supseteq G_{0}\supseteq\cdots\supseteq\{\id\}">\(G\supseteq G_{0}\supseteq\cdots\supseteq\{\id\}\)</span> 且 <span class="m" data-tex="\overline{G_{i}}\cong G_{i-1}/G_{i}">\(\overline{G_{i}}\cong G_{i-1}/G_{i}\)</span> <em>（问题 80 的对应 + 问题 82、83、84）</em></li>
+    <li><span class="m" data-tex="\Rightarrow">\(\Rightarrow\)</span> 每个 <span class="m" data-tex="\overline{G_{i}}">\(\overline{G_{i}}\)</span> 是交换群 <em>（问题 85）</em></li>
+    <li><span class="m" data-tex="\Rightarrow">\(\Rightarrow\)</span> <span class="m" data-tex="G=\Gal(K_{m}/F)">\(G=\Gal(K_{m}/F)\)</span> 可解 <em>（问题 86(1)，即可解群的定义）</em></li>
+    <li><span class="m" data-tex="\Rightarrow">\(\Rightarrow\)</span> <span class="m" data-tex="\Gal(E/F)\cong G/\Gal(K_{m}/E)">\(\Gal(E/F)\cong G/\Gal(K_{m}/E)\)</span> 可解 <em>（问题 83(3) + 问题 86(2)）</em></li>
+  </ol>
+  请把这条链自己默写一遍。<strong>能默写出来，这四篇就算读通了。</strong></div>
+  <div class="hint"><b>关于充分性&ensp;</b>原文说"充分性就比较麻烦了，需要对 Kummer 扩张的深入讨论"。确实：要从"群可解"反推出"存在根式塔"，需要证明<em>循环扩张一定是根式扩张</em>（在含足够单位根的基域上），而这要用 Lagrange 预解式
+  <span class="mb" data-tex="\gamma=\alpha+\theta\,\sigma(\alpha)+\theta^{2}\sigma^{2}(\alpha)+\cdots+\theta^{\,\ell-1}\sigma^{\,\ell-1}(\alpha)">\[ \gamma=\alpha+\theta\,\sigma(\alpha)+\theta^{2}\sigma^{2}(\alpha)+\cdots+\theta^{\,\ell-1}\sigma^{\,\ell-1}(\alpha) \]</span>
+  这类构造（注意 <span class="m" data-tex="\sigma(\gamma)=\theta^{-1}\gamma">\(\sigma(\gamma)=\theta^{-1}\gamma\)</span>，故 <span class="m" data-tex="\gamma^{\ell}">\(\gamma^{\ell}\)</span> 被固定）。这是 Kummer 理论的入口，不在本系列射程内。<em>不必在这里停留。</em></div>
+</div>
+
+<div class="prob note">
+  <div class="head"><span class="label">注记 G</span><span class="badge b-note">注记</span><span class="stars">★★★★★</span></div>
+  <p><strong>回到 Abel–Ruffini。</strong>判别法则给出了它的一个完整解释：</p>
+  <ol class="sub">
+    <li><span class="m" data-tex="n\le4">\(n\le4\)</span> 时 <span class="m" data-tex="S_{n}">\(S_{n}\)</span> <em>可解</em>，所以四次以下的方程一律可用根式解。以 <span class="m" data-tex="S_{4}">\(S_{4}\)</span> 为例：
+      <span class="mb" data-tex="S_{4}\supseteq A_{4}\supseteq V_{4}\supseteq\{\id\} ,">\[ S_{4}\supseteq A_{4}\supseteq V_{4}\supseteq\{\id\} , \]</span>
+      三段商群依次是 <span class="m" data-tex="\Z/2,\ \Z/3,\ V_{4}">\(\Z/2,\ \Z/3,\ V_{4}\)</span>（Klein 四元群），全是交换群。<strong>这三段正好对应四次方程求根公式里的三次辅助方程</strong>——历史上那些"技巧"，在这里成了群的结构。</li>
+    <li><span class="m" data-tex="n\ge5">\(n\ge5\)</span> 时 <span class="m" data-tex="S_{n}">\(S_{n}\)</span> <em>不可解</em>，根源是交错群 <span class="m" data-tex="A_{n}">\(A_{n}\)</span>（<span class="m" data-tex="n\ge5">\(n\ge5\)</span>）是<strong>单群</strong>（除自身与 <span class="m" data-tex="\{\id\}">\(\{\id\}\)</span> 外没有正规子群），且不交换，于是任何正规列都无法把它拆成交换的碎片。</li>
+    <li>而"一般的" <span class="m" data-tex="n">\(n\)</span> 次方程的 Galois 群就是 <span class="m" data-tex="S_{n}">\(S_{n}\)</span>。一个具体的五次例子：
+      <span class="mb" data-tex="f(x)=x^{5}-4x+2">\[ f(x)=x^{5}-4x+2 \]</span>
+      由 Eisenstein 判别法（<span class="m" data-tex="p=2">\(p=2\)</span>）不可约；它有三个实根、两个共轭复根（画一下图像或数一数极值即可），于是复共轭给出 <span class="m" data-tex="\Gal">\(\Gal\)</span> 中的一个"对换"；又 <span class="m" data-tex="5">\(5\)</span> 次不可约保证 <span class="m" data-tex="\Gal">\(\Gal\)</span> 含一个 5-循环。含对换与 5-循环的 <span class="m" data-tex="S_{5}">\(S_{5}\)</span> 的子群只能是 <span class="m" data-tex="S_{5}">\(S_{5}\)</span> 自己。故 <span class="m" data-tex="\Gal(E/\Q)=S_{5}">\(\Gal(E/\Q)=S_{5}\)</span> 不可解，<strong><span class="m" data-tex="x^{5}-4x+2=0">\(x^{5}-4x+2=0\)</span> 的根写不成根式</strong>。</li>
+  </ol>
+  <p>三条都不要求现在证明（(2) 的单性与 (3) 的群论细节需要系统的群论）。但请注意 (3)：Abel–Ruffini 定理常被说成"五次方程没有求根公式"，准确的说法是"<em>存在</em>具体的五次方程，其根不能用根式表出"，而上面这个 <span class="m" data-tex="x^{5}-4x+2">\(x^{5}-4x+2\)</span> 就是一个。</p>
+</div>
+
+
+<h2 id="s7"><span class="num">§ 7</span>后续问题</h2>
+
+<p>低次方程早就有求根公式，但每一个解法都不一样，都需要技巧。用 Galois 理论就可以统一解释了：它们的 Galois 群都是可解的（注记 G），而可解列的每一段就对应求解过程中的一个辅助方程。其实 Lagrange 在 Galois 之前就已经在 Vandermonde 的工作基础上用"对称"的观点给出了统一解法。</p>
+
+<p>更一般的 Galois 群计算、以及群的结构研究要复杂得多，需要系统学习抽象代数。上面的讨论实际上已经指出了群论研究的若干方向：</p>
+<ul>
+  <li><strong>群同态与群同构</strong>（问题 82、83）；</li>
+  <li><strong>正规子群与商群</strong>（问题 82(3)、83）；</li>
+  <li><strong>群的正合序列 / 群扩张</strong>（问题 84 中的"拼"）；</li>
+  <li><strong>可解群的判别</strong>（问题 86）；</li>
+  <li><strong>有限群的分类</strong>（注记 G 中 <span class="m" data-tex="A_{n}">\(A_{n}\)</span> 的单性是它的起点之一）。</li>
+</ul>
+<p>而一般域上的 Galois 理论也可以类似建立，只是会遇到一些新的、意想不到的问题：不可约多项式可能有重根（第三篇注记 E 的可分性）、无限扩张的 Galois 群需要拓扑（Krull 拓扑）等等。这是后话。</p>
+
+<div class="ed">
+  <span class="tag">编者注</span>
+  <p>如果读完四篇还想继续，本稿建议的下一步不是找一本更厚的抽象代数，而是把本系列的两个例子做到底：</p>
+  <p><strong>其一，<span class="m" data-tex="x^{4}-10x^{2}+1">\(x^{4}-10x^{2}+1\)</span>。</strong>它的分裂域是 <span class="m" data-tex="\Q(\sqrt2,\sqrt3)">\(\Q(\sqrt2,\sqrt3)\)</span>，Galois 群是 Klein 四元群（第三篇问题 54）。请把四次方程的一般解法（Ferrari）在这个例子上走一遍，看看解法中的每一步分别对应 <span class="m" data-tex="S_{4}\supseteq A_{4}\supseteq V_{4}\supseteq\{\id\}">\(S_{4}\supseteq A_{4}\supseteq V_{4}\supseteq\{\id\}\)</span> 的哪一段。</p>
+  <p><strong>其二，<span class="m" data-tex="x^{3}-2">\(x^{3}-2\)</span>。</strong>它的分裂域是 <span class="m" data-tex="\Q(\sqrt[3]2,\omega)">\(\Q(\sqrt[3]2,\omega)\)</span>，Galois 群是 <span class="m" data-tex="S_{3}">\(S_{3}\)</span>（第三篇问题 55）。请把本篇 §2、§3 的手术在它身上做一遍：<span class="m" data-tex="n=3">\(n=3\)</span>、<span class="m" data-tex="\theta=\omega">\(\theta=\omega\)</span>、<span class="m" data-tex="E_{0}=\Q(\omega)">\(E_{0}=\Q(\omega)\)</span>、<span class="m" data-tex="E_{1}=\Q(\omega,\sqrt[3]2)=E">\(E_{1}=\Q(\omega,\sqrt[3]2)=E\)</span>。这时塔只有两层，<span class="m" data-tex="K_{i}=E_{i}">\(K_{i}=E_{i}\)</span>，子群列就是 <span class="m" data-tex="S_{3}\supseteq A_{3}\supseteq\{\id\}">\(S_{3}\supseteq A_{3}\supseteq\{\id\}\)</span>，两段商群是 <span class="m" data-tex="\Z/2">\(\Z/2\)</span> 与 <span class="m" data-tex="\Z/3">\(\Z/3\)</span>。<strong>整篇文章的机器在这个例子上是可以完全手算的</strong>，算完一遍比读三遍有用。</p>
+</div>
+
+
+<h2 id="end"><span class="num">§ 8</span>结束语</h2>
+
+<p>原文的结束语值得原样保留其大意，因为它说明了这一整套问题序列是为谁写的：</p>
+
+<div class="callout">
+  <span class="ttl">原文结束语（摘要）</span>
+  <p>"我尽可能用初等的语言来解释 Galois 理论，希望学过线性变换的大一学生也能理解这个深刻的理论，欣赏其中的精妙之处。……我也曾经指导一些大一学生按照这样的大体思路尝试过，领悟能力比较强的学生的确能理解其主要思想。当然，一些问题还需要调整或者细化，以便让学生更容易理解，这就需要有更多的学生来尝试这个过程。"</p>
+  <p>"写到这里，不由想起自己当年学习抽象代数理论的痛苦经历。当时，我们先学习各种群的基本知识，比如扩张、单群、可解群、导出列和降中心列等。为什么要讲这些？不知道！学域论的时候，先讲各种扩张：有限扩张、代数扩张、超越扩张、正规扩张、可分扩张和不可分扩张等。有什么用？不知道！更要命的是讲分裂域的时候自然要讨论分裂域的唯一性，构造了同构还不行，还要数一数同构的个数。为什么要数个数？不知道！直到学期结束的时候才讲到 Galois 理论，可是已经没有时间了……"</p>
+  <p>"我希望这个系列的讨论能为一些学生提供一些有益的引导，为他们的自主探索提供一点帮助，拨开一点在他们面前的迷雾，未必能见日，但至少可以打开通往抽象的代数学理论的大门。"</p>
+</div>
+
+<div class="ed">
+  <span class="tag">编者注</span>
+  <p>作者说"一些问题还需要调整或者细化，以便让学生更容易理解"——本稿四篇所做的，正是把这句话当成邀请函。四篇一共做了这些事：把 <strong>4 处顺序倒挂</strong>理顺（II 两处、III 一处、IV 一处）、<strong>降格 3 处</strong>超出射程的问题为注记、<strong>插入约 20 道</strong>计算题与台阶、<strong>补足 8 处</strong>被跳过的关键步骤或缺失的假设、<strong>订正约 25 处</strong>笔误与 2 处实质性的不准确。所有改动都在紫色框和红色框里给出了理由，学生可以自行判断是否同意。</p>
+  <p>回头看那段"为什么要数个数？不知道！"——现在知道了：<strong>因为要数的那个个数就是 <span class="m" data-tex="|\Gal(E/F)|">\(|\Gal(E/F)|\)</span>，而它等于 <span class="m" data-tex="[E:F]">\([E:F]\)</span> 这件事，是整个理论的枢轴</strong>（第三篇问题 68）。原文最大的贡献就是把这个"为什么"放在了每个定义的前面。本稿只是把台阶铺得更密一些。</p>
+</div>
+
+
+<h2 id="diff">附一：与原文的改动对照</h2>
+
+<div class="scroll">
+<table class="diff">
+  <thead><tr><th>原文</th><th>本稿</th><th>理由</th></tr></thead>
+  <tbody>
+    <tr>
+      <td class="n">问题 54(2)："不妨设 <span class="m" data-tex="F_{1}=\Q(\alpha)">\(F_{1}=\Q(\alpha)\)</span> 为三次根式扩张，则 <span class="m" data-tex="\alpha^{3}=\beta\in\Q">\(\alpha^{3}=\beta\in\Q\)</span>"</td>
+      <td class="n">问题 71 改用"共轭都是实数 <span class="m" data-tex="\Rightarrow">\(\Rightarrow\)</span> 三个共轭只能取 <span class="m" data-tex="\pm\alpha">\(\pm\alpha\)</span> 两个值"的论证；细化引理降为选做问题 70</td>
+      <td>原文那句"不妨设"需要论证（塔里给的方次 <span class="m" data-tex="n_{i}">\(n_{i}\)</span> 未必是 3），补严要用"素数方次的根式扩张次数只能是 1 或该素数"，对大一学生偏难。新论证只用正规扩张 + 无重根 + "实数中的 <span class="m" data-tex="n">\(n\)</span> 次单位根只有 <span class="m" data-tex="\pm1">\(\pm1\)</span>"，三行且严密。</td>
+    </tr>
+    <tr>
+      <td class="n">问题 54(1) 只要求"三次不可约、根全实"</td>
+      <td class="n">问题 69 补上 <span class="m" data-tex="[E:\Q]=3">\([E:\Q]=3\)</span> 的要求，给出 <span class="m" data-tex="x^{3}-3x+1">\(x^{3}-3x+1\)</span>，并说明为什么不能随手取（<span class="m" data-tex="x^{3}-4x+1">\(x^{3}-4x+1\)</span> 的次数是 6）</td>
+      <td>原文 (2) 中"则 <span class="m" data-tex="n=1">\(n=1\)</span> 或 <span class="m" data-tex="2">\(2\)</span>"隐含了 <span class="m" data-tex="[E:\Q]=3">\([E:\Q]=3\)</span>，但 (1) 没有要求，学生按 (1) 选例子可能选到次数 6 的，(2) 就不成立。</td>
+    </tr>
+    <tr>
+      <td class="n">问题 60（<span class="m" data-tex="K_{j}/K_{i}">\(K_{j}/K_{i}\)</span> Galois）在问题 61（一般结论）之前，并注明"它实际上是更一般结论的推论"</td>
+      <td class="n">问题 77（一般结论）在前，问题 78（推论）在后</td>
+      <td>原文<strong>第四次</strong>顺序倒挂。自学者会试图当场证特例，而所需工具在后面。</td>
+    </tr>
+    <tr>
+      <td class="n">"<span class="m" data-tex="G">\(G\)</span> 是 <span class="m" data-tex="\Ker\pi">\(\Ker\pi\)</span> 与 <span class="m" data-tex="\Img\pi">\(\Img\pi\)</span> 按某种方式'拼'起来的（群扩张）"</td>
+      <td class="n">新增问题 83：商群的定义、良定义性的检验、<span class="m" data-tex="G/\Ker\pi\cong\Img\pi">\(G/\Ker\pi\cong\Img\pi\)</span></td>
+      <td>没有商群，"拼"无法写成定义，原文问题 68 就无法真正陈述，必要性也无法证。而这道题就是第一篇 §8 商空间那一招换到群上重做，完全在射程内；顺带点出<strong>正规子群之于群 = 理想之于环</strong>。</td>
+    </tr>
+    <tr>
+      <td class="n">问题 67 只说"这些群的共同特点是：其中元素的乘法是交换的"</td>
+      <td class="n">问题 85 给出三段的完整机制：<span class="m" data-tex="\sigma\mapsto a_{\sigma}\in(\Z/n)^{\ast}">\(\sigma\mapsto a_{\sigma}\in(\Z/n)^{\ast}\)</span>、<span class="m" data-tex="\sigma\mapsto\sigma(\alpha)/\alpha\in\mu_{n}">\(\sigma\mapsto\sigma(\alpha)/\alpha\in\mu_{n}\)</span>、以及多元版本</td>
+      <td>这一条是整个判别法则的心脏（"根式解"这个假设的全部力量都浓缩在这里），原文没有给理由。补上之后还能看清"添单位根"那步手术的第二笔红利。</td>
+    </tr>
+    <tr>
+      <td class="n">"必要性是我们上面分析过的"</td>
+      <td class="n">新增问题 86(2)(3)：可解群的商群可解，故 <span class="m" data-tex="\Gal(E/F)\cong G/\Gal(K_{m}/E)">\(\Gal(E/F)\cong G/\Gal(K_{m}/E)\)</span> 可解；问题 87 给出完整推理链</td>
+      <td>造出来的塔给的是 <span class="m" data-tex="\Gal(K_{m}/F)">\(\Gal(K_{m}/F)\)</span> 可解，而要证的是 <span class="m" data-tex="\Gal(E/F)">\(\Gal(E/F)\)</span> 可解；<span class="m" data-tex="K_{m}">\(K_{m}\)</span> 通常严格大于 <span class="m" data-tex="E">\(E\)</span>（这正是 §1 的内容）。缺了这一步论证是断的。</td>
+    </tr>
+    <tr>
+      <td class="n">问题 59 只说"以此类推"</td>
+      <td class="n">问题 76 写出完整的归纳骨架（归纳假设 + 归纳一步 + 四条验证）</td>
+      <td>这是本篇最难的构造，"以此类推"不足以让学生自己写出来。</td>
+    </tr>
+    <tr>
+      <td class="n">问题 63 只说"<span class="m" data-tex="H\mapsto\Inv(H)">\(H\mapsto\Inv(H)\)</span> 是一一对应"</td>
+      <td class="n">问题 80 拆成 (1)–(5)：两个方向各自的复合、反序性、以及 <span class="m" data-tex="|H|=[E:\Inv(H)]">\(|H|=[E:\Inv(H)]\)</span> 的词典</td>
+      <td>"一一对应"要证两个方向的复合都回到原处，各自引用不同的定理（Artin 与问题 77）。拆开后还能与第三篇问题 54、55 的两张表逐行对照。</td>
+    </tr>
+    <tr>
+      <td class="n">（无）</td>
+      <td class="n">§6 末尾新增注记 G（<span class="m" data-tex="S_{4}">\(S_{4}\)</span> 可解列、<span class="m" data-tex="A_{n}">\(A_{n}\)</span> 单性、<span class="m" data-tex="x^{5}-4x+2">\(x^{5}-4x+2\)</span>）与 §7 的两个"做到底"的例子</td>
+      <td>原文到问题 68 就收尾了，没有回到 Abel–Ruffini。给出一个<em>具体的</em>不可解五次方程，整个系列才算闭环。</td>
+    </tr>
+    <tr>
+      <td class="n">问题 55(1) 的 <span class="m" data-tex="\beta_{n/n_{i}}^{i}">\(\beta_{n/n_{i}}^{i}\)</span></td>
+      <td class="n"><span class="m" data-tex="\beta_{i}^{\,n/n_{i}}">\(\beta_{i}^{\,n/n_{i}}\)</span></td>
+      <td><strong>订正。</strong>下标与上标互换。</td>
+    </tr>
+    <tr>
+      <td class="n">问题 65(3) 的 <span class="m" data-tex="\Ker\sigma">\(\Ker\sigma\)</span></td>
+      <td class="n"><span class="m" data-tex="\Ker\pi">\(\Ker\pi\)</span></td>
+      <td><strong>订正。</strong></td>
+    </tr>
+    <tr>
+      <td class="n">问题 66 的 <span class="m" data-tex="\Gal(K_{0},F)">\(\Gal(K_{0},F)\)</span>、<span class="m" data-tex="\Gal(K_{i},K_{i-1})">\(\Gal(K_{i},K_{i-1})\)</span></td>
+      <td class="n"><span class="m" data-tex="\Gal(K_{0}/F)">\(\Gal(K_{0}/F)\)</span>、<span class="m" data-tex="\Gal(K_{i}/K_{i-1})">\(\Gal(K_{i}/K_{i-1})\)</span></td>
+      <td><strong>订正。</strong>逗号应为斜杠。</td>
+    </tr>
+    <tr>
+      <td class="n">子群列末端的 <span class="m" data-tex="\{\id_{F}\}">\(\{\id_{F}\}\)</span></td>
+      <td class="n"><span class="m" data-tex="\{\id\}">\(\{\id\}\)</span>（即 <span class="m" data-tex="\{\id_{K_{m}}\}">\(\{\id_{K_{m}}\}\)</span>）</td>
+      <td><strong>订正。</strong>这里的恒等变换是 <span class="m" data-tex="K_{m}">\(K_{m}\)</span> 上的。</td>
+    </tr>
+    <tr>
+      <td class="n">"（专业术语是群扩张））"</td>
+      <td class="n">补齐括号</td>
+      <td><strong>订正。</strong></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+<h2 id="map">附二：问题编号对照表</h2>
+
+<div class="scroll">
+<table class="diff">
+  <thead><tr><th>原文</th><th>本稿</th><th>标签</th></tr></thead>
+  <tbody>
+    <tr><td class="n">问题 20（回顾）</td><td class="n">§0 的左手方框</td><td class="n">承接第二篇问题 27</td></tr>
+    <tr><td class="n">问题 54(1)</td><td class="n">问题 69</td><td class="n">计算，补 <span class="m" data-tex="[E:\Q]=3">\([E:\Q]=3\)</span> 的要求</td></tr>
+    <tr><td class="n">问题 54(2)(3)</td><td class="n">问题 71（+ 选做问题 70）</td><td class="n">必做，换论证路线</td></tr>
+    <tr><td class="n">问题 55</td><td class="n">问题 72</td><td class="n">必做，订正上下标</td></tr>
+    <tr><td class="n">问题 56</td><td class="n">问题 73</td><td class="n">必做</td></tr>
+    <tr><td class="n">问题 57</td><td class="n">问题 74</td><td class="n">必做</td></tr>
+    <tr><td class="n">问题 58</td><td class="n">问题 75</td><td class="n">高峰</td></tr>
+    <tr><td class="n">问题 59</td><td class="n">问题 76</td><td class="n">高峰，补归纳骨架</td></tr>
+    <tr><td class="n">问题 60</td><td class="n">问题 78</td><td class="n">必做（后移为推论）</td></tr>
+    <tr><td class="n">问题 61</td><td class="n">问题 77</td><td class="n">必做（提前）</td></tr>
+    <tr><td class="n">问题 62</td><td class="n">问题 79</td><td class="n">必做</td></tr>
+    <tr><td class="n">问题 63</td><td class="n">问题 80</td><td class="n">必做，拆成五小问</td></tr>
+    <tr><td class="n">问题 64</td><td class="n">问题 81</td><td class="n">必做</td></tr>
+    <tr><td class="n">问题 65</td><td class="n">问题 82</td><td class="n">必做，订正 <span class="m" data-tex="\Ker\pi">\(\Ker\pi\)</span></td></tr>
+    <tr><td class="n">问题 66</td><td class="n">问题 84</td><td class="n">必做，订正记号</td></tr>
+    <tr><td class="n">问题 67</td><td class="n">问题 85</td><td class="n">必做，补完整机制</td></tr>
+    <tr><td class="n">问题 68</td><td class="n">问题 87</td><td class="n">必做（必要性）+ 充分性推后</td></tr>
+    <tr><td class="n">（无）</td><td class="n">问题 70</td><td class="n">新增：细化引理（选做）</td></tr>
+    <tr><td class="n">（无）</td><td class="n">问题 83</td><td class="n">新增：商群与第一同构定理</td></tr>
+    <tr><td class="n">（无）</td><td class="n">问题 86</td><td class="n">新增：可解群的定义与商可解</td></tr>
+    <tr><td class="n">（无）</td><td class="n">注记 F、G</td><td class="n">新增：casus irreducibilis 的一般形式；<span class="m" data-tex="S_{n}">\(S_{n}\)</span> 与具体的不可解五次方程</td></tr>
+  </tbody>
+</table>
+</div>
+
+<footer class="end">
+  改编自朱富海《给大一学生的 Galois 理论 IV》（公众号"数林广记"）。原文的问题主干、例子、记号与"不从公理出发、先造对象再命名"的处理方式均属原作者；本稿只做梯度上的调整与若干订正，并对各处改动标注理由。原文作者的联系方式见原文（南京大学）。<br>
+  原文公式为 MathJax 生成的 SVG（长公式为外链 SVG 文件），已逐个解析还原后校对；本稿中的算例（<span class="m" data-tex="x^{3}-3x+1">\(x^{3}-3x+1\)</span> 的三实根与 <span class="m" data-tex="[E:\Q]=3">\([E:\Q]=3\)</span>、<span class="m" data-tex="x^{3}-4x+1">\(x^{3}-4x+1\)</span> 的判别式 <span class="m" data-tex="229">\(229\)</span>、<span class="m" data-tex="\theta_{2}=\theta_{1}^{2}-2">\(\theta_{2}=\theta_{1}^{2}-2\)</span>、<span class="m" data-tex="x^{5}-4x+2">\(x^{5}-4x+2\)</span> 的 Galois 群为 <span class="m" data-tex="S_{5}">\(S_{5}\)</span>、<span class="m" data-tex="S_{4}">\(S_{4}\)</span> 的可解列）均经复核。<br>
+  公式由 MathJax 渲染，首次打开需要联网。<strong>选中正文复制，得到的是 LaTeX 源码</strong>；单击任一公式可单独复制它的 LaTeX（分隔符的有无可在左侧导航栏切换）。
+</footer>
+
+</div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+(function () {
+  var toggle = document.getElementById('navToggle');
+  toggle.addEventListener('click', function () {
+    document.body.classList.toggle('nav-open');
+  });
+  document.querySelectorAll('#sidebar nav a').forEach(function (a) {
+    a.addEventListener('click', function () { document.body.classList.remove('nav-open'); });
+  });
+
+  var links = [].slice.call(document.querySelectorAll('#sidebar nav a'));
+  var targets = links.map(function (a) { return document.getElementById(a.hash.slice(1)); });
+  function spy() {
+    var best = 0, y = window.scrollY + 90;
+    targets.forEach(function (t, i) { if (t && t.offsetTop <= y) best = i; });
+    links.forEach(function (a, i) { a.classList.toggle('active', i === best); });
+  }
+  var raf = null;
+  window.addEventListener('scroll', function () {
+    if (raf) return;
+    raf = requestAnimationFrame(function () { raf = null; spy(); });
+  });
+  window.addEventListener('load', spy);
+  spy();
+
+  var toast = document.getElementById('toast'), toastTimer = null;
+  function say(msg) {
+    toast.textContent = msg;
+    toast.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('on'); }, 1400);
+  }
+
+  var box = document.getElementById('texCopy');
+  try {
+    if (localStorage.getItem('galois-tex-copy') === '0') box.checked = false;
+  } catch (e) {}
+  box.addEventListener('change', function () {
+    try { localStorage.setItem('galois-tex-copy', box.checked ? '1' : '0'); } catch (e) {}
+    say(box.checked ? '复制公式时带 \\(...\\) 分隔符' : '复制公式时只给裸 LaTeX');
+  });
+
+  function writeClip(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    return Promise.resolve();
+  }
+  document.addEventListener('click', function (e) {
+    var host = e.target.closest ? e.target.closest('[data-tex]') : null;
+    if (!host) return;
+    var sel = window.getSelection();
+    if (sel && !sel.isCollapsed) return;
+    var tex = host.getAttribute('data-tex');
+    var out = !box.checked ? tex
+      : host.classList.contains('mb') ? '\\[ ' + tex + ' \\]' : '\\(' + tex + '\\)';
+    writeClip(out).then(function () { say('已复制 LaTeX'); });
+  });
+
+  document.addEventListener('copy', function (e) {
+    var sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return;
+
+    var range = sel.getRangeAt(0).cloneRange();
+    function el(n) { return n && (n.nodeType === 1 ? n : n.parentElement); }
+    var a = el(range.startContainer), b = el(range.endContainer);
+    var aw = a && a.closest('[data-tex]'); if (aw) range.setStartBefore(aw);
+    var bw = b && b.closest('[data-tex]'); if (bw) range.setEndAfter(bw);
+
+    var host = document.createElement('div');
+    host.appendChild(range.cloneContents());
+    if (!host.querySelector('[data-tex]')) return;
+
+    host.querySelectorAll('mjx-assistive-mml').forEach(function (n) { n.remove(); });
+    host.querySelectorAll('[data-tex]').forEach(function (n) {
+      var tex = n.getAttribute('data-tex');
+      var block = n.classList.contains('mb');
+      n.textContent = box.checked
+        ? (block ? '\n\\[ ' + tex + ' \\]\n' : '\\(' + tex + '\\)')
+        : (block ? '\n' + tex + '\n' : tex);
+    });
+    host.querySelectorAll('p,li,h1,h2,h3,div,tr,br').forEach(function (n) {
+      n.appendChild(document.createTextNode('\n'));
+    });
+
+    var txt = host.textContent
+      .replace(/\u00a0/g, ' ')
+      .replace(/[ \t]+\n/g, '\n')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+    e.clipboardData.setData('text/plain', txt);
+    e.preventDefault();
+  });
+})();
+</script>
+</body>
+</html>
