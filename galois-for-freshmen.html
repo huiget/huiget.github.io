@@ -21,7 +21,7 @@ window.MathJax = {
     }
   },
   options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] },
-  svg: { fontCache: 'global' }
+  svg: { fontCache: 'global', unknownFamily: '"Songti SC", "Source Han Serif SC", serif' }
 };
 </script>
 <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
@@ -142,9 +142,102 @@ window.MathJax = {
     mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden}
     table.diff{font-size:13px}
   }
+
+  /* ---- 左侧导航栏 / 公式复制 ---- */
+  :root{ --side:#f4f1ea; --sidew:268px }
+  html{scroll-behavior:smooth; scroll-padding-top:20px}
+  #sidebar{
+    position:fixed; top:0; left:0; width:var(--sidew); height:100vh; overflow-y:auto;
+    background:var(--side); border-right:1px solid var(--line);
+    font-family:-apple-system,"PingFang SC",sans-serif; font-size:13.5px; line-height:1.6;
+    padding:22px 0 40px; z-index:40;
+  }
+  #sidebar .brand{padding:0 20px 14px; border-bottom:1px solid #e2ded4; margin-bottom:12px}
+  #sidebar .brand .t{font-size:14.5px; font-weight:700; letter-spacing:.02em}
+  #sidebar .brand .s{font-size:11.5px; color:#8b8578; letter-spacing:.12em; text-transform:uppercase; margin-bottom:4px}
+  #sidebar .series{padding:0 14px 14px; border-bottom:1px solid #e2ded4; margin-bottom:10px; display:flex; gap:6px; flex-wrap:wrap}
+  #sidebar .series a{
+    display:inline-block; padding:3px 9px; border-radius:14px; text-decoration:none;
+    font-size:12px; color:#6b6558; background:#fff; border:1px solid #e2ded4;
+  }
+  #sidebar .series a:hover{border-color:var(--accent); color:var(--accent)}
+  #sidebar .series a.here{background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600}
+  #sidebar nav a{display:block; padding:5px 20px; color:#4b4640; text-decoration:none; border-left:3px solid transparent}
+  #sidebar nav a .n{color:#a49c8c; margin-right:7px; font-size:12px}
+  #sidebar nav a:hover{background:#ece8de; color:var(--accent)}
+  #sidebar nav a.active{background:#fff; border-left-color:var(--accent); color:var(--accent); font-weight:600}
+  #sidebar nav a.lvl2{padding-left:36px; font-size:12.5px; color:#6d685e}
+  #sidebar .tools{margin-top:16px; padding:14px 20px 0; border-top:1px solid #e2ded4; font-size:12.5px; color:#6d685e}
+  #sidebar .tools label{display:flex; align-items:flex-start; gap:7px; cursor:pointer; line-height:1.5}
+  #sidebar .tools input{margin-top:3px}
+  #sidebar .tools p{margin:8px 0 0; color:#8b8578; font-size:11.5px; line-height:1.6}
+  #navToggle{
+    display:none; position:fixed; top:12px; left:12px; z-index:60;
+    background:#fff; border:1px solid var(--line); border-radius:6px;
+    font-family:-apple-system,"PingFang SC",sans-serif; font-size:13px;
+    padding:7px 12px; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.08);
+  }
+  .page{margin-left:var(--sidew)}
+  .scroll{overflow-x:auto}
+  span.mb{display:block; margin:1.05em 0; text-align:center; overflow-x:auto; overflow-y:hidden}
+  span.m, span.mb{cursor:copy}
+  span.m:hover, span.mb:hover{background:#fdf3e2; border-radius:3px}
+  mjx-container[display="true"]{margin:0 !important}
+  #toast{
+    position:fixed; bottom:26px; left:50%; transform:translate(-50%,14px);
+    background:#26262b; color:#fff; padding:9px 18px; border-radius:20px;
+    font-family:-apple-system,"PingFang SC",sans-serif; font-size:13px;
+    opacity:0; pointer-events:none; transition:opacity .18s, transform .18s; z-index:80;
+  }
+  #toast.on{opacity:.94; transform:translate(-50%,0)}
+  @media print{ #sidebar,#navToggle,#toast{display:none !important} .page{margin-left:0} }
+  @media (max-width:1040px){
+    .page{margin-left:0}
+    #navToggle{display:block}
+    #sidebar{transform:translateX(-100%); transition:transform .22s; box-shadow:0 0 30px rgba(0,0,0,.12)}
+    body.nav-open #sidebar{transform:none}
+    .wrap{padding-top:64px}
+  }
 </style>
 </head>
 <body>
+
+<button id="navToggle" aria-label="目录">&#9776; 目录</button>
+
+<aside id="sidebar">
+  <div class="brand">
+    <div class="s">修订版问题序列</div>
+    <div class="t">给大一学生的 Galois 理论 I</div>
+  </div>
+  <div class="series">
+    <a class="here" href="galois-for-freshmen.html">I 预备</a>
+    <a href="galois-for-freshmen-2.html">II 群与域</a>
+    <a href="galois-for-freshmen-3.html">III 对应</a>
+    <a href="galois-for-freshmen-4.html">IV 可解性</a>
+  </div>
+  <nav id="toc">
+    <a href="#s0"><span class="n">§ 0</span>原始问题：什么是根式解</a>
+    <a href="#s1"><span class="n">§ 1</span>数域的扩张与赋值映射</a>
+    <a href="#s2"><span class="n">§ 2</span>代数数与超越数</a>
+    <a href="#s3"><span class="n">§ 3</span>最小多项式与理想</a>
+    <a href="#s4"><span class="n">§ 4</span>三道计算题</a>
+    <a href="#s5"><span class="n">§ 5</span>维数与基</a>
+    <a href="#s6"><span class="n">§ 6</span>除法封闭性</a>
+    <a href="#s7"><span class="n">§ 7</span>扩张次数的乘法公式</a>
+    <a href="#s8"><span class="n">§ 8</span>商空间，以及"域"的诞生</a>
+    <a href="#s9"><span class="n">§ 9</span>线性变换与伴随矩阵</a>
+    <a href="#s10"><span class="n">§ 10</span>代数数域</a>
+    <a href="#next"><span class="n">§ 11</span>下一步</a>
+    <a href="#diff" class="lvl2">附一：与原文的改动对照</a>
+    <a href="#map" class="lvl2">附二：问题编号对照表</a>
+  </nav>
+  <div class="tools">
+    <label><input type="checkbox" id="texCopy" checked>复制公式时带 <code>&#92;(&hellip;&#92;)</code> 分隔符</label>
+    <p>选中正文复制，公式一律还原成 LaTeX 源码；单击任一公式可单独复制它。取消勾选则只给裸的 LaTeX。</p>
+  </div>
+</aside>
+
+<div class="page">
 <div class="wrap">
 
 <header class="title">
@@ -154,7 +247,7 @@ window.MathJax = {
 </header>
 
 <div class="meta">
-  底本：朱富海《给大一学生的 Galois 理论 I》（公众号"数林广记"）。原文公式在网页中是 MathJax 生成的 SVG，本稿已从其中<strong>完整还原</strong>，所以下面的例子、记号与式子都与原文一致（\(f(x)=x^{4}-10x^{2}+1\)、\(m_{\alpha}(x)\)、\(L_{\alpha}\)、\(F_{i}\)、\(\xi_{i}\)、\(\bar\varphi_{\alpha}\) 等等），学生可以对照阅读。<br>
+  底本：朱富海《给大一学生的 Galois 理论 I》（公众号"数林广记"）。原文公式在网页中是 MathJax 生成的 SVG，本稿已从其中<strong>完整还原</strong>，所以下面的例子、记号与式子都与原文一致（<span class="m" data-tex="f(x)=x^{4}-10x^{2}+1">\(f(x)=x^{4}-10x^{2}+1\)</span>、<span class="m" data-tex="m_{\alpha}(x)">\(m_{\alpha}(x)\)</span>、<span class="m" data-tex="L_{\alpha}">\(L_{\alpha}\)</span>、<span class="m" data-tex="F_{i}">\(F_{i}\)</span>、<span class="m" data-tex="\xi_{i}">\(\xi_{i}\)</span>、<span class="m" data-tex="\bar\varphi_{\alpha}">\(\bar\varphi_{\alpha}\)</span> 等等），学生可以对照阅读。<br>
   本稿只在<em>难度梯度</em>上做了四类调整：<strong>降格</strong>超出射程的问题为注记、<strong>推后</strong>缺工具的难点、<strong>插入</strong>计算型台阶与扩张次数乘法公式、<strong>补足</strong>商空间一节的铺垫；另外<strong>订正</strong>原文三处笔误。所有改动都有紫色"编者注"或红色"订正"说明理由。
 </div>
 
@@ -179,7 +272,7 @@ window.MathJax = {
     <li><a href="#s3">最小多项式与理想</a></li>
     <li><a href="#s4">三道计算题（新增）</a></li>
     <li><a href="#s5">维数与基</a></li>
-    <li><a href="#s6">除法封闭性：\(\Q[\alpha]=\Q(\alpha)\)</a></li>
+    <li><a href="#s6">除法封闭性：<span class="m" data-tex="\Q[\alpha]=\Q(\alpha)">\(\Q[\alpha]=\Q(\alpha)\)</span></a></li>
     <li><a href="#s7">扩张次数的乘法公式（新增）</a></li>
     <li><a href="#s8">商空间，以及"域"的诞生</a></li>
     <li><a href="#s9">线性变换与伴随矩阵</a></li>
@@ -196,53 +289,54 @@ window.MathJax = {
 <p>所谓<strong>方程的根式解</strong>，就是把方程的根用它的系数经过加、减、乘、除和开方表示出来。先看一个例子，把这句话说清楚。</p>
 
 <p><strong>例 1.</strong>&ensp;设
-\[ f(x)=x^{4}-10x^{2}+1 ,\]
-则 \(f(x)=0\) 的所有根为 \(\pm\sqrt2\pm\sqrt3\)。（令 \(y=x^{2}\) 得 \(y^{2}-10y+1=0\)，故 \(y=5\pm2\sqrt6=(\sqrt3\pm\sqrt2)^{2}\)。）</p>
+<span class="mb" data-tex="f(x)=x^{4}-10x^{2}+1 ,">\[ f(x)=x^{4}-10x^{2}+1 , \]</span>
+则 <span class="m" data-tex="f(x)=0">\(f(x)=0\)</span> 的所有根为 <span class="m" data-tex="\pm\sqrt2\pm\sqrt3">\(\pm\sqrt2\pm\sqrt3\)</span>。（令 <span class="m" data-tex="y=x^{2}">\(y=x^{2}\)</span> 得 <span class="m" data-tex="y^{2}-10y+1=0">\(y^{2}-10y+1=0\)</span>，故 <span class="m" data-tex="y=5\pm2\sqrt6=(\sqrt3\pm\sqrt2)^{2}">\(y=5\pm2\sqrt6=(\sqrt3\pm\sqrt2)^{2}\)</span>。）</p>
 
-<p>由于 \(f(x)\) 的系数都是整数，对它们作加、减、乘、除只能得到有理数。要表出 \(f(x)\) 的根，首先需要 \(\sqrt2\)。对有理数和 \(\sqrt2\) 作四则运算得到</p>
-\[ \Q(\sqrt2)=\{\,a+b\sqrt2 \mid a,b\in\Q\,\} . \]
-<p>然后需要 \(\sqrt3\)。利用 \(\Q(\sqrt2)\) 中的数以及 \(\sqrt3\) 作四则运算得到</p>
-\[
-\begin{aligned}
+<p>由于 <span class="m" data-tex="f(x)">\(f(x)\)</span> 的系数都是整数，对它们作加、减、乘、除只能得到有理数。要表出 <span class="m" data-tex="f(x)">\(f(x)\)</span> 的根，首先需要 <span class="m" data-tex="\sqrt2">\(\sqrt2\)</span>。对有理数和 <span class="m" data-tex="\sqrt2">\(\sqrt2\)</span> 作四则运算得到</p>
+<span class="mb" data-tex="\Q(\sqrt2)=\{\,a+b\sqrt2 \mid a,b\in\Q\,\} .">\[ \Q(\sqrt2)=\{\,a+b\sqrt2 \mid a,b\in\Q\,\} . \]</span>
+<p>然后需要 <span class="m" data-tex="\sqrt3">\(\sqrt3\)</span>。利用 <span class="m" data-tex="\Q(\sqrt2)">\(\Q(\sqrt2)\)</span> 中的数以及 <span class="m" data-tex="\sqrt3">\(\sqrt3\)</span> 作四则运算得到</p>
+<span class="mb" data-tex="\begin{aligned}
+\Q(\sqrt2)(\sqrt3)&amp;=\{\,e+f\sqrt3 \mid e,f\in\Q(\sqrt2)\,\}\\
+&amp;=\{\,a+b\sqrt2+c\sqrt3+d\sqrt6 \mid a,b,c,d\in\Q\,\} .
+\end{aligned}">\[ \begin{aligned}
 \Q(\sqrt2)(\sqrt3)&=\{\,e+f\sqrt3 \mid e,f\in\Q(\sqrt2)\,\}\\
 &=\{\,a+b\sqrt2+c\sqrt3+d\sqrt6 \mid a,b,c,d\in\Q\,\} .
-\end{aligned}
-\]
+\end{aligned} \]</span>
 <p>这时四个根全部都在里面了。从而得到数域列</p>
-\[ \Q\subseteq\Q(\sqrt2)\subseteq\Q(\sqrt2)(\sqrt3) . \]
+<span class="mb" data-tex="\Q\subseteq\Q(\sqrt2)\subseteq\Q(\sqrt2)(\sqrt3) .">\[ \Q\subseteq\Q(\sqrt2)\subseteq\Q(\sqrt2)(\sqrt3) . \]</span>
 
 <div class="callout">
   <span class="ttl">两句要紧的提醒（否则这个例子会被记错）</span>
-  <p><strong>一、\(\{a+b\sqrt2\}\) 这个"两项"的形状绝不是普遍的。</strong>它之所以只有两项，是因为 \(\sqrt2\) 的最小多项式 \(x^{2}-2\) 恰好是<em>二次</em>的。一般的代数数 \(\alpha\) 要用 \(n=\dg m_{\alpha}(x)\) 项：</p>
-  \[ \Q(\alpha)=\{\,c_{0}+c_{1}\alpha+\cdots+c_{n-1}\alpha^{n-1}\mid c_{i}\in\Q\,\} , \]
-  <p>这是问题 14 与问题 15 的内容。最容易犯的错是把它写成 \(\{a+b\alpha\}\)：取 \(\theta=\sqrt[3]2\)，集合 \(\{a+b\theta\}\) 连<em>乘法</em>都不封闭，因为 \(\theta\cdot\theta=\sqrt[3]4\) 不在里面（见问题 10）。而若 \(\alpha\) 是超越数，就根本没有任何有限形状，必须允许分母（见问题 4）。</p>
-  <p><strong>二、上面那两个集合等式，此刻还没有被证明。</strong>它们各自都要说清"右端对四则运算封闭"，而其中除法那一半并不显然：\(\Q(\sqrt2)\) 的情形要用
-  \[ \frac{1}{a+b\sqrt2}=\frac{a-b\sqrt2}{a^{2}-2b^{2}} , \]
-  并且要说明 \(a,b\) 不全为零时 \(a^{2}-2b^{2}\neq0\)（否则 \(\sqrt2=|a/b|\) 是有理数）。四项那个更麻烦，得同时乘上 \(\sqrt2,\sqrt3\) 的四种符号组合。</p>
-  <p>这两个等式其实是全文<em>最后</em>才证出来的定理（问题 14 + 问题 15）在 \(n=2\) 和 \(n=4\) 时的特例。作为引子先用后证是完全正常的，但要心里有数：<strong>此处只是"先看现象"，理由在 <a href="#s5">§5</a>–<a href="#s6">§6</a>。</strong></p>
+  <p><strong>一、<span class="m" data-tex="\{a+b\sqrt2\}">\(\{a+b\sqrt2\}\)</span> 这个"两项"的形状绝不是普遍的。</strong>它之所以只有两项，是因为 <span class="m" data-tex="\sqrt2">\(\sqrt2\)</span> 的最小多项式 <span class="m" data-tex="x^{2}-2">\(x^{2}-2\)</span> 恰好是<em>二次</em>的。一般的代数数 <span class="m" data-tex="\alpha">\(\alpha\)</span> 要用 <span class="m" data-tex="n=\dg m_{\alpha}(x)">\(n=\dg m_{\alpha}(x)\)</span> 项：</p>
+  <span class="mb" data-tex="\Q(\alpha)=\{\,c_{0}+c_{1}\alpha+\cdots+c_{n-1}\alpha^{n-1}\mid c_{i}\in\Q\,\} ,">\[ \Q(\alpha)=\{\,c_{0}+c_{1}\alpha+\cdots+c_{n-1}\alpha^{n-1}\mid c_{i}\in\Q\,\} , \]</span>
+  <p>这是问题 14 与问题 15 的内容。最容易犯的错是把它写成 <span class="m" data-tex="\{a+b\alpha\}">\(\{a+b\alpha\}\)</span>：取 <span class="m" data-tex="\theta=\sqrt[3]2">\(\theta=\sqrt[3]2\)</span>，集合 <span class="m" data-tex="\{a+b\theta\}">\(\{a+b\theta\}\)</span> 连<em>乘法</em>都不封闭，因为 <span class="m" data-tex="\theta\cdot\theta=\sqrt[3]4">\(\theta\cdot\theta=\sqrt[3]4\)</span> 不在里面（见问题 10）。而若 <span class="m" data-tex="\alpha">\(\alpha\)</span> 是超越数，就根本没有任何有限形状，必须允许分母（见问题 4）。</p>
+  <p><strong>二、上面那两个集合等式，此刻还没有被证明。</strong>它们各自都要说清"右端对四则运算封闭"，而其中除法那一半并不显然：<span class="m" data-tex="\Q(\sqrt2)">\(\Q(\sqrt2)\)</span> 的情形要用
+  <span class="mb" data-tex="\frac{1}{a+b\sqrt2}=\frac{a-b\sqrt2}{a^{2}-2b^{2}} ,">\[ \frac{1}{a+b\sqrt2}=\frac{a-b\sqrt2}{a^{2}-2b^{2}} , \]</span>
+  并且要说明 <span class="m" data-tex="a,b">\(a,b\)</span> 不全为零时 <span class="m" data-tex="a^{2}-2b^{2}\neq0">\(a^{2}-2b^{2}\neq0\)</span>（否则 <span class="m" data-tex="\sqrt2=|a/b|">\(\sqrt2=|a/b|\)</span> 是有理数）。四项那个更麻烦，得同时乘上 <span class="m" data-tex="\sqrt2,\sqrt3">\(\sqrt2,\sqrt3\)</span> 的四种符号组合。</p>
+  <p>这两个等式其实是全文<em>最后</em>才证出来的定理（问题 14 + 问题 15）在 <span class="m" data-tex="n=2">\(n=2\)</span> 和 <span class="m" data-tex="n=4">\(n=4\)</span> 时的特例。作为引子先用后证是完全正常的，但要心里有数：<strong>此处只是"先看现象"，理由在 <a href="#s5">§5</a>–<a href="#s6">§6</a>。</strong></p>
 </div>
 
 <p>再复杂一点。考虑</p>
-\[ x^{12}-10x^{6}+1=0 , \]
-<p>由 \(u=x^{6}\) 仍得 \(u=5\pm2\sqrt6\)，于是 \(x^{3}=\pm\sqrt2\pm\sqrt3\)，我们就还需要对 \(\pm\sqrt2\pm\sqrt3\) 开三次根，上述数域列还要延长。</p>
+<span class="mb" data-tex="x^{12}-10x^{6}+1=0 ,">\[ x^{12}-10x^{6}+1=0 , \]</span>
+<p>由 <span class="m" data-tex="u=x^{6}">\(u=x^{6}\)</span> 仍得 <span class="m" data-tex="u=5\pm2\sqrt6">\(u=5\pm2\sqrt6\)</span>，于是 <span class="m" data-tex="x^{3}=\pm\sqrt2\pm\sqrt3">\(x^{3}=\pm\sqrt2\pm\sqrt3\)</span>，我们就还需要对 <span class="m" data-tex="\pm\sqrt2\pm\sqrt3">\(\pm\sqrt2\pm\sqrt3\)</span> 开三次根，上述数域列还要延长。</p>
 
-<p>不过，这里的数域都是在前一个数域的基础上<em>只增加一个新的数</em> \(\xi\) 得到的，而 \(\xi\) 是由前一个数域中的数开根号得到的——换句话说，对某个自然数 \(n\)，\(\xi^{n}=b\) 属于前一个数域。因此最后得到的根就是由方程的系数通过加、减、乘、除和开方得到的，也就是有根式解。把这个观察写成定义：</p>
+<p>不过，这里的数域都是在前一个数域的基础上<em>只增加一个新的数</em> <span class="m" data-tex="\xi">\(\xi\)</span> 得到的，而 <span class="m" data-tex="\xi">\(\xi\)</span> 是由前一个数域中的数开根号得到的——换句话说，对某个自然数 <span class="m" data-tex="n">\(n\)</span>，<span class="m" data-tex="\xi^{n}=b">\(\xi^{n}=b\)</span> 属于前一个数域。因此最后得到的根就是由方程的系数通过加、减、乘、除和开方得到的，也就是有根式解。把这个观察写成定义：</p>
 
 <div class="callout">
   <span class="ttl">定义（根式可解）</span>
-  称方程 \(f(x)=0\) <strong>有根式解</strong>，如果存在一列数域
-  \[ \Q=F_{0}\subseteq F_{1}\subseteq\cdots\subseteq F_{s} \]
-  使得 \(F_{s}\) 包含 \(f(x)\) 的所有根，并且每个 \(F_{i}=F_{i-1}(\xi_{i})\)（\(i=1,2,\dots,s\)）都是由前一个数域增加一个新的数 \(\xi_{i}\) 得到，而 \(\xi_{i}\) 是某个方程
-  \[ x^{n_{i}}=b_{i},\qquad b_{i}\in F_{i-1} \]
+  称方程 <span class="m" data-tex="f(x)=0">\(f(x)=0\)</span> <strong>有根式解</strong>，如果存在一列数域
+  <span class="mb" data-tex="\Q=F_{0}\subseteq F_{1}\subseteq\cdots\subseteq F_{s}">\[ \Q=F_{0}\subseteq F_{1}\subseteq\cdots\subseteq F_{s} \]</span>
+  使得 <span class="m" data-tex="F_{s}">\(F_{s}\)</span> 包含 <span class="m" data-tex="f(x)">\(f(x)\)</span> 的所有根，并且每个 <span class="m" data-tex="F_{i}=F_{i-1}(\xi_{i})">\(F_{i}=F_{i-1}(\xi_{i})\)</span>（<span class="m" data-tex="i=1,2,\dots,s">\(i=1,2,\dots,s\)</span>）都是由前一个数域增加一个新的数 <span class="m" data-tex="\xi_{i}">\(\xi_{i}\)</span> 得到，而 <span class="m" data-tex="\xi_{i}">\(\xi_{i}\)</span> 是某个方程
+  <span class="mb" data-tex="x^{n_{i}}=b_{i},\qquad b_{i}\in F_{i-1}">\[ x^{n_{i}}=b_{i},\qquad b_{i}\in F_{i-1} \]</span>
   的根。
 </div>
 
 <div class="errata">
   <span class="tag">订正</span>
-  <p>原文这段把塔的长度和开方的方次都记作 \(n\)（写成 \(F_{0}\subseteq\cdots\subseteq F_{n}\) 而 \(\xi_{i}\) 满足 \(x^{n}=b_{i}\)），一个符号两个含义。而且各层的方次本来就可以不同——例 1 的延长版就是先开平方再开三次方。这里把塔长记作 \(s\)、第 \(i\) 层的方次记作 \(n_{i}\)。</p>
+  <p>原文这段把塔的长度和开方的方次都记作 <span class="m" data-tex="n">\(n\)</span>（写成 <span class="m" data-tex="F_{0}\subseteq\cdots\subseteq F_{n}">\(F_{0}\subseteq\cdots\subseteq F_{n}\)</span> 而 <span class="m" data-tex="\xi_{i}">\(\xi_{i}\)</span> 满足 <span class="m" data-tex="x^{n}=b_{i}">\(x^{n}=b_{i}\)</span>），一个符号两个含义。而且各层的方次本来就可以不同——例 1 的延长版就是先开平方再开三次方。这里把塔长记作 <span class="m" data-tex="s">\(s\)</span>、第 <span class="m" data-tex="i">\(i\)</span> 层的方次记作 <span class="m" data-tex="n_{i}">\(n_{i}\)</span>。</p>
 </div>
 
-<p>于是<strong>原始问题</strong>是：在<em>不知道根的表达式</em>的前提下，如何判断这样一个数域列存在与否？这个问题现在还没法碰，我们得先把最基本的事情弄清楚：给定一个复数，添进 \(\Q\) 里会得到什么。</p>
+<p>于是<strong>原始问题</strong>是：在<em>不知道根的表达式</em>的前提下，如何判断这样一个数域列存在与否？这个问题现在还没法碰，我们得先把最基本的事情弄清楚：给定一个复数，添进 <span class="m" data-tex="\Q">\(\Q\)</span> 里会得到什么。</p>
 
 
 <h2 id="s1"><span class="num">§ 1</span>数域的扩张与赋值映射</h2>
@@ -250,65 +344,65 @@ window.MathJax = {
 <div class="prob">
   <div class="head"><span class="label">问题 2</span><span class="badge b-must">必做</span><span class="badge b-orig">原文 问题 2</span><span class="stars">★★☆☆☆</span></div>
   <ol class="sub">
-    <li><em>（存在性，新增的一小问）</em>设 \(\{K_{\lambda}\}_{\lambda\in\Lambda}\) 是 \(\C\) 的一族子域。证明 \(\bigcap_{\lambda}K_{\lambda}\) 仍是 \(\C\) 的子域。由此说明：<strong>"包含 \(\alpha\) 的最小数域"确实存在</strong>——取所有包含 \(\alpha\) 的子域之交即可（这一族非空，因为 \(\C\) 自己就在其中）。把它记作 \(\Q(\alpha)\)。</li>
-    <li>那么 \(\Q(\alpha)\) 到底<em>是什么</em>？</li>
+    <li><em>（存在性，新增的一小问）</em>设 <span class="m" data-tex="\{K_{\lambda}\}_{\lambda\in\Lambda}">\(\{K_{\lambda}\}_{\lambda\in\Lambda}\)</span> 是 <span class="m" data-tex="\C">\(\C\)</span> 的一族子域。证明 <span class="m" data-tex="\bigcap_{\lambda}K_{\lambda}">\(\bigcap_{\lambda}K_{\lambda}\)</span> 仍是 <span class="m" data-tex="\C">\(\C\)</span> 的子域。由此说明：<strong>"包含 <span class="m" data-tex="\alpha">\(\alpha\)</span> 的最小数域"确实存在</strong>——取所有包含 <span class="m" data-tex="\alpha">\(\alpha\)</span> 的子域之交即可（这一族非空，因为 <span class="m" data-tex="\C">\(\C\)</span> 自己就在其中）。把它记作 <span class="m" data-tex="\Q(\alpha)">\(\Q(\alpha)\)</span>。</li>
+    <li>那么 <span class="m" data-tex="\Q(\alpha)">\(\Q(\alpha)\)</span> 到底<em>是什么</em>？</li>
   </ol>
-  <p style="margin-bottom:4px">（专业术语：\(\Q(\alpha)\) 是 \(\Q\) 的<strong>扩张</strong>，\(\Q\) 是 \(\Q(\alpha)\) 的<strong>子域</strong>。）</p>
-  <div class="hint"><b>提示&ensp;</b>(1) 只需逐条验证：交集里含 \(0,1\)；两个元素都在每个 \(K_{\lambda}\) 里，故其和、差、积、商也在每个 \(K_{\lambda}\) 里。<br>"最小"的含义是：\(\Q(\alpha)\) 包含 \(\alpha\)，而且被<em>任何</em>包含 \(\alpha\) 的数域所包含。</div>
+  <p style="margin-bottom:4px">（专业术语：<span class="m" data-tex="\Q(\alpha)">\(\Q(\alpha)\)</span> 是 <span class="m" data-tex="\Q">\(\Q\)</span> 的<strong>扩张</strong>，<span class="m" data-tex="\Q">\(\Q\)</span> 是 <span class="m" data-tex="\Q(\alpha)">\(\Q(\alpha)\)</span> 的<strong>子域</strong>。）</p>
+  <div class="hint"><b>提示&ensp;</b>(1) 只需逐条验证：交集里含 <span class="m" data-tex="0,1">\(0,1\)</span>；两个元素都在每个 <span class="m" data-tex="K_{\lambda}">\(K_{\lambda}\)</span> 里，故其和、差、积、商也在每个 <span class="m" data-tex="K_{\lambda}">\(K_{\lambda}\)</span> 里。<br>"最小"的含义是：<span class="m" data-tex="\Q(\alpha)">\(\Q(\alpha)\)</span> 包含 <span class="m" data-tex="\alpha">\(\alpha\)</span>，而且被<em>任何</em>包含 <span class="m" data-tex="\alpha">\(\alpha\)</span> 的数域所包含。</div>
 </div>
 
 <div class="ed">
   <span class="tag">编者注</span>
-  <p>第 (1) 小问是新增的，因为原文（以及本稿的上一版）直接问"最小数域 \(\Q(\alpha)\) 是什么"，把这个最小者的<strong>存在性</strong>当成了现成的东西。这不是吹毛求疵：一个由"最小"刻画的对象，凭什么保证存在？把交集那一步补上，\(\Q(\alpha)\) 才是一个合法的记号，后面写 \(\varphi_{\alpha}:\Q[x]\to\Q(\alpha)\) 才有意义。</p>
-  <p>补上之后还有一个附带的好处：学生会清楚地看到 \(\Q(\alpha)\) 与 \(\Q[\alpha]\) 的分工。<strong>\(\Q(\alpha)\) 是域，这是<em>定义</em>给的，没有内容；\(\Q[\alpha]\) 是不是域，才是真问题。</strong>整个 §1 到 §6 干的事情就是把这个"凭定义存在但看不见"的 \(\Q(\alpha)\) 换成一个"看得见、能算"的具体集合。</p>
+  <p>第 (1) 小问是新增的，因为原文（以及本稿的上一版）直接问"最小数域 <span class="m" data-tex="\Q(\alpha)">\(\Q(\alpha)\)</span> 是什么"，把这个最小者的<strong>存在性</strong>当成了现成的东西。这不是吹毛求疵：一个由"最小"刻画的对象，凭什么保证存在？把交集那一步补上，<span class="m" data-tex="\Q(\alpha)">\(\Q(\alpha)\)</span> 才是一个合法的记号，后面写 <span class="m" data-tex="\varphi_{\alpha}:\Q[x]\to\Q(\alpha)">\(\varphi_{\alpha}:\Q[x]\to\Q(\alpha)\)</span> 才有意义。</p>
+  <p>补上之后还有一个附带的好处：学生会清楚地看到 <span class="m" data-tex="\Q(\alpha)">\(\Q(\alpha)\)</span> 与 <span class="m" data-tex="\Q[\alpha]">\(\Q[\alpha]\)</span> 的分工。<strong><span class="m" data-tex="\Q(\alpha)">\(\Q(\alpha)\)</span> 是域，这是<em>定义</em>给的，没有内容；<span class="m" data-tex="\Q[\alpha]">\(\Q[\alpha]\)</span> 是不是域，才是真问题。</strong>整个 §1 到 §6 干的事情就是把这个"凭定义存在但看不见"的 <span class="m" data-tex="\Q(\alpha)">\(\Q(\alpha)\)</span> 换成一个"看得见、能算"的具体集合。</p>
 </div>
 
-<p>比如 \(\Q(\sqrt2),\Q(\sqrt{-1})\) 是比较简单的，而 \(\Q(\sqrt[3]{2})\) 就比较麻烦一点。更一般地，数域 \(\Q(\alpha)\) 包含 \(\alpha\)，故也包含</p>
-\[ 1,\ \alpha,\ \alpha^{2},\ \cdots,\ \alpha^{n},\ \cdots \]
-<p>于是对任意 \(b_{0},b_{1},\dots,b_{n-1}\in\Q\)，</p>
-\[ b_{0}+b_{1}\alpha+\cdots+b_{n-1}\alpha^{n-1}\in\Q(\alpha) . \]
+<p>比如 <span class="m" data-tex="\Q(\sqrt2),\Q(\sqrt{-1})">\(\Q(\sqrt2),\Q(\sqrt{-1})\)</span> 是比较简单的，而 <span class="m" data-tex="\Q(\sqrt[3]{2})">\(\Q(\sqrt[3]{2})\)</span> 就比较麻烦一点。更一般地，数域 <span class="m" data-tex="\Q(\alpha)">\(\Q(\alpha)\)</span> 包含 <span class="m" data-tex="\alpha">\(\alpha\)</span>，故也包含</p>
+<span class="mb" data-tex="1,\ \alpha,\ \alpha^{2},\ \cdots,\ \alpha^{n},\ \cdots">\[ 1,\ \alpha,\ \alpha^{2},\ \cdots,\ \alpha^{n},\ \cdots \]</span>
+<p>于是对任意 <span class="m" data-tex="b_{0},b_{1},\dots,b_{n-1}\in\Q">\(b_{0},b_{1},\dots,b_{n-1}\in\Q\)</span>，</p>
+<span class="mb" data-tex="b_{0}+b_{1}\alpha+\cdots+b_{n-1}\alpha^{n-1}\in\Q(\alpha) .">\[ b_{0}+b_{1}\alpha+\cdots+b_{n-1}\alpha^{n-1}\in\Q(\alpha) . \]</span>
 
 <p>我们可以用多项式的观点来处理这个问题。设</p>
-\[ f(x)=b_{0}+b_{1}x+\cdots+b_{n-1}x^{n-1}\in\Q[x] , \]
-<p>则 \(f(\alpha)=b_{0}+b_{1}\alpha+\cdots+b_{n-1}\alpha^{n-1}\)。我们考虑集合</p>
-\[ \Q[\alpha]=\{\,f(\alpha)\mid f(x)\in\Q[x]\,\} . \]
-<p>自然有 \(\Q[\alpha]\subseteq\Q(\alpha)\)。</p>
+<span class="mb" data-tex="f(x)=b_{0}+b_{1}x+\cdots+b_{n-1}x^{n-1}\in\Q[x] ,">\[ f(x)=b_{0}+b_{1}x+\cdots+b_{n-1}x^{n-1}\in\Q[x] , \]</span>
+<p>则 <span class="m" data-tex="f(\alpha)=b_{0}+b_{1}\alpha+\cdots+b_{n-1}\alpha^{n-1}">\(f(\alpha)=b_{0}+b_{1}\alpha+\cdots+b_{n-1}\alpha^{n-1}\)</span>。我们考虑集合</p>
+<span class="mb" data-tex="\Q[\alpha]=\{\,f(\alpha)\mid f(x)\in\Q[x]\,\} .">\[ \Q[\alpha]=\{\,f(\alpha)\mid f(x)\in\Q[x]\,\} . \]</span>
+<p>自然有 <span class="m" data-tex="\Q[\alpha]\subseteq\Q(\alpha)">\(\Q[\alpha]\subseteq\Q(\alpha)\)</span>。</p>
 
 <p>更好的说法是引进<strong>赋值映射</strong></p>
-\[ \varphi_{\alpha}:\Q[x]\longrightarrow\Q(\alpha),\qquad \varphi_{\alpha}(f(x))=f(\alpha) . \]
+<span class="mb" data-tex="\varphi_{\alpha}:\Q[x]\longrightarrow\Q(\alpha),\qquad \varphi_{\alpha}(f(x))=f(\alpha) .">\[ \varphi_{\alpha}:\Q[x]\longrightarrow\Q(\alpha),\qquad \varphi_{\alpha}(f(x))=f(\alpha) . \]</span>
 <p>这个映射有很好的性质：</p>
-\[ \varphi_{\alpha}\bigl(f(x)+g(x)\bigr)=\varphi_{\alpha}(f(x))+\varphi_{\alpha}(g(x)); \]
-\[ \varphi_{\alpha}\bigl(f(x)g(x)\bigr)=\varphi_{\alpha}(f(x))\,\varphi_{\alpha}(g(x)) . \]
-<p>\(\varphi_{\alpha}\) 的像集自然是 \(\Q[\alpha]\)。接下来的全部内容，都可以看成在追问这一个映射：<strong>它是单射吗？它是满射吗？</strong></p>
+<span class="mb" data-tex="\varphi_{\alpha}\bigl(f(x)+g(x)\bigr)=\varphi_{\alpha}(f(x))+\varphi_{\alpha}(g(x));">\[ \varphi_{\alpha}\bigl(f(x)+g(x)\bigr)=\varphi_{\alpha}(f(x))+\varphi_{\alpha}(g(x)); \]</span>
+<span class="mb" data-tex="\varphi_{\alpha}\bigl(f(x)g(x)\bigr)=\varphi_{\alpha}(f(x))\,\varphi_{\alpha}(g(x)) .">\[ \varphi_{\alpha}\bigl(f(x)g(x)\bigr)=\varphi_{\alpha}(f(x))\,\varphi_{\alpha}(g(x)) . \]</span>
+<p><span class="m" data-tex="\varphi_{\alpha}">\(\varphi_{\alpha}\)</span> 的像集自然是 <span class="m" data-tex="\Q[\alpha]">\(\Q[\alpha]\)</span>。接下来的全部内容，都可以看成在追问这一个映射：<strong>它是单射吗？它是满射吗？</strong></p>
 
 <div class="prob">
   <div class="head"><span class="label">问题 3</span><span class="badge b-must">必做</span><span class="badge b-orig">原文 问题 3(2) 的前一半</span><span class="stars">★★☆☆☆</span></div>
-  <p>\(\Q[\alpha]\) 对于加、减、乘三个运算都是封闭的。不过，\(\Q[\alpha]\) 未必对除法封闭。</p>
-  <p>（用行话来说，\(\Q[\alpha]\) 是一个<strong>环</strong>，但不一定是数域。例如整数集 \(\Z\) 和多项式集 \(F[x]\) 都是环。）</p>
+  <p><span class="m" data-tex="\Q[\alpha]">\(\Q[\alpha]\)</span> 对于加、减、乘三个运算都是封闭的。不过，<span class="m" data-tex="\Q[\alpha]">\(\Q[\alpha]\)</span> 未必对除法封闭。</p>
+  <p>（用行话来说，<span class="m" data-tex="\Q[\alpha]">\(\Q[\alpha]\)</span> 是一个<strong>环</strong>，但不一定是数域。例如整数集 <span class="m" data-tex="\Z">\(\Z\)</span> 和多项式集 <span class="m" data-tex="F[x]">\(F[x]\)</span> 都是环。）</p>
 </div>
 
 <div class="ed">
   <span class="tag">编者注</span>
-  <p>原文的问题 3(2) 是"若 \(\varphi_{\alpha}\) 不是单射，则 \(\Q[\alpha]\) 是一个数域，且 \(\Q[\alpha]=\Q(\alpha)\)"。这一步里真正难的是<strong>除法封闭</strong>，而原文给出所需工具（\(m_{\alpha}(x)\) 的不可约性 + Bezout 定理）是在<em>九个问题之后</em>、问题 12 的末尾——最硬的一步被提到了最前面。</p>
-  <p>而且原文不止一处提前使用了这个结论：问题 11 之后的正文里又写了一次"\(\Q(\alpha)=\Q[\alpha]\)"，问题 12 里也直接把 \(\Q(\alpha)\)（而非 \(\Q[\alpha]\)）写成 \(\{c_{0}+c_{1}\alpha+\cdots+c_{n-1}\alpha^{n-1}\}\)。三处断言、一处提示，且提示在最后。</p>
+  <p>原文的问题 3(2) 是"若 <span class="m" data-tex="\varphi_{\alpha}">\(\varphi_{\alpha}\)</span> 不是单射，则 <span class="m" data-tex="\Q[\alpha]">\(\Q[\alpha]\)</span> 是一个数域，且 <span class="m" data-tex="\Q[\alpha]=\Q(\alpha)">\(\Q[\alpha]=\Q(\alpha)\)</span>"。这一步里真正难的是<strong>除法封闭</strong>，而原文给出所需工具（<span class="m" data-tex="m_{\alpha}(x)">\(m_{\alpha}(x)\)</span> 的不可约性 + Bezout 定理）是在<em>九个问题之后</em>、问题 12 的末尾——最硬的一步被提到了最前面。</p>
+  <p>而且原文不止一处提前使用了这个结论：问题 11 之后的正文里又写了一次"<span class="m" data-tex="\Q(\alpha)=\Q[\alpha]">\(\Q(\alpha)=\Q[\alpha]\)</span>"，问题 12 里也直接把 <span class="m" data-tex="\Q(\alpha)">\(\Q(\alpha)\)</span>（而非 <span class="m" data-tex="\Q[\alpha]">\(\Q[\alpha]\)</span>）写成 <span class="m" data-tex="\{c_{0}+c_{1}\alpha+\cdots+c_{n-1}\alpha^{n-1}\}">\(\{c_{0}+c_{1}\alpha+\cdots+c_{n-1}\alpha^{n-1}\}\)</span>。三处断言、一处提示，且提示在最后。</p>
   <p>这里把它拆开：现在只问环（当场可做），除法封闭推后到 <a href="#s6">§6</a> 工具齐备时再问。</p>
 </div>
 
 
 <h2 id="s2"><span class="num">§ 2</span>代数数与超越数</h2>
 
-<p>先给两类 \(\alpha\) 起名字。若对任意非零 \(f(x)\in\Q[x]\) 都有 \(f(\alpha)\neq0\)——也就是说 \(\alpha\) 不是任何有理系数多项式的根——称 \(\alpha\) 为<strong>超越数</strong>；反之则称 \(\alpha\) 为<strong>代数数</strong>。用赋值映射来说：</p>
-\[ \alpha\ \text{是超越数}\iff \varphi_{\alpha}\ \text{是单射}. \]
+<p>先给两类 <span class="m" data-tex="\alpha">\(\alpha\)</span> 起名字。若对任意非零 <span class="m" data-tex="f(x)\in\Q[x]">\(f(x)\in\Q[x]\)</span> 都有 <span class="m" data-tex="f(\alpha)\neq0">\(f(\alpha)\neq0\)</span>——也就是说 <span class="m" data-tex="\alpha">\(\alpha\)</span> 不是任何有理系数多项式的根——称 <span class="m" data-tex="\alpha">\(\alpha\)</span> 为<strong>超越数</strong>；反之则称 <span class="m" data-tex="\alpha">\(\alpha\)</span> 为<strong>代数数</strong>。用赋值映射来说：</p>
+<span class="mb" data-tex="\alpha\ \text{是超越数}\iff \varphi_{\alpha}\ \text{是单射}.">\[ \alpha\ \text{是超越数}\iff \varphi_{\alpha}\ \text{是单射}. \]</span>
 
 <div class="prob">
   <div class="head"><span class="label">问题 4</span><span class="badge b-must">必做</span><span class="badge b-orig">原文 问题 3(1)</span><span class="stars">★★☆☆☆</span></div>
-  <p>如果 \(\varphi_{\alpha}\) 是单射，则它不是满射。此时</p>
-  \[ \Q(\alpha)=\left\{\left.\frac{f(\alpha)}{g(\alpha)}\in\C \;\right|\; f(x),g(x)\in\Q[x],\ g(x)\neq0\right\}. \]
-  <div class="hint"><b>提示&ensp;</b>\(\alpha\) 超越保证了 \(g(x)\neq0\Rightarrow g(\alpha)\neq0\)，所以上式右端每个分式都真的有意义。这正是"单射"这个条件在起作用。<br>要证的是右端那个集合 \(K\) 满足问题 2 的两条：它是数域，且被任何含 \(\alpha\) 的数域包含。</div>
-  <div class="hint"><b>顺便注意一件容易被忽略的事&ensp;</b>验证 \(K\) 对<em>除法</em>封闭是全程最省力的一步：若 \(\dfrac{f(\alpha)}{g(\alpha)}\neq0\)，则 \(f(\alpha)\neq0\)，于是 \(f(x)\) 自己就有资格当分母，倒数就是 \(\dfrac{g(\alpha)}{f(\alpha)}\in K\)。加法和乘法反而要通分：
-  \[ \frac{f_{1}(\alpha)}{g_{1}(\alpha)}+\frac{f_{2}(\alpha)}{g_{2}(\alpha)}=\frac{(f_{1}g_{2}+f_{2}g_{1})(\alpha)}{(g_{1}g_{2})(\alpha)}, \]
-  这里要用到 \(\C\) 中无零因子，才能保证新分母 \(g_{1}(\alpha)g_{2}(\alpha)\neq0\)。<br>
-  这件事说明：<strong>"除法封闭"的困难从来不在 \(\Q(\alpha)\) 身上，而在于 <a href="#s6">§6</a> 要证的那句"不用分母也够"</strong>，即 \(\Q[\alpha]=\Q(\alpha)\)。</div>
+  <p>如果 <span class="m" data-tex="\varphi_{\alpha}">\(\varphi_{\alpha}\)</span> 是单射，则它不是满射。此时</p>
+  <span class="mb" data-tex="\Q(\alpha)=\left\{\left.\frac{f(\alpha)}{g(\alpha)}\in\C \;\right|\; f(x),g(x)\in\Q[x],\ g(x)\neq0\right\}.">\[ \Q(\alpha)=\left\{\left.\frac{f(\alpha)}{g(\alpha)}\in\C \;\right|\; f(x),g(x)\in\Q[x],\ g(x)\neq0\right\}. \]</span>
+  <div class="hint"><b>提示&ensp;</b><span class="m" data-tex="\alpha">\(\alpha\)</span> 超越保证了 <span class="m" data-tex="g(x)\neq0\Rightarrow g(\alpha)\neq0">\(g(x)\neq0\Rightarrow g(\alpha)\neq0\)</span>，所以上式右端每个分式都真的有意义。这正是"单射"这个条件在起作用。<br>要证的是右端那个集合 <span class="m" data-tex="K">\(K\)</span> 满足问题 2 的两条：它是数域，且被任何含 <span class="m" data-tex="\alpha">\(\alpha\)</span> 的数域包含。</div>
+  <div class="hint"><b>顺便注意一件容易被忽略的事&ensp;</b>验证 <span class="m" data-tex="K">\(K\)</span> 对<em>除法</em>封闭是全程最省力的一步：若 <span class="m" data-tex="\dfrac{f(\alpha)}{g(\alpha)}\neq0">\(\dfrac{f(\alpha)}{g(\alpha)}\neq0\)</span>，则 <span class="m" data-tex="f(\alpha)\neq0">\(f(\alpha)\neq0\)</span>，于是 <span class="m" data-tex="f(x)">\(f(x)\)</span> 自己就有资格当分母，倒数就是 <span class="m" data-tex="\dfrac{g(\alpha)}{f(\alpha)}\in K">\(\dfrac{g(\alpha)}{f(\alpha)}\in K\)</span>。加法和乘法反而要通分：
+  <span class="mb" data-tex="\frac{f_{1}(\alpha)}{g_{1}(\alpha)}+\frac{f_{2}(\alpha)}{g_{2}(\alpha)}=\frac{(f_{1}g_{2}+f_{2}g_{1})(\alpha)}{(g_{1}g_{2})(\alpha)},">\[ \frac{f_{1}(\alpha)}{g_{1}(\alpha)}+\frac{f_{2}(\alpha)}{g_{2}(\alpha)}=\frac{(f_{1}g_{2}+f_{2}g_{1})(\alpha)}{(g_{1}g_{2})(\alpha)}, \]</span>
+  这里要用到 <span class="m" data-tex="\C">\(\C\)</span> 中无零因子，才能保证新分母 <span class="m" data-tex="g_{1}(\alpha)g_{2}(\alpha)\neq0">\(g_{1}(\alpha)g_{2}(\alpha)\neq0\)</span>。<br>
+  这件事说明：<strong>"除法封闭"的困难从来不在 <span class="m" data-tex="\Q(\alpha)">\(\Q(\alpha)\)</span> 身上，而在于 <a href="#s6">§6</a> 要证的那句"不用分母也够"</strong>，即 <span class="m" data-tex="\Q[\alpha]=\Q(\alpha)">\(\Q[\alpha]=\Q(\alpha)\)</span>。</div>
 </div>
 
 <div class="prob note">
@@ -316,59 +410,59 @@ window.MathJax = {
   <p>两件"诡异"的事实，<em>不要求证明，也不建议现在尝试</em>：</p>
   <ol class="sub">
     <li>代数数的全体与有理数域存在一一对应，换句话说，代数数与有理数一样多。（需要集合论中的势，不在本讨论班的前置知识内。）</li>
-    <li>超越数比代数数多得多，比如 \(\pi,\mathrm{e}\) 都是超越数（Hermite 1873；Lindemann 1882）。不过，证明一个数是超越数非常困难。</li>
+    <li>超越数比代数数多得多，比如 <span class="m" data-tex="\pi,\mathrm{e}">\(\pi,\mathrm{e}\)</span> 都是超越数（Hermite 1873；Lindemann 1882）。不过，证明一个数是超越数非常困难。</li>
   </ol>
 </div>
 
 <div class="ed">
   <span class="tag">编者注</span>
-  <p>这两条在原文中是编号的"问题 4"，混在同一串练习里。可数性要用集合论的势，\(\pi,\mathrm{e}\) 的超越性是 Lindemann–Weierstrass 定理，都远在大一下的射程之外。它们作为<em>世界观</em>非常值得知道，作为<em>习题</em>则会让认真的学生卡死在第四步并误判自己跟不上，所以降格为注记。</p>
+  <p>这两条在原文中是编号的"问题 4"，混在同一串练习里。可数性要用集合论的势，<span class="m" data-tex="\pi,\mathrm{e}">\(\pi,\mathrm{e}\)</span> 的超越性是 Lindemann–Weierstrass 定理，都远在大一下的射程之外。它们作为<em>世界观</em>非常值得知道，作为<em>习题</em>则会让认真的学生卡死在第四步并误判自己跟不上，所以降格为注记。</p>
 </div>
 
-<p>下面全部转向代数数。超越数的情形到问题 4 已经交代完了：\(\Q(\alpha)\) 就是一个有理函数域，结构简单但和方程求根无关。</p>
+<p>下面全部转向代数数。超越数的情形到问题 4 已经交代完了：<span class="m" data-tex="\Q(\alpha)">\(\Q(\alpha)\)</span> 就是一个有理函数域，结构简单但和方程求根无关。</p>
 
 
 <h2 id="s3"><span class="num">§ 3</span>最小多项式与理想</h2>
 
-<p>如果 \(\alpha\) 是代数数，我们考虑</p>
-\[ I=\{\,g(x)\in\Q[x]\mid g(\alpha)=0\,\} . \]
-<p>自然 \(I\) 中有非零多项式。（用 §8 的语言，\(I\) 就是 \(\Ker\varphi_{\alpha}\)。）</p>
+<p>如果 <span class="m" data-tex="\alpha">\(\alpha\)</span> 是代数数，我们考虑</p>
+<span class="mb" data-tex="I=\{\,g(x)\in\Q[x]\mid g(\alpha)=0\,\} .">\[ I=\{\,g(x)\in\Q[x]\mid g(\alpha)=0\,\} . \]</span>
+<p>自然 <span class="m" data-tex="I">\(I\)</span> 中有非零多项式。（用 §8 的语言，<span class="m" data-tex="I">\(I\)</span> 就是 <span class="m" data-tex="\Ker\varphi_{\alpha}">\(\Ker\varphi_{\alpha}\)</span>。）</p>
 
 <div class="prob">
   <div class="head"><span class="label">问题 5</span><span class="badge b-must">必做</span><span class="badge b-orig">原文 问题 5</span><span class="stars">★☆☆☆☆</span></div>
-  <p>设 \(f(x),g(x)\in I\)，\(h(x)\in\Q[x]\)，则</p>
+  <p>设 <span class="m" data-tex="f(x),g(x)\in I">\(f(x),g(x)\in I\)</span>，<span class="m" data-tex="h(x)\in\Q[x]">\(h(x)\in\Q[x]\)</span>，则</p>
   <ol class="sub">
-    <li>\(f(x)+g(x)\in I\)；</li>
-    <li>\(f(x)h(x)\in I\)。</li>
+    <li><span class="m" data-tex="f(x)+g(x)\in I">\(f(x)+g(x)\in I\)</span>；</li>
+    <li><span class="m" data-tex="f(x)h(x)\in I">\(f(x)h(x)\in I\)</span>。</li>
   </ol>
-  <div class="hint"><b>留意&ensp;</b>原文特别标注"性质 (2) 尤其重要"。它比"子空间"强：子空间只要求对 \(\Q\) 中的数乘封闭，这里却对乘<em>任意多项式</em>封闭（注意 \(h(x)\) 不必属于 \(I\)）。<a href="#s8">§8</a> 里正是这一条使得商空间上可以定义乘法。</div>
+  <div class="hint"><b>留意&ensp;</b>原文特别标注"性质 (2) 尤其重要"。它比"子空间"强：子空间只要求对 <span class="m" data-tex="\Q">\(\Q\)</span> 中的数乘封闭，这里却对乘<em>任意多项式</em>封闭（注意 <span class="m" data-tex="h(x)">\(h(x)\)</span> 不必属于 <span class="m" data-tex="I">\(I\)</span>）。<a href="#s8">§8</a> 里正是这一条使得商空间上可以定义乘法。</div>
 </div>
 
 <div class="prob">
   <div class="head"><span class="label">问题 6</span><span class="badge b-must">必做</span><span class="badge b-orig">原文 问题 6</span><span class="stars">★★★☆☆</span></div>
   <ol class="sub">
-    <li>\(I\) 中存在唯一次数最小的首一多项式 \(m_{\alpha}(x)\)，称为 \(\alpha\) 的<strong>最小多项式</strong>；</li>
-    <li>\(m_{\alpha}(x)\) 是不可约的；</li>
-    <li>\(I\) 中任何多项式都是 \(m_{\alpha}(x)\) 的倍式，且
-      \[ I=\{\,m_{\alpha}(x)h(x)\mid h(x)\in\Q[x]\,\} . \]</li>
+    <li><span class="m" data-tex="I">\(I\)</span> 中存在唯一次数最小的首一多项式 <span class="m" data-tex="m_{\alpha}(x)">\(m_{\alpha}(x)\)</span>，称为 <span class="m" data-tex="\alpha">\(\alpha\)</span> 的<strong>最小多项式</strong>；</li>
+    <li><span class="m" data-tex="m_{\alpha}(x)">\(m_{\alpha}(x)\)</span> 是不可约的；</li>
+    <li><span class="m" data-tex="I">\(I\)</span> 中任何多项式都是 <span class="m" data-tex="m_{\alpha}(x)">\(m_{\alpha}(x)\)</span> 的倍式，且
+      <span class="mb" data-tex="I=\{\,m_{\alpha}(x)h(x)\mid h(x)\in\Q[x]\,\} .">\[ I=\{\,m_{\alpha}(x)h(x)\mid h(x)\in\Q[x]\,\} . \]</span></li>
   </ol>
-  <div class="hint"><b>提示&ensp;</b>三条都靠带余除法。(3)：对 \(f(x)\in I\) 作 \(f=qm_{\alpha}+r\)，\(\dg r\lt\dg m_{\alpha}\)，代入 \(\alpha\) 得 \(r(\alpha)=0\)，由 \(m_{\alpha}\) 的极小性得 \(r=0\)。</div>
+  <div class="hint"><b>提示&ensp;</b>三条都靠带余除法。(3)：对 <span class="m" data-tex="f(x)\in I">\(f(x)\in I\)</span> 作 <span class="m" data-tex="f=qm_{\alpha}+r">\(f=qm_{\alpha}+r\)</span>，<span class="m" data-tex="\dg r\lt\dg m_{\alpha}">\(\dg r\lt\dg m_{\alpha}\)</span>，代入 <span class="m" data-tex="\alpha">\(\alpha\)</span> 得 <span class="m" data-tex="r(\alpha)=0">\(r(\alpha)=0\)</span>，由 <span class="m" data-tex="m_{\alpha}">\(m_{\alpha}\)</span> 的极小性得 <span class="m" data-tex="r=0">\(r=0\)</span>。</div>
 </div>
 
-<p>这样的子集 \(I\) 称为多项式环 \(\Q[x]\) 的一个<strong>理想</strong>。这不是一个需要背的新定义，而是我们刚刚<em>造出来</em>的东西的名字。类似的例子我们其实早就遇到过：</p>
+<p>这样的子集 <span class="m" data-tex="I">\(I\)</span> 称为多项式环 <span class="m" data-tex="\Q[x]">\(\Q[x]\)</span> 的一个<strong>理想</strong>。这不是一个需要背的新定义，而是我们刚刚<em>造出来</em>的东西的名字。类似的例子我们其实早就遇到过：</p>
 
 <div class="prob">
   <div class="head"><span class="label">问题 7</span><span class="badge b-must">必做</span><span class="badge b-orig">原文 问题 7</span><span class="stars">★★☆☆☆</span></div>
-  <p>设 \(F\) 为数域，\(f(x),g(x)\in F[x]\) 不全为零，令</p>
-  \[ I=\{\,u(x)f(x)+v(x)g(x)\mid u(x),v(x)\in F[x]\,\} , \]
-  <p>则 \(I\) 中唯一的次数最小的首一多项式就是 \(\bigl(f(x),g(x)\bigr)\)，即 \(f\) 与 \(g\) 的最大公因式。</p>
-  <div class="hint"><b>留意&ensp;</b>这就是 Bezout 定理的理想版本：\((f,g)\) 落在 \(I\) 里，意味着它能写成 \(uf+vg\)。<a href="#s6">§6</a> 会直接用到它。</div>
+  <p>设 <span class="m" data-tex="F">\(F\)</span> 为数域，<span class="m" data-tex="f(x),g(x)\in F[x]">\(f(x),g(x)\in F[x]\)</span> 不全为零，令</p>
+  <span class="mb" data-tex="I=\{\,u(x)f(x)+v(x)g(x)\mid u(x),v(x)\in F[x]\,\} ,">\[ I=\{\,u(x)f(x)+v(x)g(x)\mid u(x),v(x)\in F[x]\,\} , \]</span>
+  <p>则 <span class="m" data-tex="I">\(I\)</span> 中唯一的次数最小的首一多项式就是 <span class="m" data-tex="\bigl(f(x),g(x)\bigr)">\(\bigl(f(x),g(x)\bigr)\)</span>，即 <span class="m" data-tex="f">\(f\)</span> 与 <span class="m" data-tex="g">\(g\)</span> 的最大公因式。</p>
+  <div class="hint"><b>留意&ensp;</b>这就是 Bezout 定理的理想版本：<span class="m" data-tex="(f,g)">\((f,g)\)</span> 落在 <span class="m" data-tex="I">\(I\)</span> 里，意味着它能写成 <span class="m" data-tex="uf+vg">\(uf+vg\)</span>。<a href="#s6">§6</a> 会直接用到它。</div>
 </div>
 
 <div class="prob opt">
   <div class="head"><span class="label">问题 8</span><span class="badge b-opt">选做</span><span class="badge b-orig">原文 问题 8</span><span class="stars">★★★☆☆</span></div>
-  <p>试求整数环 \(\Z\) 与多项式环 \(F[x]\) 的<em>所有</em>理想。</p>
-  <div class="hint"><b>提示&ensp;</b>都是"取次数（绝对值）最小的非零元"，手法与问题 6(3) 完全相同。做完这题，你就证明了 \(\Z\) 和 \(F[x]\) 是主理想环。原文把它标为"好事者"可做，这个定位是合适的。</div>
+  <p>试求整数环 <span class="m" data-tex="\Z">\(\Z\)</span> 与多项式环 <span class="m" data-tex="F[x]">\(F[x]\)</span> 的<em>所有</em>理想。</p>
+  <div class="hint"><b>提示&ensp;</b>都是"取次数（绝对值）最小的非零元"，手法与问题 6(3) 完全相同。做完这题，你就证明了 <span class="m" data-tex="\Z">\(\Z\)</span> 和 <span class="m" data-tex="F[x]">\(F[x]\)</span> 是主理想环。原文把它标为"好事者"可做，这个定位是合适的。</div>
 </div>
 
 
@@ -382,63 +476,63 @@ window.MathJax = {
 <div class="prob calc">
   <div class="head"><span class="label">问题 9</span><span class="badge b-calc">计算</span><span class="stars">★★☆☆☆</span></div>
   <p>回到例 1。原文把数域列写成</p>
-  \[ \Q\subseteq\Q(\sqrt2)\subseteq\Q(\sqrt2+\sqrt3), \]
+  <span class="mb" data-tex="\Q\subseteq\Q(\sqrt2)\subseteq\Q(\sqrt2+\sqrt3),">\[ \Q\subseteq\Q(\sqrt2)\subseteq\Q(\sqrt2+\sqrt3), \]</span>
   <p>也就是说它用了</p>
-  \[ \Q(\sqrt2)(\sqrt3)=\Q(\sqrt2+\sqrt3) . \]
+  <span class="mb" data-tex="\Q(\sqrt2)(\sqrt3)=\Q(\sqrt2+\sqrt3) .">\[ \Q(\sqrt2)(\sqrt3)=\Q(\sqrt2+\sqrt3) . \]</span>
   <p>请证明这个等式。</p>
-  <div class="hint"><b>提示&ensp;</b>"\(\supseteq\)"是显然的。"\(\subseteq\)"要从 \(\beta=\sqrt2+\sqrt3\) 把 \(\sqrt2\) 单独造出来：算 \(\beta^{3}\)。会得到 \(\beta^{3}=11\sqrt2+9\sqrt3\)，于是
-  \[ \beta^{3}-9\beta=2\sqrt2 \quad\Longrightarrow\quad \sqrt2=\frac{\beta^{3}-9\beta}{2},\quad \sqrt3=\beta-\sqrt2 . \]
-  顺便：\(\beta\) 的最小多项式就是例 1 的 \(x^{4}-10x^{2}+1\)，所以 \(\dim_{\Q}\Q(\beta)=4\)——这个数字在 <a href="#s7">§7</a> 还会再遇见一次。</div>
+  <div class="hint"><b>提示&ensp;</b>"<span class="m" data-tex="\supseteq">\(\supseteq\)</span>"是显然的。"<span class="m" data-tex="\subseteq">\(\subseteq\)</span>"要从 <span class="m" data-tex="\beta=\sqrt2+\sqrt3">\(\beta=\sqrt2+\sqrt3\)</span> 把 <span class="m" data-tex="\sqrt2">\(\sqrt2\)</span> 单独造出来：算 <span class="m" data-tex="\beta^{3}">\(\beta^{3}\)</span>。会得到 <span class="m" data-tex="\beta^{3}=11\sqrt2+9\sqrt3">\(\beta^{3}=11\sqrt2+9\sqrt3\)</span>，于是
+  <span class="mb" data-tex="\beta^{3}-9\beta=2\sqrt2 \quad\Longrightarrow\quad \sqrt2=\frac{\beta^{3}-9\beta}{2},\quad \sqrt3=\beta-\sqrt2 .">\[ \beta^{3}-9\beta=2\sqrt2 \quad\Longrightarrow\quad \sqrt2=\frac{\beta^{3}-9\beta}{2},\quad \sqrt3=\beta-\sqrt2 . \]</span>
+  顺便：<span class="m" data-tex="\beta">\(\beta\)</span> 的最小多项式就是例 1 的 <span class="m" data-tex="x^{4}-10x^{2}+1">\(x^{4}-10x^{2}+1\)</span>，所以 <span class="m" data-tex="\dim_{\Q}\Q(\beta)=4">\(\dim_{\Q}\Q(\beta)=4\)</span>——这个数字在 <a href="#s7">§7</a> 还会再遇见一次。</div>
 </div>
 
 <div class="prob calc">
   <div class="head"><span class="label">问题 10</span><span class="badge b-calc">计算</span><span class="stars">★☆☆☆☆</span></div>
-  <p>原文说"\(\Q(\sqrt[3]{2})\) 就比较麻烦一点"。把它算清楚：令 \(\theta=\sqrt[3]{2}\)，求 \(\theta\) 的最小多项式，并说明</p>
-  \[ \Q[\theta]=\{\,a+b\theta+c\theta^{2}\mid a,b,c\in\Q\,\} . \]
-  <p>再验证一件事：把项数从三减到二就不行了——集合 \(\{\,a+b\theta\mid a,b\in\Q\,\}\) 连乘法都不封闭。</p>
-  <div class="hint"><b>提示&ensp;</b>最小多项式是 \(x^{3}-2\)，不可约性用 \(p=2\) 的 Eisenstein 判别法（或直接说它在 \(\Q\) 中无根且次数为 3）。集合等式的"\(\subseteq\)"用带余除法：任意 \(f(x)\) 写成 \(f=q\cdot(x^{3}-2)+r\)，\(\dg r\le2\)。<br>最后一问只要算 \(\theta\cdot\theta=\theta^{2}=\sqrt[3]4\)，再说明 \(\sqrt[3]4\neq a+b\sqrt[3]2\)——否则 \(1,\theta,\theta^{2}\) 就在 \(\Q\) 上线性相关，与 \(\dg m_{\theta}=3\) 矛盾。<br><em>这一问是专门用来防止把例 1 的 \(\{a+b\sqrt2\}\) 过度推广的。</em></div>
+  <p>原文说"<span class="m" data-tex="\Q(\sqrt[3]{2})">\(\Q(\sqrt[3]{2})\)</span> 就比较麻烦一点"。把它算清楚：令 <span class="m" data-tex="\theta=\sqrt[3]{2}">\(\theta=\sqrt[3]{2}\)</span>，求 <span class="m" data-tex="\theta">\(\theta\)</span> 的最小多项式，并说明</p>
+  <span class="mb" data-tex="\Q[\theta]=\{\,a+b\theta+c\theta^{2}\mid a,b,c\in\Q\,\} .">\[ \Q[\theta]=\{\,a+b\theta+c\theta^{2}\mid a,b,c\in\Q\,\} . \]</span>
+  <p>再验证一件事：把项数从三减到二就不行了——集合 <span class="m" data-tex="\{\,a+b\theta\mid a,b\in\Q\,\}">\(\{\,a+b\theta\mid a,b\in\Q\,\}\)</span> 连乘法都不封闭。</p>
+  <div class="hint"><b>提示&ensp;</b>最小多项式是 <span class="m" data-tex="x^{3}-2">\(x^{3}-2\)</span>，不可约性用 <span class="m" data-tex="p=2">\(p=2\)</span> 的 Eisenstein 判别法（或直接说它在 <span class="m" data-tex="\Q">\(\Q\)</span> 中无根且次数为 3）。集合等式的"<span class="m" data-tex="\subseteq">\(\subseteq\)</span>"用带余除法：任意 <span class="m" data-tex="f(x)">\(f(x)\)</span> 写成 <span class="m" data-tex="f=q\cdot(x^{3}-2)+r">\(f=q\cdot(x^{3}-2)+r\)</span>，<span class="m" data-tex="\dg r\le2">\(\dg r\le2\)</span>。<br>最后一问只要算 <span class="m" data-tex="\theta\cdot\theta=\theta^{2}=\sqrt[3]4">\(\theta\cdot\theta=\theta^{2}=\sqrt[3]4\)</span>，再说明 <span class="m" data-tex="\sqrt[3]4\neq a+b\sqrt[3]2">\(\sqrt[3]4\neq a+b\sqrt[3]2\)</span>——否则 <span class="m" data-tex="1,\theta,\theta^{2}">\(1,\theta,\theta^{2}\)</span> 就在 <span class="m" data-tex="\Q">\(\Q\)</span> 上线性相关，与 <span class="m" data-tex="\dg m_{\theta}=3">\(\dg m_{\theta}=3\)</span> 矛盾。<br><em>这一问是专门用来防止把例 1 的 <span class="m" data-tex="\{a+b\sqrt2\}">\(\{a+b\sqrt2\}\)</span> 过度推广的。</em></div>
 </div>
 
 <div class="prob calc">
   <div class="head"><span class="label">问题 11</span><span class="badge b-calc">计算</span><span class="stars">★★☆☆☆</span></div>
-  <p>接上题，把 \(\dfrac{1}{1+\theta}\) 写成 \(a+b\theta+c\theta^{2}\)（\(a,b,c\in\Q\)）的形式，用两种办法：</p>
+  <p>接上题，把 <span class="m" data-tex="\dfrac{1}{1+\theta}">\(\dfrac{1}{1+\theta}\)</span> 写成 <span class="m" data-tex="a+b\theta+c\theta^{2}">\(a+b\theta+c\theta^{2}\)</span>（<span class="m" data-tex="a,b,c\in\Q">\(a,b,c\in\Q\)</span>）的形式，用两种办法：</p>
   <ol class="sub">
-    <li>待定系数：把 \((1+\theta)(a+b\theta+c\theta^{2})\) 展开，用 \(\theta^{3}=2\) 化简，与 \(1\) 比较系数；</li>
-    <li>Bezout：对 \(f(x)=1+x\) 与 \(m_{\theta}(x)=x^{3}-2\) 用问题 7。</li>
+    <li>待定系数：把 <span class="m" data-tex="(1+\theta)(a+b\theta+c\theta^{2})">\((1+\theta)(a+b\theta+c\theta^{2})\)</span> 展开，用 <span class="m" data-tex="\theta^{3}=2">\(\theta^{3}=2\)</span> 化简，与 <span class="m" data-tex="1">\(1\)</span> 比较系数；</li>
+    <li>Bezout：对 <span class="m" data-tex="f(x)=1+x">\(f(x)=1+x\)</span> 与 <span class="m" data-tex="m_{\theta}(x)=x^{3}-2">\(m_{\theta}(x)=x^{3}-2\)</span> 用问题 7。</li>
   </ol>
-  <div class="hint"><b>答案&ensp;</b>\(\dfrac{1}{1+\theta}=\dfrac{1-\theta+\theta^{2}}{3}\)。第二种办法的关键一步是恒等式
-  \[ (1+x)(x^{2}-x+1)-(x^{3}-2)=3 , \]
-  在 \(x=\theta\) 处它就变成 \((1+\theta)(\theta^{2}-\theta+1)=3\)。<br>
-  这道题是整个 §6 的缩影：<em>"不可约 \(\Rightarrow\) 互素 \(\Rightarrow\) Bezout \(\Rightarrow\) 求出逆元"</em>。先在这里算一遍，到 §6 就只是把 \(1+\theta\) 换成一般的 \(f(\alpha)\) 而已。这也正是原文在问题 12 末尾那句提示（"利用 \(m_{\alpha}(x)\) 的不可约性和 Bezout 定理"）的具体版本。</div>
+  <div class="hint"><b>答案&ensp;</b><span class="m" data-tex="\dfrac{1}{1+\theta}=\dfrac{1-\theta+\theta^{2}}{3}">\(\dfrac{1}{1+\theta}=\dfrac{1-\theta+\theta^{2}}{3}\)</span>。第二种办法的关键一步是恒等式
+  <span class="mb" data-tex="(1+x)(x^{2}-x+1)-(x^{3}-2)=3 ,">\[ (1+x)(x^{2}-x+1)-(x^{3}-2)=3 , \]</span>
+  在 <span class="m" data-tex="x=\theta">\(x=\theta\)</span> 处它就变成 <span class="m" data-tex="(1+\theta)(\theta^{2}-\theta+1)=3">\((1+\theta)(\theta^{2}-\theta+1)=3\)</span>。<br>
+  这道题是整个 §6 的缩影：<em>"不可约 <span class="m" data-tex="\Rightarrow">\(\Rightarrow\)</span> 互素 <span class="m" data-tex="\Rightarrow">\(\Rightarrow\)</span> Bezout <span class="m" data-tex="\Rightarrow">\(\Rightarrow\)</span> 求出逆元"</em>。先在这里算一遍，到 §6 就只是把 <span class="m" data-tex="1+\theta">\(1+\theta\)</span> 换成一般的 <span class="m" data-tex="f(\alpha)">\(f(\alpha)\)</span> 而已。这也正是原文在问题 12 末尾那句提示（"利用 <span class="m" data-tex="m_{\alpha}(x)">\(m_{\alpha}(x)\)</span> 的不可约性和 Bezout 定理"）的具体版本。</div>
 </div>
 
 
 <h2 id="s5"><span class="num">§ 5</span>维数与基</h2>
 
-<p>我们换一个观点来看待数域 \(\Q(\alpha)\)。很容易验证：</p>
+<p>我们换一个观点来看待数域 <span class="m" data-tex="\Q(\alpha)">\(\Q(\alpha)\)</span>。很容易验证：</p>
 
 <div class="prob">
   <div class="head"><span class="label">问题 12</span><span class="badge b-must">必做</span><span class="badge b-orig">原文 问题 9、10</span><span class="stars">★☆☆☆☆</span></div>
   <ol class="sub">
-    <li>\(\Q(\alpha)\) 是 \(\Q\) 上的线性空间。</li>
-    <li>更一般地，设 \(F\subseteq E\) 都是数域，则 \(E\) 可以看作 \(F\) 上的线性空间。记
-      \[ [E:F]:=\dim_{F}E , \]
-      称为扩张 \(E/F\) 的<strong>次数</strong>。</li>
+    <li><span class="m" data-tex="\Q(\alpha)">\(\Q(\alpha)\)</span> 是 <span class="m" data-tex="\Q">\(\Q\)</span> 上的线性空间。</li>
+    <li>更一般地，设 <span class="m" data-tex="F\subseteq E">\(F\subseteq E\)</span> 都是数域，则 <span class="m" data-tex="E">\(E\)</span> 可以看作 <span class="m" data-tex="F">\(F\)</span> 上的线性空间。记
+      <span class="mb" data-tex="[E:F]:=\dim_{F}E ,">\[ [E:F]:=\dim_{F}E , \]</span>
+      称为扩张 <span class="m" data-tex="E/F">\(E/F\)</span> 的<strong>次数</strong>。</li>
   </ol>
-  <div class="hint"><b>留意&ensp;</b>验证几乎是平凡的——加法就是 \(E\) 的加法，数乘就是 \(E\) 的乘法限制在 \(F\times E\) 上。但按原文的说法，这个"几乎平凡"的观察<em>"是尺规作图问题的关键点，也是方程根式解的问题的出发点"</em>：它把域的问题变成了可以数维数的问题。</div>
+  <div class="hint"><b>留意&ensp;</b>验证几乎是平凡的——加法就是 <span class="m" data-tex="E">\(E\)</span> 的加法，数乘就是 <span class="m" data-tex="E">\(E\)</span> 的乘法限制在 <span class="m" data-tex="F\times E">\(F\times E\)</span> 上。但按原文的说法，这个"几乎平凡"的观察<em>"是尺规作图问题的关键点，也是方程根式解的问题的出发点"</em>：它把域的问题变成了可以数维数的问题。</div>
 </div>
 
 <div class="prob">
   <div class="head"><span class="label">问题 13</span><span class="badge b-must">必做</span><span class="badge b-orig">原文 问题 11(1)</span><span class="stars">★★☆☆☆</span></div>
-  <p>\(\dim_{\Q}\Q(\alpha)=\infty\) 当且仅当 \(\alpha\) 是超越数。</p>
-  <div class="hint"><b>提示&ensp;</b>\(\alpha\) 超越 \(\iff\) \(1,\alpha,\alpha^{2},\dots\) 中任意有限多个都线性无关。</div>
+  <p><span class="m" data-tex="\dim_{\Q}\Q(\alpha)=\infty">\(\dim_{\Q}\Q(\alpha)=\infty\)</span> 当且仅当 <span class="m" data-tex="\alpha">\(\alpha\)</span> 是超越数。</p>
+  <div class="hint"><b>提示&ensp;</b><span class="m" data-tex="\alpha">\(\alpha\)</span> 超越 <span class="m" data-tex="\iff">\(\iff\)</span> <span class="m" data-tex="1,\alpha,\alpha^{2},\dots">\(1,\alpha,\alpha^{2},\dots\)</span> 中任意有限多个都线性无关。</div>
 </div>
 
 <div class="prob note">
   <div class="head"><span class="label">注记 B</span><span class="badge b-note">注记</span><span class="badge b-orig">原文 问题 11(2)</span><span class="stars">★★★★☆</span></div>
-  <p>设 \(\alpha,\beta\) 都是超越数，则 \(\Q(\alpha)\) 与 \(\Q(\beta)\) 这两个数域没有本质区别，也就是说存在一一对应 \(\varphi:\Q(\alpha)\to\Q(\beta)\) 使得对任意 \(a,b\in\Q(\alpha)\) 有</p>
-  \[ \varphi(a+b)=\varphi(a)+\varphi(b);\qquad \varphi(ab)=\varphi(a)\varphi(b) . \]
-  <p>这样的 \(\varphi\) 叫<strong>同构</strong>。（把 \(f(\alpha)/g(\alpha)\) 映到 \(f(\beta)/g(\beta)\) 即可，但要验证它定义得好。）</p>
+  <p>设 <span class="m" data-tex="\alpha,\beta">\(\alpha,\beta\)</span> 都是超越数，则 <span class="m" data-tex="\Q(\alpha)">\(\Q(\alpha)\)</span> 与 <span class="m" data-tex="\Q(\beta)">\(\Q(\beta)\)</span> 这两个数域没有本质区别，也就是说存在一一对应 <span class="m" data-tex="\varphi:\Q(\alpha)\to\Q(\beta)">\(\varphi:\Q(\alpha)\to\Q(\beta)\)</span> 使得对任意 <span class="m" data-tex="a,b\in\Q(\alpha)">\(a,b\in\Q(\alpha)\)</span> 有</p>
+  <span class="mb" data-tex="\varphi(a+b)=\varphi(a)+\varphi(b);\qquad \varphi(ab)=\varphi(a)\varphi(b) .">\[ \varphi(a+b)=\varphi(a)+\varphi(b);\qquad \varphi(ab)=\varphi(a)\varphi(b) . \]</span>
+  <p>这样的 <span class="m" data-tex="\varphi">\(\varphi\)</span> 叫<strong>同构</strong>。（把 <span class="m" data-tex="f(\alpha)/g(\alpha)">\(f(\alpha)/g(\alpha)\)</span> 映到 <span class="m" data-tex="f(\beta)/g(\beta)">\(f(\beta)/g(\beta)\)</span> 即可，但要验证它定义得好。）</p>
 </div>
 
 <div class="ed">
@@ -446,54 +540,59 @@ window.MathJax = {
   <p>原文把这一条与前一条并列为同一个问题的 (1)(2)。但它是全文<em>第一次</em>真正使用"同构"这个概念，而且用在超越扩张上——一个后面完全不再需要的对象。这里降为注记，只给"同构"一个初次露面的机会；真正要认真对待的同构在 <a href="#s8">§8</a>（问题 19），那里的对象是我们关心的代数扩张。</p>
 </div>
 
-<p>当 \(\alpha\) 是代数数时，内容就丰富多了。此时 \(\dim_{\Q}\Q(\alpha)\lt\infty\)，且 \(\Q(\alpha)=\Q[\alpha]\)（这一点见 <a href="#s6">§6</a>），也就是说 \(\Q[\alpha]\) 是由</p>
-\[ 1,\ \alpha,\ \cdots,\ \alpha^{n},\ \cdots \]
-<p>生成的。于是我们需要找出上述向量组在 \(\Q\) 上的极大线性无关组。设 \(\alpha\) 的最小多项式为</p>
-\[ m_{\alpha}(x)=x^{n}+a_{n-1}x^{n-1}+\cdots+a_{0} , \]
+<p>当 <span class="m" data-tex="\alpha">\(\alpha\)</span> 是代数数时，内容就丰富多了。此时 <span class="m" data-tex="\dim_{\Q}\Q(\alpha)\lt\infty">\(\dim_{\Q}\Q(\alpha)\lt\infty\)</span>，且 <span class="m" data-tex="\Q(\alpha)=\Q[\alpha]">\(\Q(\alpha)=\Q[\alpha]\)</span>（这一点见 <a href="#s6">§6</a>），也就是说 <span class="m" data-tex="\Q[\alpha]">\(\Q[\alpha]\)</span> 是由</p>
+<span class="mb" data-tex="1,\ \alpha,\ \cdots,\ \alpha^{n},\ \cdots">\[ 1,\ \alpha,\ \cdots,\ \alpha^{n},\ \cdots \]</span>
+<p>生成的。于是我们需要找出上述向量组在 <span class="m" data-tex="\Q">\(\Q\)</span> 上的极大线性无关组。设 <span class="m" data-tex="\alpha">\(\alpha\)</span> 的最小多项式为</p>
+<span class="mb" data-tex="m_{\alpha}(x)=x^{n}+a_{n-1}x^{n-1}+\cdots+a_{0} ,">\[ m_{\alpha}(x)=x^{n}+a_{n-1}x^{n-1}+\cdots+a_{0} , \]</span>
 <p>于是</p>
-\[ m_{\alpha}(\alpha)=\alpha^{n}+a_{n-1}\alpha^{n-1}+\cdots+a_{0}=0 , \]
-<p>这说明 \(\alpha^{n}\) 已经被前面的向量表出了。这意味着：</p>
+<span class="mb" data-tex="m_{\alpha}(\alpha)=\alpha^{n}+a_{n-1}\alpha^{n-1}+\cdots+a_{0}=0 ,">\[ m_{\alpha}(\alpha)=\alpha^{n}+a_{n-1}\alpha^{n-1}+\cdots+a_{0}=0 , \]</span>
+<p>这说明 <span class="m" data-tex="\alpha^{n}">\(\alpha^{n}\)</span> 已经被前面的向量表出了。这意味着：</p>
 
 <div class="errata">
   <span class="tag">订正</span>
-  <p>原文此处作"\(\dim_{\Q}\Q(\alpha)\lt n\)"。但在这一句里 \(n\) 还没有定义（\(n=\dg m_{\alpha}(x)\) 要到下面才引进），而且真正的结论是 \(\dim_{\Q}\Q(\alpha)=n\)，并非小于 \(n\)。应作 \(\lt\infty\)，这也正是它要从问题 13 承接下来的内容。</p>
+  <p>原文此处作"<span class="m" data-tex="\dim_{\Q}\Q(\alpha)\lt n">\(\dim_{\Q}\Q(\alpha)\lt n\)</span>"。但在这一句里 <span class="m" data-tex="n">\(n\)</span> 还没有定义（<span class="m" data-tex="n=\dg m_{\alpha}(x)">\(n=\dg m_{\alpha}(x)\)</span> 要到下面才引进），而且真正的结论是 <span class="m" data-tex="\dim_{\Q}\Q(\alpha)=n">\(\dim_{\Q}\Q(\alpha)=n\)</span>，并非小于 <span class="m" data-tex="n">\(n\)</span>。应作 <span class="m" data-tex="\lt\infty">\(\lt\infty\)</span>，这也正是它要从问题 13 承接下来的内容。</p>
 </div>
 
 <div class="prob">
   <div class="head"><span class="label">问题 14</span><span class="badge b-must">必做</span><span class="badge b-orig">原文 问题 12</span><span class="stars">★★★☆☆</span></div>
   <ol class="sub">
-    <li>\(1,\alpha,\cdots,\alpha^{n}\) 在有理数域上线性相关；</li>
-    <li>\(1,\alpha,\cdots,\alpha^{n-1}\) 在有理数域上线性无关；</li>
+    <li><span class="m" data-tex="1,\alpha,\cdots,\alpha^{n}">\(1,\alpha,\cdots,\alpha^{n}\)</span> 在有理数域上线性相关；</li>
+    <li><span class="m" data-tex="1,\alpha,\cdots,\alpha^{n-1}">\(1,\alpha,\cdots,\alpha^{n-1}\)</span> 在有理数域上线性无关；</li>
     <li>因此
-      \[ \dim_{\Q}\Q[\alpha]=\dg m_{\alpha}(x)=n , \]
+      <span class="mb" data-tex="\dim_{\Q}\Q[\alpha]=\dg m_{\alpha}(x)=n ,">\[ \dim_{\Q}\Q[\alpha]=\dg m_{\alpha}(x)=n , \]</span>
       且
-      \[ \Q[\alpha]=\{\,c_{0}+c_{1}\alpha+\cdots+c_{n-1}\alpha^{n-1}\mid c_{i}\in\Q\,\} . \]</li>
+      <span class="mb" data-tex="\Q[\alpha]=\{\,c_{0}+c_{1}\alpha+\cdots+c_{n-1}\alpha^{n-1}\mid c_{i}\in\Q\,\} .">\[ \Q[\alpha]=\{\,c_{0}+c_{1}\alpha+\cdots+c_{n-1}\alpha^{n-1}\mid c_{i}\in\Q\,\} . \]</span></li>
   </ol>
-  <div class="hint"><b>提示&ensp;</b>(2) 用 \(m_{\alpha}(x)\) 的极小性。(3) 的"\(\subseteq\)"要用带余除法：对任意 \(f(x)\in\Q[x]\) 写 \(f=qm_{\alpha}+r\)，\(\dg r\lt n\)，则 \(f(\alpha)=r(\alpha)\)。<br>先在 \(\alpha=\sqrt[3]2\)、\(n=3\) 的情形对照问题 10 看一遍。</div>
-  <div class="hint"><b>与原文的差别&ensp;</b>原文这里写的是 \(\Q(\alpha)=\{c_{0}+\cdots+c_{n-1}\alpha^{n-1}\}\)。但此刻我们还只知道左边是 \(\Q[\alpha]\)；\(\Q[\alpha]=\Q(\alpha)\) 要等到下一节证完除法封闭才成立。所以这里一律写 \(\Q[\alpha]\)。</div>
+  <div class="hint"><b>提示&ensp;</b>(2) 用 <span class="m" data-tex="m_{\alpha}(x)">\(m_{\alpha}(x)\)</span> 的极小性。(3) 的"<span class="m" data-tex="\subseteq">\(\subseteq\)</span>"要用带余除法：对任意 <span class="m" data-tex="f(x)\in\Q[x]">\(f(x)\in\Q[x]\)</span> 写 <span class="m" data-tex="f=qm_{\alpha}+r">\(f=qm_{\alpha}+r\)</span>，<span class="m" data-tex="\dg r\lt n">\(\dg r\lt n\)</span>，则 <span class="m" data-tex="f(\alpha)=r(\alpha)">\(f(\alpha)=r(\alpha)\)</span>。<br>先在 <span class="m" data-tex="\alpha=\sqrt[3]2">\(\alpha=\sqrt[3]2\)</span>、<span class="m" data-tex="n=3">\(n=3\)</span> 的情形对照问题 10 看一遍。</div>
+  <div class="hint"><b>与原文的差别&ensp;</b>原文这里写的是 <span class="m" data-tex="\Q(\alpha)=\{c_{0}+\cdots+c_{n-1}\alpha^{n-1}\}">\(\Q(\alpha)=\{c_{0}+\cdots+c_{n-1}\alpha^{n-1}\}\)</span>。但此刻我们还只知道左边是 <span class="m" data-tex="\Q[\alpha]">\(\Q[\alpha]\)</span>；<span class="m" data-tex="\Q[\alpha]=\Q(\alpha)">\(\Q[\alpha]=\Q(\alpha)\)</span> 要等到下一节证完除法封闭才成立。所以这里一律写 <span class="m" data-tex="\Q[\alpha]">\(\Q[\alpha]\)</span>。</div>
+  <div class="hint"><b>把"有限维"单独拎出来看&ensp;</b>值得注意：要得到 <span class="m" data-tex="\dim_{\Q}\Q[\alpha]\lt\infty">\(\dim_{\Q}\Q[\alpha]\lt\infty\)</span>，<em>并不需要最小多项式</em>，随便一个零化 <span class="m" data-tex="\alpha">\(\alpha\)</span> 的非零多项式就够了。设 <span class="m" data-tex="g(x)\in\Q[x]">\(g(x)\in\Q[x]\)</span> 首一、<span class="m" data-tex="\dg g=N\ge1">\(\dg g=N\ge1\)</span> 且 <span class="m" data-tex="g(\alpha)=0">\(g(\alpha)=0\)</span>，则对任意 <span class="m" data-tex="f(x)\in\Q[x]">\(f(x)\in\Q[x]\)</span> 作带余除法 <span class="m" data-tex="f=qg+r">\(f=qg+r\)</span>、<span class="m" data-tex="\dg r\lt N">\(\dg r\lt N\)</span>，代入 <span class="m" data-tex="\alpha">\(\alpha\)</span> 得
+  <span class="mb" data-tex="f(\alpha)=q(\alpha)\underbrace{g(\alpha)}_{=\,0}+r(\alpha)=r(\alpha) ,">\[ f(\alpha)=q(\alpha)\underbrace{g(\alpha)}_{=\,0}+r(\alpha)=r(\alpha) , \]</span>
+  于是 <span class="m" data-tex="\Q[\alpha]=\operatorname{span}_{\Q}\{1,\alpha,\dots,\alpha^{N-1}\}">\(\Q[\alpha]=\operatorname{span}_{\Q}\{1,\alpha,\dots,\alpha^{N-1}\}\)</span>，<span class="m" data-tex="\dim_{\Q}\Q[\alpha]\le N\lt\infty">\(\dim_{\Q}\Q[\alpha]\le N\lt\infty\)</span>。<br>
+  换成 <span class="m" data-tex="g=m_{\alpha}(x)">\(g=m_{\alpha}(x)\)</span>（此时 <span class="m" data-tex="N=n">\(N=n\)</span>）并配上本题 (2) 的线性无关性，才把不等号收紧成等号 <span class="m" data-tex="\dim=n">\(\dim=n\)</span>。所以两件事的分工是：<strong>"有限"只用到"<span class="m" data-tex="\alpha">\(\alpha\)</span> 是代数数"，"恰好是 <span class="m" data-tex="n">\(n\)</span>"才用到"最小"。</strong></div>
+  <div class="hint"><b>为什么这个次序很要紧&ensp;</b>上面的论证只把 <span class="m" data-tex="\Q[\alpha]">\(\Q[\alpha]\)</span> 当<em>线性空间</em>用，全程没有用到"<span class="m" data-tex="\Q[\alpha]">\(\Q[\alpha]\)</span> 是域"。所以先有本题的有限维、再有 <a href="#s6">§6</a> 的除法封闭，这个次序是可以的，不构成循环——<a href="#s6">§6</a> 的路线二正是拿本题的有限维去推出可逆元的存在。</div>
 </div>
 
 
-<h2 id="s6"><span class="num">§ 6</span>除法封闭性：\(\Q[\alpha]=\Q(\alpha)\)</h2>
+<h2 id="s6"><span class="num">§ 6</span>除法封闭性：<span class="m" data-tex="\Q[\alpha]=\Q(\alpha)">\(\Q[\alpha]=\Q(\alpha)\)</span></h2>
 
 <p>问题 14(3) 右端的集合自然是在加、减、乘三种运算下封闭的（验证乘法的时候需要带余除法）。剩下唯一的问题是除法。这是原文问题 3(2) 里被推后的那一半，现在工具齐了。</p>
 
 <div class="prob">
   <div class="head"><span class="label">问题 15</span><span class="badge b-must">必做</span><span class="badge b-orig">原文 问题 3(2) 的后一半</span><span class="stars">★★★☆☆</span></div>
-  <p>设 \(\alpha\) 是代数数。则 \(\Q[\alpha]\) 对除法封闭，因而</p>
-  \[ \Q[\alpha]=\Q(\alpha),\qquad \dim_{\Q}\Q(\alpha)=\dg m_{\alpha}(x)=n . \]
-  <div class="hint"><b>提示（路线一，Bezout）&ensp;</b>这正是原文给出的提示。设 \(0\neq\beta=f(\alpha)\in\Q[\alpha]\)。由 \(\beta\neq0\) 知 \(m_{\alpha}(x)\nmid f(x)\)；由 \(m_{\alpha}(x)\) <em>不可约</em>得 \(\bigl(f(x),m_{\alpha}(x)\bigr)=1\)，于是由问题 7 存在 \(u(x),v(x)\in\Q[x]\) 使
-  \[ u(x)f(x)+v(x)m_{\alpha}(x)=1 . \]
-  在 \(x=\alpha\) 处代入即得 \(u(\alpha)\beta=1\)，故 \(\beta^{-1}=u(\alpha)\in\Q[\alpha]\)。<br>
+  <p>设 <span class="m" data-tex="\alpha">\(\alpha\)</span> 是代数数。则 <span class="m" data-tex="\Q[\alpha]">\(\Q[\alpha]\)</span> 对除法封闭，因而</p>
+  <span class="mb" data-tex="\Q[\alpha]=\Q(\alpha),\qquad \dim_{\Q}\Q(\alpha)=\dg m_{\alpha}(x)=n .">\[ \Q[\alpha]=\Q(\alpha),\qquad \dim_{\Q}\Q(\alpha)=\dg m_{\alpha}(x)=n . \]</span>
+  <div class="hint"><b>提示（路线一，Bezout）&ensp;</b>这正是原文给出的提示。设 <span class="m" data-tex="0\neq\beta=f(\alpha)\in\Q[\alpha]">\(0\neq\beta=f(\alpha)\in\Q[\alpha]\)</span>。由 <span class="m" data-tex="\beta\neq0">\(\beta\neq0\)</span> 知 <span class="m" data-tex="m_{\alpha}(x)\nmid f(x)">\(m_{\alpha}(x)\nmid f(x)\)</span>；由 <span class="m" data-tex="m_{\alpha}(x)">\(m_{\alpha}(x)\)</span> <em>不可约</em>得 <span class="m" data-tex="\bigl(f(x),m_{\alpha}(x)\bigr)=1">\(\bigl(f(x),m_{\alpha}(x)\bigr)=1\)</span>，于是由问题 7 存在 <span class="m" data-tex="u(x),v(x)\in\Q[x]">\(u(x),v(x)\in\Q[x]\)</span> 使
+  <span class="mb" data-tex="u(x)f(x)+v(x)m_{\alpha}(x)=1 .">\[ u(x)f(x)+v(x)m_{\alpha}(x)=1 . \]</span>
+  在 <span class="m" data-tex="x=\alpha">\(x=\alpha\)</span> 处代入即得 <span class="m" data-tex="u(\alpha)\beta=1">\(u(\alpha)\beta=1\)</span>，故 <span class="m" data-tex="\beta^{-1}=u(\alpha)\in\Q[\alpha]">\(\beta^{-1}=u(\alpha)\in\Q[\alpha]\)</span>。<br>
   这就是问题 11(2) 那一步的一般化。</div>
-  <div class="hint"><b>提示（路线二，纯线性代数）&ensp;</b>固定 \(0\neq\beta\in\Q[\alpha]\)，考虑 \(\Q\)-线性映射
-  \[ L_{\beta}:\Q[\alpha]\to\Q[\alpha],\qquad L_{\beta}(\gamma)=\beta\gamma . \]
-  由 \(\Q[\alpha]\subseteq\C\) 中无零因子，\(L_{\beta}\) 是单射；而 \(\Q[\alpha]\) 是<em>有限维</em>的（问题 14），有限维空间上单射的线性变换必是满射。于是 \(1\) 在像里，即存在 \(\gamma\) 使 \(\beta\gamma=1\)。</div>
+  <div class="hint"><b>提示（路线二，纯线性代数）&ensp;</b>固定 <span class="m" data-tex="0\neq\beta\in\Q[\alpha]">\(0\neq\beta\in\Q[\alpha]\)</span>，考虑 <span class="m" data-tex="\Q">\(\Q\)</span>-线性映射
+  <span class="mb" data-tex="L_{\beta}:\Q[\alpha]\to\Q[\alpha],\qquad L_{\beta}(\gamma)=\beta\gamma .">\[ L_{\beta}:\Q[\alpha]\to\Q[\alpha],\qquad L_{\beta}(\gamma)=\beta\gamma . \]</span>
+  由 <span class="m" data-tex="\Q[\alpha]\subseteq\C">\(\Q[\alpha]\subseteq\C\)</span> 中无零因子，<span class="m" data-tex="L_{\beta}">\(L_{\beta}\)</span> 是单射；而 <span class="m" data-tex="\Q[\alpha]">\(\Q[\alpha]\)</span> 是<em>有限维</em>的（问题 14），有限维空间上单射的线性变换必是满射。于是 <span class="m" data-tex="1">\(1\)</span> 在像里，即存在 <span class="m" data-tex="\gamma">\(\gamma\)</span> 使 <span class="m" data-tex="\beta\gamma=1">\(\beta\gamma=1\)</span>。</div>
 </div>
 
 <div class="ed">
   <span class="tag">编者注</span>
-  <p>路线二是新加的。它值得单独写出来，有三个理由：一是它<em>只</em>用"有限维空间上单射等价于满射"这一条，是学生刚学过、印象最深的定理；二是它解释了为什么"有限维"是整件事的枢纽；三是它引进的映射 \(L_{\beta}\) 正是原文 <a href="#s9">§9</a> 的主角 \(L_{\alpha}\)，提前见一面可以减轻后面的突然感。</p>
+  <p>路线二是新加的。它值得单独写出来，有三个理由：一是它<em>只</em>用"有限维空间上单射等价于满射"这一条，是学生刚学过、印象最深的定理；二是它解释了为什么"有限维"是整件事的枢纽；三是它引进的映射 <span class="m" data-tex="L_{\beta}">\(L_{\beta}\)</span> 正是原文 <a href="#s9">§9</a> 的主角 <span class="m" data-tex="L_{\alpha}">\(L_{\alpha}\)</span>，提前见一面可以减轻后面的突然感。</p>
 </div>
 
 
@@ -506,67 +605,67 @@ window.MathJax = {
 
 <div class="prob">
   <div class="head"><span class="label">问题 16</span><span class="badge b-must">必做</span><span class="stars">★★★☆☆</span></div>
-  <p>设 \(F\subseteq E\subseteq K\) 都是数域，且 \([E:F]=m\)、\([K:E]=\ell\) 都有限。则</p>
-  \[ [K:F]=[K:E]\cdot[E:F]=\ell m . \]
-  <div class="hint"><b>提示&ensp;</b>取 \(E\) 作为 \(F\)-空间的基 \(u_{1},\dots,u_{m}\)，取 \(K\) 作为 \(E\)-空间的基 \(v_{1},\dots,v_{\ell}\)，证明那 \(\ell m\) 个乘积 \(u_{i}v_{j}\) 是 \(K\) 作为 \(F\)-空间的一组基。这是一道纯粹的线性空间习题，唯一的技巧是把求和分组。</div>
+  <p>设 <span class="m" data-tex="F\subseteq E\subseteq K">\(F\subseteq E\subseteq K\)</span> 都是数域，且 <span class="m" data-tex="[E:F]=m">\([E:F]=m\)</span>、<span class="m" data-tex="[K:E]=\ell">\([K:E]=\ell\)</span> 都有限。则</p>
+  <span class="mb" data-tex="[K:F]=[K:E]\cdot[E:F]=\ell m .">\[ [K:F]=[K:E]\cdot[E:F]=\ell m . \]</span>
+  <div class="hint"><b>提示&ensp;</b>取 <span class="m" data-tex="E">\(E\)</span> 作为 <span class="m" data-tex="F">\(F\)</span>-空间的基 <span class="m" data-tex="u_{1},\dots,u_{m}">\(u_{1},\dots,u_{m}\)</span>，取 <span class="m" data-tex="K">\(K\)</span> 作为 <span class="m" data-tex="E">\(E\)</span>-空间的基 <span class="m" data-tex="v_{1},\dots,v_{\ell}">\(v_{1},\dots,v_{\ell}\)</span>，证明那 <span class="m" data-tex="\ell m">\(\ell m\)</span> 个乘积 <span class="m" data-tex="u_{i}v_{j}">\(u_{i}v_{j}\)</span> 是 <span class="m" data-tex="K">\(K\)</span> 作为 <span class="m" data-tex="F">\(F\)</span>-空间的一组基。这是一道纯粹的线性空间习题，唯一的技巧是把求和分组。</div>
 </div>
 
 <div class="prob calc">
   <div class="head"><span class="label">问题 17</span><span class="badge b-calc">计算</span><span class="stars">★★☆☆☆</span></div>
-  <p>回到例 1 的数域列 \(\Q\subseteq\Q(\sqrt2)\subseteq\Q(\sqrt2)(\sqrt3)\)。</p>
+  <p>回到例 1 的数域列 <span class="m" data-tex="\Q\subseteq\Q(\sqrt2)\subseteq\Q(\sqrt2)(\sqrt3)">\(\Q\subseteq\Q(\sqrt2)\subseteq\Q(\sqrt2)(\sqrt3)\)</span>。</p>
   <ol class="sub">
-    <li>说明 \([\Q(\sqrt2):\Q]=2\)、\(\bigl[\Q(\sqrt2)(\sqrt3):\Q(\sqrt2)\bigr]=2\)，从而 \(\bigl[\Q(\sqrt2)(\sqrt3):\Q\bigr]=4\)；</li>
-    <li>与问题 9 的结论 \(\dim_{\Q}\Q(\sqrt2+\sqrt3)=4\) 比较，再一次得到 \(\Q(\sqrt2)(\sqrt3)=\Q(\sqrt2+\sqrt3)\)——这回是靠数维数，不用算 \(\beta^{3}\)；</li>
-    <li>顺便验证例 1 给出的那组基：\(1,\sqrt2,\sqrt3,\sqrt6\) 恰好是 \(2\times2=4\) 个乘积 \(u_{i}v_{j}\)。</li>
+    <li>说明 <span class="m" data-tex="[\Q(\sqrt2):\Q]=2">\([\Q(\sqrt2):\Q]=2\)</span>、<span class="m" data-tex="\bigl[\Q(\sqrt2)(\sqrt3):\Q(\sqrt2)\bigr]=2">\(\bigl[\Q(\sqrt2)(\sqrt3):\Q(\sqrt2)\bigr]=2\)</span>，从而 <span class="m" data-tex="\bigl[\Q(\sqrt2)(\sqrt3):\Q\bigr]=4">\(\bigl[\Q(\sqrt2)(\sqrt3):\Q\bigr]=4\)</span>；</li>
+    <li>与问题 9 的结论 <span class="m" data-tex="\dim_{\Q}\Q(\sqrt2+\sqrt3)=4">\(\dim_{\Q}\Q(\sqrt2+\sqrt3)=4\)</span> 比较，再一次得到 <span class="m" data-tex="\Q(\sqrt2)(\sqrt3)=\Q(\sqrt2+\sqrt3)">\(\Q(\sqrt2)(\sqrt3)=\Q(\sqrt2+\sqrt3)\)</span>——这回是靠数维数，不用算 <span class="m" data-tex="\beta^{3}">\(\beta^{3}\)</span>；</li>
+    <li>顺便验证例 1 给出的那组基：<span class="m" data-tex="1,\sqrt2,\sqrt3,\sqrt6">\(1,\sqrt2,\sqrt3,\sqrt6\)</span> 恰好是 <span class="m" data-tex="2\times2=4">\(2\times2=4\)</span> 个乘积 <span class="m" data-tex="u_{i}v_{j}">\(u_{i}v_{j}\)</span>。</li>
   </ol>
-  <div class="hint"><b>留意&ensp;</b>根式塔的每一层次数都是 \(n_{i}\) 的因子，所以整个塔的次数是一串因子之积。第二部分判别根式可解性时，"次数只允许是哪些数"正是最初的线索。</div>
+  <div class="hint"><b>留意&ensp;</b>根式塔的每一层次数都是 <span class="m" data-tex="n_{i}">\(n_{i}\)</span> 的因子，所以整个塔的次数是一串因子之积。第二部分判别根式可解性时，"次数只允许是哪些数"正是最初的线索。</div>
 </div>
 
 
 <h2 id="s8"><span class="num">§ 8</span>商空间，以及"域"的诞生</h2>
 
 <p>我们可以换一个观点来解释前文提到的赋值映射</p>
-\[ \varphi_{\alpha}:\Q[x]\longrightarrow\Q(\alpha),\qquad \varphi_{\alpha}(f(x))=f(\alpha) . \]
-<p>把 \(\Q[x],\Q(\alpha)\) 都看作 \(\Q\) 上的线性空间，则 \(\varphi_{\alpha}\) 是两者之间的线性映射（保持加法和数乘）。这个映射的核为</p>
-\[ \Ker\varphi_{\alpha}=\{\,g(x)\in\Q[x]\mid g(\alpha)=0\,\}=I=\{\,m_{\alpha}(x)h(x)\mid h(x)\in\Q[x]\,\} . \]
-<p>于是有商空间 \(\Q[x]/\Ker\varphi_{\alpha}\) 及商映射</p>
-\[ \bar\varphi_{\alpha}:\ \Q[x]/\Ker\varphi_{\alpha}\longrightarrow\Q(\alpha) . \]
-<p>这个商映射是一个单射；当 \(\alpha\) 是代数数时（由问题 15）它也是满射。于是：</p>
+<span class="mb" data-tex="\varphi_{\alpha}:\Q[x]\longrightarrow\Q(\alpha),\qquad \varphi_{\alpha}(f(x))=f(\alpha) .">\[ \varphi_{\alpha}:\Q[x]\longrightarrow\Q(\alpha),\qquad \varphi_{\alpha}(f(x))=f(\alpha) . \]</span>
+<p>把 <span class="m" data-tex="\Q[x],\Q(\alpha)">\(\Q[x],\Q(\alpha)\)</span> 都看作 <span class="m" data-tex="\Q">\(\Q\)</span> 上的线性空间，则 <span class="m" data-tex="\varphi_{\alpha}">\(\varphi_{\alpha}\)</span> 是两者之间的线性映射（保持加法和数乘）。这个映射的核为</p>
+<span class="mb" data-tex="\Ker\varphi_{\alpha}=\{\,g(x)\in\Q[x]\mid g(\alpha)=0\,\}=I=\{\,m_{\alpha}(x)h(x)\mid h(x)\in\Q[x]\,\} .">\[ \Ker\varphi_{\alpha}=\{\,g(x)\in\Q[x]\mid g(\alpha)=0\,\}=I=\{\,m_{\alpha}(x)h(x)\mid h(x)\in\Q[x]\,\} . \]</span>
+<p>于是有商空间 <span class="m" data-tex="\Q[x]/\Ker\varphi_{\alpha}">\(\Q[x]/\Ker\varphi_{\alpha}\)</span> 及商映射</p>
+<span class="mb" data-tex="\bar\varphi_{\alpha}:\ \Q[x]/\Ker\varphi_{\alpha}\longrightarrow\Q(\alpha) .">\[ \bar\varphi_{\alpha}:\ \Q[x]/\Ker\varphi_{\alpha}\longrightarrow\Q(\alpha) . \]</span>
+<p>这个商映射是一个单射；当 <span class="m" data-tex="\alpha">\(\alpha\)</span> 是代数数时（由问题 15）它也是满射。于是：</p>
 
 <div class="prob">
   <div class="head"><span class="label">问题 18</span><span class="badge b-must">必做</span><span class="stars">★★★☆☆</span></div>
   <ol class="sub">
-    <li>\(\bar\varphi_{\alpha}\) 是线性空间的同构，故 \(\dim_{\Q}\bigl(\Q[x]/\Ker\varphi_{\alpha}\bigr)=n\)，且
-      \[ \bar1,\ \bar x,\ \overline{x^{2}},\ \dots,\ \overline{x^{n-1}} \]
-      是它的一组基（这里 \(\bar f\) 表示陪集 \(f+\Ker\varphi_{\alpha}\)）。</li>
-    <li>\(\bar\varphi_{\alpha}\) 还保持乘法。</li>
+    <li><span class="m" data-tex="\bar\varphi_{\alpha}">\(\bar\varphi_{\alpha}\)</span> 是线性空间的同构，故 <span class="m" data-tex="\dim_{\Q}\bigl(\Q[x]/\Ker\varphi_{\alpha}\bigr)=n">\(\dim_{\Q}\bigl(\Q[x]/\Ker\varphi_{\alpha}\bigr)=n\)</span>，且
+      <span class="mb" data-tex="\bar1,\ \bar x,\ \overline{x^{2}},\ \dots,\ \overline{x^{n-1}}">\[ \bar1,\ \bar x,\ \overline{x^{2}},\ \dots,\ \overline{x^{n-1}} \]</span>
+      是它的一组基（这里 <span class="m" data-tex="\bar f">\(\bar f\)</span> 表示陪集 <span class="m" data-tex="f+\Ker\varphi_{\alpha}">\(f+\Ker\varphi_{\alpha}\)</span>）。</li>
+    <li><span class="m" data-tex="\bar\varphi_{\alpha}">\(\bar\varphi_{\alpha}\)</span> 还保持乘法。</li>
   </ol>
 </div>
 
 <div class="callout">
   <span class="ttl">这一步为什么值得慢下来</span>
-  <p>商空间 \(\Q[x]/\Ker\varphi_{\alpha}\) 作为<em>线性空间</em>是学过的东西。但我们现在要在它上面谈<strong>乘法</strong>，即定义</p>
-  \[ \bar f\cdot\bar g:=\overline{fg} . \]
-  <p>这需要检验它<em>定义得好</em>：若 \(\bar f=\bar{f'}\)、\(\bar g=\bar{g'}\)，是否 \(\overline{fg}=\overline{f'g'}\)？把 \(f'=f+hm_{\alpha}\)、\(g'=g+km_{\alpha}\) 代进去展开，会看到多出来的项全都带因子 \(m_{\alpha}(x)\)——<em>这正是因为 \(I\) 对乘任意多项式封闭</em>，也就是问题 5(2) 那条被原文标为"尤其重要"的性质。如果 \(I\) 只是个子空间而不是理想，这个乘法就无法定义。</p>
-  <p>（原文走的是另一条路：既然 \(\bar\varphi_{\alpha}\) 已经是双射，就把 \(\Q(\alpha)\) 的加、减、乘、除运算<em>沿着这个双射搬</em>到商空间上。两条路都对，原文那条还回避了验证，但第一条能让你看见理想这个概念是为什么被造出来的。）</p>
-  <p>无论走哪条路，结论是同一件事，而且是本文最重要的观念转折：<strong>\(\Q[x]/\Ker\varphi_{\alpha}\) 本身就有了加减乘除，它是一个"域"，尽管它的元素不是复数，而是一堆多项式的陪集。</strong>从此"域"不再只意味着 \(\C\) 的子集——这就是从<em>数</em>域走向<em>抽象</em>域的一步。</p>
+  <p>商空间 <span class="m" data-tex="\Q[x]/\Ker\varphi_{\alpha}">\(\Q[x]/\Ker\varphi_{\alpha}\)</span> 作为<em>线性空间</em>是学过的东西。但我们现在要在它上面谈<strong>乘法</strong>，即定义</p>
+  <span class="mb" data-tex="\bar f\cdot\bar g:=\overline{fg} .">\[ \bar f\cdot\bar g:=\overline{fg} . \]</span>
+  <p>这需要检验它<em>定义得好</em>：若 <span class="m" data-tex="\bar f=\bar{f&#x27;}">\(\bar f=\bar{f'}\)</span>、<span class="m" data-tex="\bar g=\bar{g&#x27;}">\(\bar g=\bar{g'}\)</span>，是否 <span class="m" data-tex="\overline{fg}=\overline{f&#x27;g&#x27;}">\(\overline{fg}=\overline{f'g'}\)</span>？把 <span class="m" data-tex="f&#x27;=f+hm_{\alpha}">\(f'=f+hm_{\alpha}\)</span>、<span class="m" data-tex="g&#x27;=g+km_{\alpha}">\(g'=g+km_{\alpha}\)</span> 代进去展开，会看到多出来的项全都带因子 <span class="m" data-tex="m_{\alpha}(x)">\(m_{\alpha}(x)\)</span>——<em>这正是因为 <span class="m" data-tex="I">\(I\)</span> 对乘任意多项式封闭</em>，也就是问题 5(2) 那条被原文标为"尤其重要"的性质。如果 <span class="m" data-tex="I">\(I\)</span> 只是个子空间而不是理想，这个乘法就无法定义。</p>
+  <p>（原文走的是另一条路：既然 <span class="m" data-tex="\bar\varphi_{\alpha}">\(\bar\varphi_{\alpha}\)</span> 已经是双射，就把 <span class="m" data-tex="\Q(\alpha)">\(\Q(\alpha)\)</span> 的加、减、乘、除运算<em>沿着这个双射搬</em>到商空间上。两条路都对，原文那条还回避了验证，但第一条能让你看见理想这个概念是为什么被造出来的。）</p>
+  <p>无论走哪条路，结论是同一件事，而且是本文最重要的观念转折：<strong><span class="m" data-tex="\Q[x]/\Ker\varphi_{\alpha}">\(\Q[x]/\Ker\varphi_{\alpha}\)</span> 本身就有了加减乘除，它是一个"域"，尽管它的元素不是复数，而是一堆多项式的陪集。</strong>从此"域"不再只意味着 <span class="m" data-tex="\C">\(\C\)</span> 的子集——这就是从<em>数</em>域走向<em>抽象</em>域的一步。</p>
 </div>
 
 <div class="ed">
   <span class="tag">编者注</span>
-  <p>原文这里只有一句"商空间 \(\Q[x]/\Ker\varphi_{\alpha}\) 也具有了数域的特性，这就是更一般的域"。这是全文唯一一次真正的抽象化跃迁，也是学生最容易掉队的地方：一方面商空间本身多数人是刚学完、并不熟练，另一方面把乘法搬上去这件事隐含了"核是理想而不只是子空间"这个要点。上面的方框把两条路都摆出来，并明确指回问题 5(2)。</p>
+  <p>原文这里只有一句"商空间 <span class="m" data-tex="\Q[x]/\Ker\varphi_{\alpha}">\(\Q[x]/\Ker\varphi_{\alpha}\)</span> 也具有了数域的特性，这就是更一般的域"。这是全文唯一一次真正的抽象化跃迁，也是学生最容易掉队的地方：一方面商空间本身多数人是刚学完、并不熟练，另一方面把乘法搬上去这件事隐含了"核是理想而不只是子空间"这个要点。上面的方框把两条路都摆出来，并明确指回问题 5(2)。</p>
 </div>
 
-<p>其中 \(m_{\alpha}(x)\) 是 \(\alpha\) 的最小多项式。当 \(\alpha\) 不是有理数时，\(m_{\alpha}(x)\) 的次数大于 \(1\)，从而 \(m_{\alpha}(x)\) 还有其他根 \(\alpha_{2},\cdots,\alpha_{n}\)。于是我们可以得到不同的数域 \(\Q(\alpha_{2}),\cdots,\Q(\alpha_{n})\)。利用前文的观点，我们有：</p>
+<p>其中 <span class="m" data-tex="m_{\alpha}(x)">\(m_{\alpha}(x)\)</span> 是 <span class="m" data-tex="\alpha">\(\alpha\)</span> 的最小多项式。当 <span class="m" data-tex="\alpha">\(\alpha\)</span> 不是有理数时，<span class="m" data-tex="m_{\alpha}(x)">\(m_{\alpha}(x)\)</span> 的次数大于 <span class="m" data-tex="1">\(1\)</span>，从而 <span class="m" data-tex="m_{\alpha}(x)">\(m_{\alpha}(x)\)</span> 还有其他根 <span class="m" data-tex="\alpha_{2},\cdots,\alpha_{n}">\(\alpha_{2},\cdots,\alpha_{n}\)</span>。于是我们可以得到不同的数域 <span class="m" data-tex="\Q(\alpha_{2}),\cdots,\Q(\alpha_{n})">\(\Q(\alpha_{2}),\cdots,\Q(\alpha_{n})\)</span>。利用前文的观点，我们有：</p>
 
 <div class="prob">
   <div class="head"><span class="label">问题 19</span><span class="badge b-must">必做</span><span class="badge b-orig">原文 问题 13</span><span class="stars">★★★☆☆</span></div>
-  <p>这些数域都与商空间 \(\Q[x]/\Ker\varphi_{\alpha}\) 同构，从而它们彼此同构：</p>
-  \[ \Q(\alpha_{1})\;\cong\;\Q[x]/\Ker\varphi_{\alpha}\;\cong\;\Q(\alpha_{i})\qquad(i=1,2,\dots,n),\quad \alpha_{1}=\alpha . \]
-  <div class="hint"><b>提示&ensp;</b>每个 \(\alpha_{i}\) 的最小多项式都是同一个 \(m_{\alpha}(x)\)（因为 \(m_{\alpha}\) 不可约），所以对每个 \(i\) 重复问题 18 即可。中间那个商空间不依赖于 \(i\)，它是把这些域粘起来的枢纽。（诸 \(\alpha_{i}\) 互不相同，因为 \(\bigl(m_{\alpha},m_{\alpha}'\bigr)=1\)。）</div>
-  <div class="hint"><b>务必看的例子&ensp;</b>取 \(m_{\alpha}(x)=x^{3}-2\)，三根为 \(\sqrt[3]2,\ \omega\sqrt[3]2,\ \omega^{2}\sqrt[3]2\)（\(\omega=\mathrm{e}^{2\pi\mathrm{i}/3}\)）。于是
-  \[ \Q(\sqrt[3]2)\;\cong\;\Q(\omega\sqrt[3]2)\;\cong\;\Q(\omega^{2}\sqrt[3]2), \]
-  但 \(\Q(\sqrt[3]2)\subset\R\)，后两个都不含在 \(\R\) 里，三者作为 \(\C\) 的子集互不相同。<em>同构不等于相等</em>——这句话务必在这个例子上体会一次。</div>
+  <p>这些数域都与商空间 <span class="m" data-tex="\Q[x]/\Ker\varphi_{\alpha}">\(\Q[x]/\Ker\varphi_{\alpha}\)</span> 同构，从而它们彼此同构：</p>
+  <span class="mb" data-tex="\Q(\alpha_{1})\;\cong\;\Q[x]/\Ker\varphi_{\alpha}\;\cong\;\Q(\alpha_{i})\qquad(i=1,2,\dots,n),\quad \alpha_{1}=\alpha .">\[ \Q(\alpha_{1})\;\cong\;\Q[x]/\Ker\varphi_{\alpha}\;\cong\;\Q(\alpha_{i})\qquad(i=1,2,\dots,n),\quad \alpha_{1}=\alpha . \]</span>
+  <div class="hint"><b>提示&ensp;</b>每个 <span class="m" data-tex="\alpha_{i}">\(\alpha_{i}\)</span> 的最小多项式都是同一个 <span class="m" data-tex="m_{\alpha}(x)">\(m_{\alpha}(x)\)</span>（因为 <span class="m" data-tex="m_{\alpha}">\(m_{\alpha}\)</span> 不可约），所以对每个 <span class="m" data-tex="i">\(i\)</span> 重复问题 18 即可。中间那个商空间不依赖于 <span class="m" data-tex="i">\(i\)</span>，它是把这些域粘起来的枢纽。（诸 <span class="m" data-tex="\alpha_{i}">\(\alpha_{i}\)</span> 互不相同，因为 <span class="m" data-tex="\bigl(m_{\alpha},m_{\alpha}&#x27;\bigr)=1">\(\bigl(m_{\alpha},m_{\alpha}'\bigr)=1\)</span>。）</div>
+  <div class="hint"><b>务必看的例子&ensp;</b>取 <span class="m" data-tex="m_{\alpha}(x)=x^{3}-2">\(m_{\alpha}(x)=x^{3}-2\)</span>，三根为 <span class="m" data-tex="\sqrt[3]2,\ \omega\sqrt[3]2,\ \omega^{2}\sqrt[3]2">\(\sqrt[3]2,\ \omega\sqrt[3]2,\ \omega^{2}\sqrt[3]2\)</span>（<span class="m" data-tex="\omega=\mathrm{e}^{2\pi\mathrm{i}/3}">\(\omega=\mathrm{e}^{2\pi\mathrm{i}/3}\)</span>）。于是
+  <span class="mb" data-tex="\Q(\sqrt[3]2)\;\cong\;\Q(\omega\sqrt[3]2)\;\cong\;\Q(\omega^{2}\sqrt[3]2),">\[ \Q(\sqrt[3]2)\;\cong\;\Q(\omega\sqrt[3]2)\;\cong\;\Q(\omega^{2}\sqrt[3]2), \]</span>
+  但 <span class="m" data-tex="\Q(\sqrt[3]2)\subset\R">\(\Q(\sqrt[3]2)\subset\R\)</span>，后两个都不含在 <span class="m" data-tex="\R">\(\R\)</span> 里，三者作为 <span class="m" data-tex="\C">\(\C\)</span> 的子集互不相同。<em>同构不等于相等</em>——这句话务必在这个例子上体会一次。</div>
 </div>
 
 <p>这个观点有一点抽象，不过非常有用，因为它让我们更清楚地看到了不同数域之间的关系，这在探索方程根式解的过程中非常有用。<strong>把这些互不相同却彼此同构的域来回搬动的那些同构，就是 Galois 理论里"对称性"的来源；它们全体构成一个群。</strong>第二部分从这里开始。</p>
@@ -574,39 +673,52 @@ window.MathJax = {
 
 <h2 id="s9"><span class="num">§ 9</span>线性变换与伴随矩阵</h2>
 
-<p>我们终于来到最重要的环节了。考虑 \(\Q(\alpha)\) 上的变换</p>
-\[ L_{\alpha}:\Q(\alpha)\longrightarrow\Q(\alpha),\qquad L_{\alpha}(\beta)=\alpha\beta \]
-<p>——"乘以 \(\alpha\)"。它在 §6 的路线二里已经出现过。很容易验证：</p>
+<p>我们终于来到最重要的环节了。考虑 <span class="m" data-tex="\Q(\alpha)">\(\Q(\alpha)\)</span> 上的变换</p>
+<span class="mb" data-tex="L_{\alpha}:\Q(\alpha)\longrightarrow\Q(\alpha),\qquad L_{\alpha}(\beta)=\alpha\beta">\[ L_{\alpha}:\Q(\alpha)\longrightarrow\Q(\alpha),\qquad L_{\alpha}(\beta)=\alpha\beta \]</span>
+<p>——"乘以 <span class="m" data-tex="\alpha">\(\alpha\)</span>"。它在 §6 的路线二里已经出现过。很容易验证：</p>
 
 <div class="prob">
   <div class="head"><span class="label">问题 20</span><span class="badge b-must">必做</span><span class="badge b-orig">原文 问题 14</span><span class="stars">★★★☆☆</span></div>
   <ol class="sub">
-    <li>\(L_{\alpha}\) 是 \(\Q(\alpha)\) 上的（\(\Q\)-）线性变换；</li>
-    <li>\(L_{\alpha}\) 在基 \(1,\alpha,\cdots,\alpha^{n-1}\) 下的矩阵为
-      \[ A=\begin{pmatrix}
+    <li><span class="m" data-tex="L_{\alpha}">\(L_{\alpha}\)</span> 是 <span class="m" data-tex="\Q(\alpha)">\(\Q(\alpha)\)</span> 上的（<span class="m" data-tex="\Q">\(\Q\)</span>-）线性变换；</li>
+    <li><span class="m" data-tex="L_{\alpha}">\(L_{\alpha}\)</span> 在基 <span class="m" data-tex="1,\alpha,\cdots,\alpha^{n-1}">\(1,\alpha,\cdots,\alpha^{n-1}\)</span> 下的矩阵为
+      <span class="mb" data-tex="A=\begin{pmatrix}
+      0&amp;0&amp;\cdots&amp;0&amp;-a_{0}\\
+      1&amp;0&amp;\cdots&amp;0&amp;-a_{1}\\
+      0&amp;1&amp;\cdots&amp;0&amp;-a_{2}\\
+      \vdots&amp;\vdots&amp;\ddots&amp;\vdots&amp;\vdots\\
+      0&amp;0&amp;\cdots&amp;1&amp;-a_{n-1}
+      \end{pmatrix};">\[ A=\begin{pmatrix}
       0&0&\cdots&0&-a_{0}\\
       1&0&\cdots&0&-a_{1}\\
       0&1&\cdots&0&-a_{2}\\
       \vdots&\vdots&\ddots&\vdots&\vdots\\
       0&0&\cdots&1&-a_{n-1}
-      \end{pmatrix};\]</li>
-    <li>\(A\) 的特征多项式为
-      \[ |xI_{n}-A|=\begin{vmatrix}
+      \end{pmatrix}; \]</span></li>
+    <li><span class="m" data-tex="A">\(A\)</span> 的特征多项式为
+      <span class="mb" data-tex="|xI_{n}-A|=\begin{vmatrix}
+      x&amp;0&amp;\cdots&amp;0&amp;a_{0}\\
+      -1&amp;x&amp;\cdots&amp;0&amp;a_{1}\\
+      0&amp;-1&amp;\cdots&amp;0&amp;a_{2}\\
+      \vdots&amp;\vdots&amp;\ddots&amp;\vdots&amp;\vdots\\
+      0&amp;0&amp;\cdots&amp;-1&amp;x+a_{n-1}
+      \end{vmatrix}
+      =x^{n}+a_{n-1}x^{n-1}+\cdots+a_{0} ,">\[ |xI_{n}-A|=\begin{vmatrix}
       x&0&\cdots&0&a_{0}\\
       -1&x&\cdots&0&a_{1}\\
       0&-1&\cdots&0&a_{2}\\
       \vdots&\vdots&\ddots&\vdots&\vdots\\
       0&0&\cdots&-1&x+a_{n-1}
       \end{vmatrix}
-      =x^{n}+a_{n-1}x^{n-1}+\cdots+a_{0} , \]
-      这恰好是 \(\alpha\) 的最小多项式 \(m_{\alpha}(x)\)。</li>
+      =x^{n}+a_{n-1}x^{n-1}+\cdots+a_{0} , \]</span>
+      这恰好是 <span class="m" data-tex="\alpha">\(\alpha\)</span> 的最小多项式 <span class="m" data-tex="m_{\alpha}(x)">\(m_{\alpha}(x)\)</span>。</li>
   </ol>
-  <div class="hint"><b>提示&ensp;</b>(2)：\(L_{\alpha}(\alpha^{i})=\alpha^{i+1}\)（\(i\lt n-1\)），而最后一列来自 \(L_{\alpha}(\alpha^{n-1})=\alpha^{n}=-a_{0}-a_{1}\alpha-\cdots-a_{n-1}\alpha^{n-1}\)。(3)：按第一行展开并对 \(n\) 归纳。<br>请务必在 \(m_{\alpha}(x)=x^{3}-2\) 上把 \(A\) 写出来，再验证 \(|xI_{3}-A|=x^{3}-2\)。</div>
+  <div class="hint"><b>提示&ensp;</b>(2)：<span class="m" data-tex="L_{\alpha}(\alpha^{i})=\alpha^{i+1}">\(L_{\alpha}(\alpha^{i})=\alpha^{i+1}\)</span>（<span class="m" data-tex="i\lt n-1">\(i\lt n-1\)</span>），而最后一列来自 <span class="m" data-tex="L_{\alpha}(\alpha^{n-1})=\alpha^{n}=-a_{0}-a_{1}\alpha-\cdots-a_{n-1}\alpha^{n-1}">\(L_{\alpha}(\alpha^{n-1})=\alpha^{n}=-a_{0}-a_{1}\alpha-\cdots-a_{n-1}\alpha^{n-1}\)</span>。(3)：按第一行展开并对 <span class="m" data-tex="n">\(n\)</span> 归纳。<br>请务必在 <span class="m" data-tex="m_{\alpha}(x)=x^{3}-2">\(m_{\alpha}(x)=x^{3}-2\)</span> 上把 <span class="m" data-tex="A">\(A\)</span> 写出来，再验证 <span class="m" data-tex="|xI_{3}-A|=x^{3}-2">\(|xI_{3}-A|=x^{3}-2\)</span>。</div>
 </div>
 
 <div class="errata">
   <span class="tag">订正</span>
-  <p>原文行列式的右下角写作 \(x+a_{k-1}\)，其中的 \(k\) 未出现过，应为 \(x+a_{n-1}\)。</p>
+  <p>原文行列式的右下角写作 <span class="m" data-tex="x+a_{k-1}">\(x+a_{k-1}\)</span>，其中的 <span class="m" data-tex="k">\(k\)</span> 未出现过，应为 <span class="m" data-tex="x+a_{n-1}">\(x+a_{n-1}\)</span>。</p>
 </div>
 
 <div class="callout">
@@ -616,13 +728,13 @@ window.MathJax = {
 
 <div class="prob">
   <div class="head"><span class="label">问题 21</span><span class="badge b-must">必做</span><span class="stars">★★★☆☆</span></div>
-  <p>把问题 20 推广到任意有限扩张。设 \(K\) 是数域且 \([K:\Q]=N\lt\infty\)，取 \(\beta\in K\)，令 \(L_{\beta}(\gamma)=\beta\gamma\)。</p>
+  <p>把问题 20 推广到任意有限扩张。设 <span class="m" data-tex="K">\(K\)</span> 是数域且 <span class="m" data-tex="[K:\Q]=N\lt\infty">\([K:\Q]=N\lt\infty\)</span>，取 <span class="m" data-tex="\beta\in K">\(\beta\in K\)</span>，令 <span class="m" data-tex="L_{\beta}(\gamma)=\beta\gamma">\(L_{\beta}(\gamma)=\beta\gamma\)</span>。</p>
   <ol class="sub">
-    <li>\(L_{\beta}\) 是 \(K\) 上的 \(\Q\)-线性变换；</li>
-    <li>设 \(F_{\beta}(x)=|xI_{N}-A_{\beta}|\) 为 \(L_{\beta}\) 的特征多项式（\(A_{\beta}\) 为任一基下的矩阵），则 \(F_{\beta}(x)\) 是 \(N\) 次首一有理系数多项式，且
-      \[ F_{\beta}(\beta)=0 . \]</li>
+    <li><span class="m" data-tex="L_{\beta}">\(L_{\beta}\)</span> 是 <span class="m" data-tex="K">\(K\)</span> 上的 <span class="m" data-tex="\Q">\(\Q\)</span>-线性变换；</li>
+    <li>设 <span class="m" data-tex="F_{\beta}(x)=|xI_{N}-A_{\beta}|">\(F_{\beta}(x)=|xI_{N}-A_{\beta}|\)</span> 为 <span class="m" data-tex="L_{\beta}">\(L_{\beta}\)</span> 的特征多项式（<span class="m" data-tex="A_{\beta}">\(A_{\beta}\)</span> 为任一基下的矩阵），则 <span class="m" data-tex="F_{\beta}(x)">\(F_{\beta}(x)\)</span> 是 <span class="m" data-tex="N">\(N\)</span> 次首一有理系数多项式，且
+      <span class="mb" data-tex="F_{\beta}(\beta)=0 .">\[ F_{\beta}(\beta)=0 . \]</span></li>
   </ol>
-  <div class="hint"><b>提示&ensp;</b>关键是对任意 \(f(x)\in\Q[x]\) 有 \(f(L_{\beta})=L_{f(\beta)}\)（先对 \(f=x^{k}\) 验证）。由 Cayley–Hamilton 定理 \(F_{\beta}(L_{\beta})=0\)，即 \(L_{F_{\beta}(\beta)}=0\)；把这个零变换作用在 \(1\in K\) 上就得到 \(F_{\beta}(\beta)=0\)。</div>
+  <div class="hint"><b>提示&ensp;</b>关键是对任意 <span class="m" data-tex="f(x)\in\Q[x]">\(f(x)\in\Q[x]\)</span> 有 <span class="m" data-tex="f(L_{\beta})=L_{f(\beta)}">\(f(L_{\beta})=L_{f(\beta)}\)</span>（先对 <span class="m" data-tex="f=x^{k}">\(f=x^{k}\)</span> 验证）。由 Cayley–Hamilton 定理 <span class="m" data-tex="F_{\beta}(L_{\beta})=0">\(F_{\beta}(L_{\beta})=0\)</span>，即 <span class="m" data-tex="L_{F_{\beta}(\beta)}=0">\(L_{F_{\beta}(\beta)}=0\)</span>；把这个零变换作用在 <span class="m" data-tex="1\in K">\(1\in K\)</span> 上就得到 <span class="m" data-tex="F_{\beta}(\beta)=0">\(F_{\beta}(\beta)=0\)</span>。</div>
 </div>
 
 <div class="prob">
@@ -638,15 +750,15 @@ window.MathJax = {
 
 <div class="prob">
   <div class="head"><span class="label">问题 23</span><span class="badge b-must">必做</span><span class="badge b-orig">原文 问题 16</span><span class="stars">★★★☆☆</span></div>
-  <p>所有代数数的全体构成一个数域 \(\Qbar\)，称为 \(\Q\) 的<strong>代数闭包</strong>。</p>
+  <p>所有代数数的全体构成一个数域 <span class="m" data-tex="\Qbar">\(\Qbar\)</span>，称为 <span class="m" data-tex="\Q">\(\Q\)</span> 的<strong>代数闭包</strong>。</p>
   <p>即要验证代数数的和、差、积、商都是代数数。分三步：</p>
   <ol class="sub">
     <li>容易的部分（原文也是这样说的）：非零代数数的倒数也是代数数（把最小多项式的系数<em>倒过来</em>写）；代数数的相反数也是代数数。</li>
-    <li>麻烦的是加法和乘法。设 \(\alpha,\beta\) 代数，\(\dim_{\Q}\Q(\alpha)=m\)、\(\dim_{\Q}\Q(\beta)=\ell\)。用问题 16 证明
-      \[ \bigl[\Q(\alpha,\beta):\Q\bigr]=\bigl[\Q(\alpha)(\beta):\Q(\alpha)\bigr]\cdot\bigl[\Q(\alpha):\Q\bigr]\le \ell m\lt\infty . \]</li>
-    <li>于是 \(K=\Q(\alpha,\beta)\) 是 \(\Q\) 的<em>有限</em>扩张，而 \(\alpha\pm\beta,\ \alpha\beta,\ \alpha/\beta\) 全都落在 \(K\) 里。由问题 21，\(K\) 中每个元素都是代数数。证毕。</li>
+    <li>麻烦的是加法和乘法。设 <span class="m" data-tex="\alpha,\beta">\(\alpha,\beta\)</span> 代数，<span class="m" data-tex="\dim_{\Q}\Q(\alpha)=m">\(\dim_{\Q}\Q(\alpha)=m\)</span>、<span class="m" data-tex="\dim_{\Q}\Q(\beta)=\ell">\(\dim_{\Q}\Q(\beta)=\ell\)</span>。用问题 16 证明
+      <span class="mb" data-tex="\bigl[\Q(\alpha,\beta):\Q\bigr]=\bigl[\Q(\alpha)(\beta):\Q(\alpha)\bigr]\cdot\bigl[\Q(\alpha):\Q\bigr]\le \ell m\lt\infty .">\[ \bigl[\Q(\alpha,\beta):\Q\bigr]=\bigl[\Q(\alpha)(\beta):\Q(\alpha)\bigr]\cdot\bigl[\Q(\alpha):\Q\bigr]\le \ell m\lt\infty . \]</span></li>
+    <li>于是 <span class="m" data-tex="K=\Q(\alpha,\beta)">\(K=\Q(\alpha,\beta)\)</span> 是 <span class="m" data-tex="\Q">\(\Q\)</span> 的<em>有限</em>扩张，而 <span class="m" data-tex="\alpha\pm\beta,\ \alpha\beta,\ \alpha/\beta">\(\alpha\pm\beta,\ \alpha\beta,\ \alpha/\beta\)</span> 全都落在 <span class="m" data-tex="K">\(K\)</span> 里。由问题 21，<span class="m" data-tex="K">\(K\)</span> 中每个元素都是代数数。证毕。</li>
   </ol>
-  <div class="hint"><b>提示&ensp;</b>第 2 步中要说明 \(\beta\) 在 \(\Q(\alpha)\) 上的最小多项式整除它在 \(\Q\) 上的最小多项式，故次数不超过 \(\ell\)。<br>做完请回头看问题 9：那里 \(\sqrt2+\sqrt3\) 的最小多项式是硬算出来的，现在你知道<em>为什么一定存在</em>，而且知道次数不超过 \(4\)。</div>
+  <div class="hint"><b>提示&ensp;</b>第 2 步中要说明 <span class="m" data-tex="\beta">\(\beta\)</span> 在 <span class="m" data-tex="\Q(\alpha)">\(\Q(\alpha)\)</span> 上的最小多项式整除它在 <span class="m" data-tex="\Q">\(\Q\)</span> 上的最小多项式，故次数不超过 <span class="m" data-tex="\ell">\(\ell\)</span>。<br>做完请回头看问题 9：那里 <span class="m" data-tex="\sqrt2+\sqrt3">\(\sqrt2+\sqrt3\)</span> 的最小多项式是硬算出来的，现在你知道<em>为什么一定存在</em>，而且知道次数不超过 <span class="m" data-tex="4">\(4\)</span>。</div>
 </div>
 
 <div class="ed">
@@ -657,8 +769,8 @@ window.MathJax = {
 
 <div class="prob opt">
   <div class="head"><span class="label">问题 24</span><span class="badge b-opt">选做</span><span class="stars">★★★★☆</span></div>
-  <p>对具体的 \(\alpha,\beta\)，直接构造一个有理方阵，使 \(\alpha+\beta\)（相应地 \(\alpha\beta\)）是它的特征值。</p>
-  <div class="hint"><b>提示&ensp;</b>在 \(\Q(\alpha,\beta)\) 的基 \(\{\alpha^{i}\beta^{j}\}\) 下写出 \(L_{\alpha+\beta}\) 的矩阵。这是问题 21 的显式版本，算一个 \(\alpha=\sqrt2,\ \beta=\sqrt3\) 的例子（\(4\times4\)，基取 \(1,\sqrt2,\sqrt3,\sqrt6\)）就很有收获——顺便还能再算出一次 \(x^{4}-10x^{2}+1\)。</div>
+  <p>对具体的 <span class="m" data-tex="\alpha,\beta">\(\alpha,\beta\)</span>，直接构造一个有理方阵，使 <span class="m" data-tex="\alpha+\beta">\(\alpha+\beta\)</span>（相应地 <span class="m" data-tex="\alpha\beta">\(\alpha\beta\)</span>）是它的特征值。</p>
+  <div class="hint"><b>提示&ensp;</b>在 <span class="m" data-tex="\Q(\alpha,\beta)">\(\Q(\alpha,\beta)\)</span> 的基 <span class="m" data-tex="\{\alpha^{i}\beta^{j}\}">\(\{\alpha^{i}\beta^{j}\}\)</span> 下写出 <span class="m" data-tex="L_{\alpha+\beta}">\(L_{\alpha+\beta}\)</span> 的矩阵。这是问题 21 的显式版本，算一个 <span class="m" data-tex="\alpha=\sqrt2,\ \beta=\sqrt3">\(\alpha=\sqrt2,\ \beta=\sqrt3\)</span> 的例子（<span class="m" data-tex="4\times4">\(4\times4\)</span>，基取 <span class="m" data-tex="1,\sqrt2,\sqrt3,\sqrt6">\(1,\sqrt2,\sqrt3,\sqrt6\)</span>）就很有收获——顺便还能再算出一次 <span class="m" data-tex="x^{4}-10x^{2}+1">\(x^{4}-10x^{2}+1\)</span>。</div>
 </div>
 
 
@@ -666,7 +778,7 @@ window.MathJax = {
 
 <p>用原文的话，"我们现在已经做好了充分的准备研究方程根式解"。手上有三样东西：</p>
 <ol>
-  <li><strong>塔与次数</strong>（§0、§7）：根式可解意味着存在一列 \(F_{i}=F_{i-1}(\xi_{i})\)、\(\xi_{i}^{n_{i}}=b_{i}\in F_{i-1}\)，而各层次数相乘给出总次数——这是第一个可计算的限制。</li>
+  <li><strong>塔与次数</strong>（§0、§7）：根式可解意味着存在一列 <span class="m" data-tex="F_{i}=F_{i-1}(\xi_{i})">\(F_{i}=F_{i-1}(\xi_{i})\)</span>、<span class="m" data-tex="\xi_{i}^{n_{i}}=b_{i}\in F_{i-1}">\(\xi_{i}^{n_{i}}=b_{i}\in F_{i-1}\)</span>，而各层次数相乘给出总次数——这是第一个可计算的限制。</li>
   <li><strong>同构</strong>（§8）：同一个不可约多项式的不同根生成彼此同构的域。这些同构可以复合、可以求逆，于是它们全体构成一个<em>群</em>——群不是凭空定义出来的，它是这里自己长出来的。</li>
   <li><strong>线性化</strong>（§9）：域上的乘法可以化成矩阵，域的问题因此可以用维数和特征多项式来算。</li>
 </ol>
@@ -675,23 +787,24 @@ window.MathJax = {
 
 <h2 id="diff">附一：与原文的改动对照</h2>
 
+<div class="scroll">
 <table class="diff">
   <thead>
     <tr><th>原文</th><th>本稿</th><th>理由</th></tr>
   </thead>
   <tbody>
     <tr>
-      <td class="n">问题 2：直接问"最小数域 \(\Q(\alpha)\) 是什么"</td>
+      <td class="n">问题 2：直接问"最小数域 <span class="m" data-tex="\Q(\alpha)">\(\Q(\alpha)\)</span> 是什么"</td>
       <td class="n">问题 2 先加一小问：子域之交仍是子域，故最小者存在</td>
-      <td>由"最小"刻画的对象需要先保证存在，否则 \(\Q(\alpha)\) 这个记号（以及 \(\varphi_{\alpha}:\Q[x]\to\Q(\alpha)\)）是悬空的。补上后也顺带划清了分工：\(\Q(\alpha)\) 是域由定义保证，\(\Q[\alpha]\) 是不是域才是真问题。</td>
+      <td>由"最小"刻画的对象需要先保证存在，否则 <span class="m" data-tex="\Q(\alpha)">\(\Q(\alpha)\)</span> 这个记号（以及 <span class="m" data-tex="\varphi_{\alpha}:\Q[x]\to\Q(\alpha)">\(\varphi_{\alpha}:\Q[x]\to\Q(\alpha)\)</span>）是悬空的。补上后也顺带划清了分工：<span class="m" data-tex="\Q(\alpha)">\(\Q(\alpha)\)</span> 是域由定义保证，<span class="m" data-tex="\Q[\alpha]">\(\Q[\alpha]\)</span> 是不是域才是真问题。</td>
     </tr>
     <tr>
-      <td class="n">问题 3(2)：\(\Q[\alpha]\) 是数域</td>
+      <td class="n">问题 3(2)：<span class="m" data-tex="\Q[\alpha]">\(\Q[\alpha]\)</span> 是数域</td>
       <td class="n">拆成问题 3（是环，当场做）+ 问题 15（是域，§6）</td>
       <td>除法封闭需要不可约 + Bezout，而原文这两件工具直到问题 12 末尾才作为提示出现，属于顺序倒挂。原文另有两处（问题 11 后的正文、问题 12 本身）也提前用了这个结论。</td>
     </tr>
     <tr>
-      <td class="n">问题 4：代数数可数、\(\pi,\mathrm{e}\) 超越</td>
+      <td class="n">问题 4：代数数可数、<span class="m" data-tex="\pi,\mathrm{e}">\(\pi,\mathrm{e}\)</span> 超越</td>
       <td class="n">降为注记 A，标"不要求证明"</td>
       <td>需要集合论的势与 Lindemann–Weierstrass，远超前置知识；作为编号习题会让学生误判自己跟不上。</td>
     </tr>
@@ -703,11 +816,11 @@ window.MathJax = {
     <tr>
       <td class="n">（无）</td>
       <td class="n">新增 §4 三道计算题</td>
-      <td>原文除例 1 外几乎无计算。问题 9 补的是原文<em>默默用掉却没证</em>的 \(\Q(\sqrt2)(\sqrt3)=\Q(\sqrt2+\sqrt3)\)；问题 11 是 §6 抽象论证的具体缩影。</td>
+      <td>原文除例 1 外几乎无计算。问题 9 补的是原文<em>默默用掉却没证</em>的 <span class="m" data-tex="\Q(\sqrt2)(\sqrt3)=\Q(\sqrt2+\sqrt3)">\(\Q(\sqrt2)(\sqrt3)=\Q(\sqrt2+\sqrt3)\)</span>；问题 11 是 §6 抽象论证的具体缩影。</td>
     </tr>
     <tr>
       <td class="n">仅一句"这是尺规作图问题的关键点"</td>
-      <td class="n">新增 §7：\([K:F]=[K:E][E:F]\) 及例 1 的验算</td>
+      <td class="n">新增 §7：<span class="m" data-tex="[K:F]=[K:E][E:F]">\([K:F]=[K:E][E:F]\)</span> 及例 1 的验算</td>
       <td>由问题 12 最自然的下一步；第二部分讲根式塔必用；且它让问题 23 从"想不到"变成"三行"。</td>
     </tr>
     <tr>
@@ -716,9 +829,9 @@ window.MathJax = {
       <td>全文唯一一次真正的抽象化跃迁，且隐含"核是理想而非仅子空间"这个要点，原文一句带过。</td>
     </tr>
     <tr>
-      <td class="n">问题 13：诸 \(\Q(\alpha_{i})\) 彼此同构</td>
-      <td class="n">问题 19，补 \(x^{3}-2\) 的例子</td>
-      <td>"同构不等于相等"必须在一个具体例子上被摸到：\(\Q(\sqrt[3]2)\subset\R\) 而另两个不是。</td>
+      <td class="n">问题 13：诸 <span class="m" data-tex="\Q(\alpha_{i})">\(\Q(\alpha_{i})\)</span> 彼此同构</td>
+      <td class="n">问题 19，补 <span class="m" data-tex="x^{3}-2">\(x^{3}-2\)</span> 的例子</td>
+      <td>"同构不等于相等"必须在一个具体例子上被摸到：<span class="m" data-tex="\Q(\sqrt[3]2)\subset\R">\(\Q(\sqrt[3]2)\subset\R\)</span> 而另两个不是。</td>
     </tr>
     <tr>
       <td class="n">问题 16：代数数全体成域，提示走 Kronecker 和</td>
@@ -728,22 +841,22 @@ window.MathJax = {
     <tr>
       <td class="n">（无）</td>
       <td class="n">§6 增加"路线二：纯线性代数"</td>
-      <td>只用"有限维空间上单射 \(\iff\) 满射"，并提前引出 \(L_{\beta}\)，为 §9 减震。</td>
+      <td>只用"有限维空间上单射 <span class="m" data-tex="\iff">\(\iff\)</span> 满射"，并提前引出 <span class="m" data-tex="L_{\beta}">\(L_{\beta}\)</span>，为 §9 减震。</td>
     </tr>
     <tr>
-      <td class="n">\(\dim_{\Q}\Q(\alpha)\lt n\)</td>
-      <td class="n">\(\dim_{\Q}\Q(\alpha)\lt\infty\)</td>
-      <td><strong>订正。</strong>该处 \(n\) 尚未定义，且正确结论是 \(\dim=n\) 而非 \(\lt n\)。</td>
+      <td class="n"><span class="m" data-tex="\dim_{\Q}\Q(\alpha)\lt n">\(\dim_{\Q}\Q(\alpha)\lt n\)</span></td>
+      <td class="n"><span class="m" data-tex="\dim_{\Q}\Q(\alpha)\lt\infty">\(\dim_{\Q}\Q(\alpha)\lt\infty\)</span></td>
+      <td><strong>订正。</strong>该处 <span class="m" data-tex="n">\(n\)</span> 尚未定义，且正确结论是 <span class="m" data-tex="\dim=n">\(\dim=n\)</span> 而非 <span class="m" data-tex="\lt n">\(\lt n\)</span>。</td>
     </tr>
     <tr>
-      <td class="n">特征多项式行列式右下角 \(x+a_{k-1}\)</td>
-      <td class="n">\(x+a_{n-1}\)</td>
-      <td><strong>订正。</strong>\(k\) 未出现过。</td>
+      <td class="n">特征多项式行列式右下角 <span class="m" data-tex="x+a_{k-1}">\(x+a_{k-1}\)</span></td>
+      <td class="n"><span class="m" data-tex="x+a_{n-1}">\(x+a_{n-1}\)</span></td>
+      <td><strong>订正。</strong><span class="m" data-tex="k">\(k\)</span> 未出现过。</td>
     </tr>
     <tr>
-      <td class="n">\(F_{0}\subseteq\cdots\subseteq F_{n}\) 且 \(\xi_{i}\) 满足 \(x^{n}=b_{i}\)</td>
-      <td class="n">\(F_{0}\subseteq\cdots\subseteq F_{s}\) 且 \(\xi_{i}^{n_{i}}=b_{i}\)</td>
-      <td><strong>订正。</strong>原文 \(n\) 一符两用（塔长与方次），且各层方次本可不同。</td>
+      <td class="n"><span class="m" data-tex="F_{0}\subseteq\cdots\subseteq F_{n}">\(F_{0}\subseteq\cdots\subseteq F_{n}\)</span> 且 <span class="m" data-tex="\xi_{i}">\(\xi_{i}\)</span> 满足 <span class="m" data-tex="x^{n}=b_{i}">\(x^{n}=b_{i}\)</span></td>
+      <td class="n"><span class="m" data-tex="F_{0}\subseteq\cdots\subseteq F_{s}">\(F_{0}\subseteq\cdots\subseteq F_{s}\)</span> 且 <span class="m" data-tex="\xi_{i}^{n_{i}}=b_{i}">\(\xi_{i}^{n_{i}}=b_{i}\)</span></td>
+      <td><strong>订正。</strong>原文 <span class="m" data-tex="n">\(n\)</span> 一符两用（塔长与方次），且各层方次本可不同。</td>
     </tr>
     <tr>
       <td class="n">（无）</td>
@@ -752,14 +865,16 @@ window.MathJax = {
     </tr>
   </tbody>
 </table>
+</div>
 
 
 <h2 id="map">附二：问题编号对照表</h2>
 
+<div class="scroll">
 <table class="diff">
   <thead><tr><th>原文</th><th>本稿</th><th>标签</th></tr></thead>
   <tbody>
-    <tr><td class="n">例 1（\(x^{4}-10x^{2}+1\)）</td><td class="n">例 1，原样保留</td><td class="n">—</td></tr>
+    <tr><td class="n">例 1（<span class="m" data-tex="x^{4}-10x^{2}+1">\(x^{4}-10x^{2}+1\)</span>）</td><td class="n">例 1，原样保留</td><td class="n">—</td></tr>
     <tr><td class="n">问题 2</td><td class="n">问题 2</td><td class="n">必做</td></tr>
     <tr><td class="n">问题 3(1)</td><td class="n">问题 4</td><td class="n">必做</td></tr>
     <tr><td class="n">问题 3(2)</td><td class="n">问题 3（环）+ 问题 15（域）</td><td class="n">必做，拆分并推后</td></tr>
@@ -778,16 +893,124 @@ window.MathJax = {
     <tr><td class="n">问题 16</td><td class="n">问题 23 + 问题 24</td><td class="n">必做 + 选做，换路线</td></tr>
     <tr><td class="n">（无）</td><td class="n">问题 9、10、11</td><td class="n">新增：计算</td></tr>
     <tr><td class="n">（无）</td><td class="n">问题 16、17</td><td class="n">新增：扩张次数乘法公式</td></tr>
-    <tr><td class="n">（无）</td><td class="n">问题 21</td><td class="n">新增：\(L_{\beta}\) 与 Cayley–Hamilton</td></tr>
+    <tr><td class="n">（无）</td><td class="n">问题 21</td><td class="n">新增：<span class="m" data-tex="L_{\beta}">\(L_{\beta}\)</span> 与 Cayley–Hamilton</td></tr>
   </tbody>
 </table>
+</div>
 
 <footer class="end">
   改编自朱富海《给大一学生的 Galois 理论 I》（公众号"数林广记"）。原文的问题主干、例子、记号与"不从公理出发、先造对象再命名"的处理方式均属原作者；本稿只做梯度上的调整与三处订正，并对各处改动标注理由。<br>
-  原文公式为 MathJax 生成的 SVG，已逐个还原后校对；本稿中的算例（最小多项式、伴随矩阵的特征多项式、\(\beta^{3}-9\beta=2\sqrt2\)、\(1/(1+\sqrt[3]2)\)、各扩张次数）均经符号计算复核。<br>
-  公式由 MathJax 渲染，首次打开需要联网。
+  原文公式为 MathJax 生成的 SVG，已逐个还原后校对；本稿中的算例（最小多项式、伴随矩阵的特征多项式、<span class="m" data-tex="\beta^{3}-9\beta=2\sqrt2">\(\beta^{3}-9\beta=2\sqrt2\)</span>、<span class="m" data-tex="1/(1+\sqrt[3]2)">\(1/(1+\sqrt[3]2)\)</span>、各扩张次数）均经符号计算复核。<br>
+  公式由 MathJax 渲染，首次打开需要联网。<strong>选中正文复制，得到的是 LaTeX 源码</strong>；单击任一公式可单独复制它的 LaTeX（分隔符的有无可在左侧导航栏切换）。
 </footer>
 
 </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+(function () {
+  var toggle = document.getElementById('navToggle');
+  toggle.addEventListener('click', function () {
+    document.body.classList.toggle('nav-open');
+  });
+  document.querySelectorAll('#sidebar nav a').forEach(function (a) {
+    a.addEventListener('click', function () { document.body.classList.remove('nav-open'); });
+  });
+
+  var links = [].slice.call(document.querySelectorAll('#sidebar nav a'));
+  var targets = links.map(function (a) { return document.getElementById(a.hash.slice(1)); });
+  function spy() {
+    var best = 0, y = window.scrollY + 90;
+    targets.forEach(function (t, i) { if (t && t.offsetTop <= y) best = i; });
+    links.forEach(function (a, i) { a.classList.toggle('active', i === best); });
+  }
+  var raf = null;
+  window.addEventListener('scroll', function () {
+    if (raf) return;
+    raf = requestAnimationFrame(function () { raf = null; spy(); });
+  });
+  window.addEventListener('load', spy);
+  spy();
+
+  var toast = document.getElementById('toast'), toastTimer = null;
+  function say(msg) {
+    toast.textContent = msg;
+    toast.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('on'); }, 1400);
+  }
+
+  var box = document.getElementById('texCopy');
+  try {
+    if (localStorage.getItem('galois-tex-copy') === '0') box.checked = false;
+  } catch (e) {}
+  box.addEventListener('change', function () {
+    try { localStorage.setItem('galois-tex-copy', box.checked ? '1' : '0'); } catch (e) {}
+    say(box.checked ? '复制公式时带 \\(...\\) 分隔符' : '复制公式时只给裸 LaTeX');
+  });
+
+  function writeClip(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    return Promise.resolve();
+  }
+  document.addEventListener('click', function (e) {
+    var host = e.target.closest ? e.target.closest('[data-tex]') : null;
+    if (!host) return;
+    var sel = window.getSelection();
+    if (sel && !sel.isCollapsed) return;
+    var tex = host.getAttribute('data-tex');
+    var out = !box.checked ? tex
+      : host.classList.contains('mb') ? '\\[ ' + tex + ' \\]' : '\\(' + tex + '\\)';
+    writeClip(out).then(function () { say('已复制 LaTeX'); });
+  });
+
+  document.addEventListener('copy', function (e) {
+    var sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return;
+
+    var range = sel.getRangeAt(0).cloneRange();
+    function el(n) { return n && (n.nodeType === 1 ? n : n.parentElement); }
+    var a = el(range.startContainer), b = el(range.endContainer);
+    var aw = a && a.closest('[data-tex]'); if (aw) range.setStartBefore(aw);
+    var bw = b && b.closest('[data-tex]'); if (bw) range.setEndAfter(bw);
+
+    var host = document.createElement('div');
+    host.appendChild(range.cloneContents());
+    if (!host.querySelector('[data-tex]')) return;
+
+    host.querySelectorAll('mjx-assistive-mml').forEach(function (n) { n.remove(); });
+    host.querySelectorAll('[data-tex]').forEach(function (n) {
+      var tex = n.getAttribute('data-tex');
+      var block = n.classList.contains('mb');
+      n.textContent = box.checked
+        ? (block ? '\n\\[ ' + tex + ' \\]\n' : '\\(' + tex + '\\)')
+        : (block ? '\n' + tex + '\n' : tex);
+    });
+    host.querySelectorAll('p,li,h1,h2,h3,div,tr,br').forEach(function (n) {
+      n.appendChild(document.createTextNode('\n'));
+    });
+
+    var txt = host.textContent
+      .replace(/\u00a0/g, ' ')
+      .replace(/[ \t]+\n/g, '\n')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+    e.clipboardData.setData('text/plain', txt);
+    e.preventDefault();
+  });
+})();
+</script>
 </body>
 </html>
