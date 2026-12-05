@@ -4769,6 +4769,7 @@
                         }
                     });
 
+                    const pureBaseBands = [];
                     const rawStrict = [];
                     const rawLenient = [];
                     const pavaWeights = [];
@@ -4777,9 +4778,19 @@
                     for (let b = 0; b < COCA_BANDS.length; b++) {
                         const acc = bandAccum[b];
                         const nTest = Math.max(acc.n, 1);
-                        let pS = acc.sumStrict / nTest;
-                        let pP = acc.sumPoint / nTest;
-                        let pL = acc.sumLenient / nTest;
+                        const baseS = clampVal(acc.sumStrict / nTest, 0, 1);
+                        const baseP = clampVal(Math.max(baseS, acc.sumPoint / nTest), 0, 1);
+                        const baseL = clampVal(Math.max(baseP, acc.sumLenient / nTest), 0, 1);
+                        pureBaseBands.push({
+                            baseN: nTest,
+                            baseStrict: Number(baseS.toFixed(6)),
+                            basePoint: Number(baseP.toFixed(6)),
+                            baseLenient: Number(baseL.toFixed(6))
+                        });
+
+                        let pS = baseS;
+                        let pP = baseP;
+                        let pL = baseL;
                         let nEff = nTest;
 
                         const telBand = this.extractBandTelemetry(telemetry, b);
@@ -4805,6 +4816,7 @@
                     const smoothPoint = applyWeakPava(rawPoint, pavaWeights, 0.85);
                     const smoothLenientRaw = applyWeakPava(rawLenient, pavaWeights, 0.85);
                     const bands = COCA_BANDS.map((band, b) => {
+                        const pb = pureBaseBands[b];
                         const pPoint = smoothPoint[b];
                         const pStrict = Math.min(pPoint, smoothStrict[b]);
                         const pLenient = Math.max(pPoint, smoothLenientRaw[b]);
@@ -4819,6 +4831,10 @@
                             poolSize,
                             tested: tallies[b].n,
                             n: tallies[b].n,
+                            baseN: pb.baseN,
+                            baseStrict: pb.baseStrict,
+                            basePoint: pb.basePoint,
+                            baseLenient: pb.baseLenient,
                             know: tallies[b].know,
                             hesitantKnow: tallies[b].hesitantKnow,
                             uncertain: tallies[b].uncertain,
@@ -4985,50 +5001,91 @@
                         const saved = JSON.parse(raw);
                         const telemetry = this.loadReaderTelemetry();
                         if (telemetry && Array.isArray(saved.bands) && saved.bands.length === COCA_BANDS.length) {
-                            const rawS = [];
-                            const rawP = [];
-                            const rawL = [];
-                            const weights = [];
-                            for (let b = 0; b < COCA_BANDS.length; b++) {
-                                const sb = saved.bands[b];
-                                const baseN = (sb.tested ?? sb.n ?? 4) + 1.2;
-                                const ptBase = sb.pPoint ?? sb.pMid ?? (0.5 * (sb.pStrict + sb.pLenient));
-                                let sVal = sb.pStrict * baseN;
-                                let pVal = ptBase * baseN;
-                                let lVal = sb.pLenient * baseN;
-                                let nTot = baseN;
-                                const telBand = this.extractBandTelemetry(telemetry, b);
-                                if (telBand && telBand.empN > 0) {
-                                    sVal += telBand.empN * Math.max(0.01, telBand.empRate - 0.04);
-                                    pVal += telBand.empN * telBand.empRate;
-                                    lVal += telBand.empN * Math.min(1, telBand.empRate + 0.04);
-                                    nTot += telBand.empN;
+                            const curExposed = Array.isArray(telemetry.bandAnnotatedExposed)
+                                ? telemetry.bandAnnotatedExposed.reduce((a, b) => a + (Number(b) || 0), 0)
+                                : (Array.isArray(telemetry.bands) ? telemetry.bands.reduce((s, x) => s + (x.exposureTokens || 0), 0) : 0);
+                            const curHovers = Array.isArray(telemetry.bandHoverLookups)
+                                ? telemetry.bandHoverLookups.reduce((a, b) => a + (Number(b) || 0), 0)
+                                : (Array.isArray(telemetry.bands) ? telemetry.bands.reduce((s, x) => s + (x.lookupTokens || 0), 0) : 0);
+                            const prevCal = saved.readerCalibration;
+                            const isAlreadySynced = prevCal &&
+                                Number(prevCal.annotatedExposed) === curExposed &&
+                                Number(prevCal.hoverLookups) === curHovers;
+
+                            if (curExposed >= 4 && !isAlreadySynced) {
+                                const rawS = [];
+                                const rawP = [];
+                                const rawL = [];
+                                const weights = [];
+                                for (let b = 0; b < COCA_BANDS.length; b++) {
+                                    const sb = saved.bands[b];
+                                    const baseN = Math.max(Number(sb.baseN ?? sb.tested ?? sb.n ?? 4), 1);
+                                    const ptBase = sb.basePoint !== undefined
+                                        ? Number(sb.basePoint)
+                                        : Number(sb.pPoint ?? sb.pMid ?? (0.5 * (sb.pStrict + sb.pLenient)));
+                                    const stBase = sb.baseStrict !== undefined ? Number(sb.baseStrict) : Number(sb.pStrict);
+                                    const lnBase = sb.baseLenient !== undefined ? Number(sb.baseLenient) : Number(sb.pLenient);
+                                    sb.baseN = baseN;
+                                    sb.basePoint = Number(ptBase.toFixed(6));
+                                    sb.baseStrict = Number(stBase.toFixed(6));
+                                    sb.baseLenient = Number(lnBase.toFixed(6));
+
+                                    let sVal = stBase * baseN;
+                                    let pVal = ptBase * baseN;
+                                    let lVal = lnBase * baseN;
+                                    let nTot = baseN;
+                                    const telBand = this.extractBandTelemetry(telemetry, b);
+                                    if (telBand && telBand.empN > 0) {
+                                        sVal += telBand.empN * Math.max(0, telBand.empRate - 0.04);
+                                        pVal += telBand.empN * telBand.empRate;
+                                        lVal += telBand.empN * Math.min(1, telBand.empRate + 0.04);
+                                        nTot += telBand.empN;
+                                    }
+                                    rawS.push(clampVal(sVal / nTot, 0, 1));
+                                    rawP.push(clampVal(Math.max(sVal / nTot, pVal / nTot), 0, 1));
+                                    rawL.push(clampVal(Math.max(pVal / nTot, lVal / nTot), 0, 1));
+                                    weights.push(nTot);
                                 }
-                                rawS.push(clampVal(sVal / nTot, 0, 1));
-                                rawP.push(clampVal(Math.max(sVal / nTot, pVal / nTot), 0, 1));
-                                rawL.push(clampVal(Math.max(pVal / nTot, lVal / nTot), 0, 1));
-                                weights.push(nTot);
-                            }
-                            const smS = applyWeakPava(rawS, weights, 0.85);
-                            const smP = applyWeakPava(rawP, weights, 0.85);
-                            const smL = applyWeakPava(rawL, weights, 0.85);
-                            saved.bands = saved.bands.map((sb, b) => {
-                                const pPt = smP[b];
-                                const pSt = Math.min(pPt, smS[b]);
-                                const pLn = Math.max(pPt, smL[b]);
-                                return {
-                                    ...sb,
-                                    pStrict: Number(pSt.toFixed(4)),
-                                    pPoint: Number(pPt.toFixed(4)),
-                                    pLenient: Number(pLn.toFixed(4)),
-                                    pMid: Number(pPt.toFixed(4))
+                                const smS = applyWeakPava(rawS, weights, 0.85);
+                                const smP = applyWeakPava(rawP, weights, 0.85);
+                                const smL = applyWeakPava(rawL, weights, 0.85);
+                                saved.bands = saved.bands.map((sb, b) => {
+                                    const pPt = smP[b];
+                                    const pSt = Math.min(pPt, smS[b]);
+                                    const pLn = Math.max(pPt, smL[b]);
+                                    const variance = (pPt * (1 - pPt)) / (weights[b] + 1);
+                                    return {
+                                        ...sb,
+                                        pStrict: Number(pSt.toFixed(4)),
+                                        pPoint: Number(pPt.toFixed(4)),
+                                        pLenient: Number(pLn.toFixed(4)),
+                                        pMid: Number(pPt.toFixed(4)),
+                                        variance: Number(variance.toFixed(6)),
+                                        se: Number(Math.sqrt(variance).toFixed(4))
+                                    };
+                                });
+                                let corePoolSize = 0, coreSt = 0, corePt = 0, coreLn = 0, coreVar = 0;
+                                for (let b = 0; b < 7; b++) {
+                                    const ps = saved.bands[b].poolSize || this.bandPools[b]?.length || (COCA_BANDS[b].max - COCA_BANDS[b].min + 1);
+                                    corePoolSize += ps;
+                                    coreSt += ps * saved.bands[b].pStrict;
+                                    corePt += ps * saved.bands[b].pPoint;
+                                    coreLn += ps * saved.bands[b].pLenient;
+                                    coreVar += ps * ps * saved.bands[b].variance;
+                                }
+                                const margin = 1.28 * Math.sqrt(coreVar);
+                                saved.core25kEstimate = {
+                                    maxRank: 25000,
+                                    poolSize: corePoolSize,
+                                    point: Math.round(corePt),
+                                    low: Math.max(0, Math.round(coreSt - margin)),
+                                    high: Math.min(corePoolSize, Math.round(coreLn + margin))
                                 };
-                            });
-                            if (Array.isArray(telemetry.bandAnnotatedExposed)) {
                                 saved.readerCalibration = {
-                                    totalReadWords: Number(telemetry.totalReadWords) || 0,
-                                    annotatedExposed: telemetry.bandAnnotatedExposed.reduce((a, b) => a + (Number(b) || 0), 0),
-                                    hoverLookups: (telemetry.bandHoverLookups || []).reduce((a, b) => a + (Number(b) || 0), 0)
+                                    ...(prevCal || {}),
+                                    totalReadWords: Number(telemetry.totalReadWords) || curExposed,
+                                    annotatedExposed: curExposed,
+                                    hoverLookups: curHovers
                                 };
                             }
                         }

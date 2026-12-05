@@ -1216,6 +1216,69 @@
                     if (!raw) return;
                     const prof = JSON.parse(raw);
                     if (prof && Array.isArray(prof.bands) && prof.bands.length === COCA_BANDS.length) {
+                        // 若阅读器产生了比已存画像更新的曝光数据，从不可变纯测试基线 base* 幂等重算一次
+                        try {
+                            const rawTel = localStorage.getItem('wc_reader_telemetry_v1');
+                            const tel = rawTel ? JSON.parse(rawTel) : null;
+                            if (tel && Array.isArray(tel.bandAnnotatedExposed) && tel.bandAnnotatedExposed.length === COCA_BANDS.length) {
+                                const totExp = tel.bandAnnotatedExposed.reduce((a, b) => a + (Number(b) || 0), 0);
+                                const totHov = (tel.bandHoverLookups || []).reduce((a, b) => a + (Number(b) || 0), 0);
+                                const prevCal = prof.readerCalibration;
+                                const isAlreadySynced = prevCal &&
+                                    Number(prevCal.annotatedExposed) === totExp &&
+                                    Number(prevCal.hoverLookups) === totHov;
+                                if (totExp >= 4 && !isAlreadySynced) {
+                                    const rawSt = [], rawPt = [], rawLn = [], wts = [];
+                                    prof.bands.forEach((sb, i) => {
+                                        const baseN = Math.max(Number(sb.baseN ?? sb.tested ?? 4), 1);
+                                        const bPt = sb.basePoint !== undefined ? Number(sb.basePoint) : Number(sb.pPoint);
+                                        const bSt = sb.baseStrict !== undefined ? Number(sb.baseStrict) : Number(sb.pStrict);
+                                        const bLn = sb.baseLenient !== undefined ? Number(sb.baseLenient) : Number(sb.pLenient);
+                                        sb.baseN = baseN;
+                                        sb.basePoint = Number(bPt.toFixed(6));
+                                        sb.baseStrict = Number(bSt.toFixed(6));
+                                        sb.baseLenient = Number(bLn.toFixed(6));
+
+                                        const exposed = Number(tel.bandAnnotatedExposed[i]) || 0;
+                                        const hovers = Math.min(exposed, Number(tel.bandHoverLookups?.[i]) || 0);
+                                        const empN = exposed >= 4 ? Math.min(14, exposed / 3.5) : 0;
+                                        if (empN > 0) {
+                                            const empRate = Math.max(0, Math.min(1, 1 - hovers / exposed));
+                                            const wTot = baseN + empN;
+                                            rawPt.push((baseN * bPt + empN * empRate) / wTot);
+                                            rawSt.push((baseN * bSt + empN * Math.max(0, empRate - 0.04)) / wTot);
+                                            rawLn.push((baseN * bLn + empN * Math.min(1, empRate + 0.04)) / wTot);
+                                            wts.push(wTot);
+                                        } else {
+                                            rawPt.push(bPt); rawSt.push(bSt); rawLn.push(bLn); wts.push(baseN);
+                                        }
+                                    });
+                                    const pvS = this.applyWeakPava(rawSt, wts);
+                                    const pvP = this.applyWeakPava(rawPt, wts);
+                                    const pvL = this.applyWeakPava(rawLn, wts);
+                                    prof.bands = prof.bands.map((sb, i) => {
+                                        const pPt = pvP.smoothed[i];
+                                        const pSt = Math.min(pvS.smoothed[i], pPt);
+                                        const pLn = Math.max(pvL.smoothed[i], pPt);
+                                        return {
+                                            ...sb,
+                                            pStrict: Number(pSt.toFixed(4)),
+                                            pPoint: Number(pPt.toFixed(4)),
+                                            pLenient: Number(pLn.toFixed(4)),
+                                            variance: Number(pvP.variances[i].toFixed(6))
+                                        };
+                                    });
+                                    prof.core25kEstimate = this.recomputeCore25kFallback(prof.bands);
+                                    prof.readerCalibration = {
+                                        ...(prevCal || {}),
+                                        totalReadWords: Number(tel.totalReadWords) || 0,
+                                        annotatedExposed: totExp,
+                                        hoverLookups: totHov
+                                    };
+                                    localStorage.setItem('wc_latest_reader_profile', JSON.stringify(prof));
+                                }
+                            }
+                        } catch (_) {}
                         this.isComplete = true;
                         this.currentProfile = prof;
                         this.renderProfileResults(prof);
@@ -1651,6 +1714,7 @@
                     }
                 } catch (_) { telemetryUsed = null; }
 
+                const pureBaseBands = [];
                 const rawStrictArr = [];
                 const rawPointArr = [];
                 const rawLenientArr = [];
@@ -1659,9 +1723,19 @@
                 COCA_BANDS.forEach((_, i) => {
                     const acc = bandAccum[i];
                     const nTest = Math.max(acc.n, 1);
-                    let pSt = acc.sumStrict / nTest;
-                    let pPt = acc.sumPoint / nTest;
-                    let pLn = acc.sumLenient / nTest;
+                    const baseSt = acc.sumStrict / nTest;
+                    const basePt = acc.sumPoint / nTest;
+                    const baseLn = acc.sumLenient / nTest;
+                    pureBaseBands.push({
+                        baseN: nTest,
+                        baseStrict: Number(baseSt.toFixed(6)),
+                        basePoint: Number(basePt.toFixed(6)),
+                        baseLenient: Number(baseLn.toFixed(6))
+                    });
+
+                    let pSt = baseSt;
+                    let pPt = basePt;
+                    let pLn = baseLn;
 
                     const exposed = telemetryUsed ? (Number(telemetryUsed.bandAnnotatedExposed[i]) || 0) : 0;
                     const hovers = telemetryUsed ? Math.min(exposed, Number(telemetryUsed.bandHoverLookups?.[i]) || 0) : 0;
@@ -1690,6 +1764,7 @@
 
                 const bands = COCA_BANDS.map((band, i) => {
                     const st = this.bandStats[i];
+                    const pb = pureBaseBands[i];
                     const pPt = pavaPoint.smoothed[i];
                     const pSt = Math.min(pavaStrict.smoothed[i], pPt);
                     const pLn = Math.max(pavaLenient.smoothed[i], pPt);
@@ -1700,6 +1775,10 @@
                         max: band.max,
                         poolSize: this.bandPools[i].length,
                         tested: st.total,
+                        baseN: pb.baseN,
+                        baseStrict: pb.baseStrict,
+                        basePoint: pb.basePoint,
+                        baseLenient: pb.baseLenient,
                         know: st.know,
                         uncertain: st.uncertain,
                         unknown: st.unknown,
