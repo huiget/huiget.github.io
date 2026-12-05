@@ -1645,6 +1645,236 @@
             margin: 0 2px;
         }
 
+        /* v2 Vocabulary Matcher & Sweet-Spot Profile Styles */
+        #vocab-test-embed .vt-saved-banner {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-bottom: 14px;
+            font-size: 0.85em;
+            color: #1e40af;
+        }
+
+        #vocab-test-embed .vt-progress-track {
+            background: #e2e8f0;
+            border-radius: 999px;
+            height: 10px;
+            overflow: hidden;
+            margin-top: 6px;
+        }
+
+        #vocab-test-embed .vt-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #3b82f6, #10b981);
+            border-radius: 999px;
+            transition: width 0.25s ease;
+        }
+
+        #vocab-test-embed .vt-spot-options {
+            display: none;
+            flex-direction: column;
+            gap: 9px;
+            margin-top: 8px;
+        }
+
+        #vocab-test-embed .vt-spot-btn {
+            width: 100%;
+            text-align: left;
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #1e293b;
+            font-size: 0.95em;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        #vocab-test-embed .vt-spot-btn:hover {
+            background: #eff6ff;
+            border-color: #3b82f6;
+            color: #1d4ed8;
+        }
+
+        #vocab-test-embed .vt-spot-optout {
+            background: #fffbeb;
+            border-color: #fde68a;
+            color: #92400e;
+        }
+
+        #vocab-test-embed .vt-calibration-strip {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin: 12px 0;
+            font-size: 0.8em;
+            color: #475569;
+            text-align: left;
+            line-height: 1.5;
+        }
+
+        #vocab-test-embed .vt-bands-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin: 12px 0 16px;
+            text-align: left;
+        }
+
+        #vocab-test-embed .vt-bands-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+            font-size: 0.85em;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        #vocab-test-embed .vt-band-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 7px;
+            font-size: 0.78em;
+        }
+
+        #vocab-test-embed .vt-band-name {
+            width: 96px;
+            flex-shrink: 0;
+            color: #475569;
+            font-variant-numeric: tabular-nums;
+        }
+
+        #vocab-test-embed .vt-band-track {
+            flex: 1;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 6px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #vocab-test-embed .vt-band-strict {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            background: #10b981;
+        }
+
+        #vocab-test-embed .vt-band-range {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            background: #f59e0b;
+            opacity: 0.75;
+        }
+
+        #vocab-test-embed .vt-band-meta {
+            width: 112px;
+            flex-shrink: 0;
+            text-align: right;
+            color: #64748b;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .vt-mini-btn {
+            padding: 5px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #334155;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .vt-mini-btn:hover {
+            border-color: #3b82f6;
+            color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .vt-mini-btn-primary {
+            background: #3b82f6;
+            border-color: #3b82f6;
+            color: #ffffff;
+        }
+
+        .vt-mini-btn-primary:hover {
+            background: #2563eb;
+            color: #ffffff;
+        }
+
+        .profile-quick-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .active-profile-panel {
+            display: none;
+            margin-top: 10px;
+            padding: 10px 12px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 10px;
+            font-size: 13px;
+            color: #1e3a8a;
+        }
+
+        .active-profile-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .sweet-mode-select {
+            padding: 5px 8px;
+            border-radius: 6px;
+            border: 1px solid #93c5fd;
+            background: #ffffff;
+            color: #1e3a8a;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .book-match-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 4px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: #eff6ff;
+            border: 1px solid #dbeafe;
+            color: #1d4ed8;
+            font-size: 12px;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .book-match-tier {
+            font-weight: 700;
+            color: #0f766e;
+        }
+
         @media (max-width: 768px) {
             .mobile-warning {
                 display: block;
@@ -1806,13 +2036,13 @@
                             <div id="vocab-test-embed">
                                 <div class="vocab-container">
                                     <button id="vt-close-btn" class="close-btn" title="关闭测试窗口">&times;</button>
-                                    <h1>词汇量测试</h1>
-                                    <p class="subtitle">基于 COCA 词频的自适应词汇量估算</p>
+                                    <h1>选书词汇匹配测试</h1>
+                                    <p class="subtitle">基于 COCA 首次出现标尺 · 弱单调平滑 · 词义抽检校准 · 学术/文学双维选书</p>
 
                                     <!-- Loading State -->
                                     <div class="loading" id="vt-loading">
                                         <div class="spinner"></div>
-                                        <p>正在加载词汇表...</p>
+                                        <p>正在加载并对齐 COCA 词表...</p>
                                     </div>
 
                                     <!-- Error State -->
@@ -1823,33 +2053,22 @@
 
                                     <!-- Test UI -->
                                     <div class="test-container" id="vt-testContainer">
+                                        <div class="vt-saved-banner" id="vt-savedBanner">
+                                            <span id="vt-savedBannerText">检测到本地已保存/阅读器校准的词汇画像</span>
+                                            <button type="button" class="vt-mini-btn vt-mini-btn-primary" id="vt-btnUseSaved">直接启用选书</button>
+                                        </div>
+
                                         <div class="progress-panel">
                                             <div class="progress-row">
-                                                <span class="progress-label">已测试单词</span>
-                                                <span class="progress-value" id="vt-wordsTestedCount">0</span>
+                                                <span class="progress-label">测试进度</span>
+                                                <span class="progress-value" id="vt-wordsTestedCount">0 / 64</span>
                                             </div>
-                                            <div class="progress-row">
-                                                <span class="progress-label">当前估算</span>
-                                                <span class="progress-value" id="vt-currentEstimate">—</span>
+                                            <div class="progress-row" style="margin-bottom: 4px;">
+                                                <span class="progress-label">当前阶段</span>
+                                                <span class="progress-value" id="vt-stageLabel">第 1 阶段：全频段基线摸底</span>
                                             </div>
-                                            <div class="progress-row">
-                                                <span class="progress-label">估算范围</span>
-                                                <span class="progress-value" id="vt-estimateRange">—</span>
-                                            </div>
-                                            <div class="progress-row">
-                                                <span class="progress-label">置信度</span>
-                                                <span class="progress-value" id="vt-confidencePercent">0%</span>
-                                            </div>
-                                            <div class="confidence-bar-container">
-                                                <div class="confidence-bar" id="vt-confidenceBar"></div>
-                                                <div class="confidence-marker" id="vt-confidenceMarker"></div>
-                                            </div>
-                                            <div class="confidence-labels">
-                                                <span>0</span>
-                                                <span>15,000</span>
-                                                <span>30,000</span>
-                                                <span>45,000</span>
-                                                <span>60,000</span>
+                                            <div class="vt-progress-track">
+                                                <div class="vt-progress-fill" id="vt-progressBarFill"></div>
                                             </div>
                                         </div>
 
@@ -1858,41 +2077,65 @@
                                             <div class="word-rank" id="vt-wordRank"></div>
                                         </div>
 
-                                        <div class="button-group">
-                                            <button class="btn btn-know" id="vt-btnKnow">认识</button>
-                                            <button class="btn btn-uncertain" id="vt-btnUncertain">不确定</button>
-                                            <button class="btn btn-unknown" id="vt-btnUnknown">不认识</button>
+                                        <div class="button-group" id="vt-yesNoGroup">
+                                            <button type="button" class="btn btn-know" id="vt-btnKnow">认识</button>
+                                            <button type="button" class="btn btn-uncertain" id="vt-btnUncertain">不确定</button>
+                                            <button type="button" class="btn btn-unknown" id="vt-btnUnknown">不认识</button>
                                         </div>
-                                        <div class="uncertain-hint">眼熟但说不出意思的单词请选不认识</div>
 
-                                        <div class="keyboard-hints">
+                                        <div class="vt-spot-options" id="vt-spotOptionsGroup"></div>
+
+                                        <div class="uncertain-hint" id="vt-hintText">能直接回想起至少一个常见词义选“认识”；眼熟但拿不准选“不确定”或“不认识”</div>
+
+                                        <div class="keyboard-hints" id="vt-keyboardHintText">
                                             按 <kbd>←</kbd> 或 <kbd>Y</kbd> 认识，<kbd>↓</kbd> 或 <kbd>M</kbd> 不确定，<kbd>→</kbd> 或 <kbd>N</kbd> 不认识
                                         </div>
                                     </div>
 
                                     <!-- Results UI -->
                                     <div class="results-container" id="vt-resultsContainer">
-                                        <p class="result-label">您的预估词汇量</p>
+                                        <p class="result-label">前 25,000 常用词池预计认识范围</p>
                                         <div class="result-number" id="vt-resultNumber">—</div>
                                         <div class="result-range" id="vt-resultRange">—</div>
 
                                         <div class="stats-grid">
                                             <div class="stat-box">
                                                 <div class="stat-value" id="vt-statWordsTested">—</div>
-                                                <div class="stat-label">测试单词数</div>
+                                                <div class="stat-label">自评词数 + 抽检</div>
                                             </div>
                                             <div class="stat-box">
                                                 <div class="stat-value" id="vt-statAccuracy">—</div>
-                                                <div class="stat-label">认识单词数</div>
+                                                <div class="stat-label">认识 / 不确定 / 不认识</div>
+                                            </div>
+                                            <div class="stat-box">
+                                                <div class="stat-value" id="vt-statSpotVerify">—</div>
+                                                <div class="stat-label">词义抽检核验</div>
+                                            </div>
+                                            <div class="stat-box">
+                                                <div class="stat-value" id="vt-statRegisterBias">—</div>
+                                                <div class="stat-label">体裁词汇倾向</div>
                                             </div>
                                         </div>
 
-                                        <div id="vt-low-vocab-hint" style="display: none; color: #ef4444; font-size: 0.85em; margin-bottom: 15px; line-height: 1.5; text-align: left; padding: 10px; background: #fef2f2; border-radius: 8px; border: 1px solid #fecaca;">
-                                            建议先看企鹅分级读物、牛津书虫等原著简写本，达到 4500 词汇量再来看原版书
+                                        <div class="vt-calibration-strip" id="vt-calibrationStrip">—</div>
+
+                                        <div class="vt-bands-box">
+                                            <div class="vt-bands-header">
+                                                <span>各词频段认词概率（PAVA 平滑 · 严格下界—宽松上界）</span>
+                                                <div style="display:flex;gap:6px;">
+                                                    <button type="button" class="vt-mini-btn" id="vt-btnCopyProfile">复制画像 JSON</button>
+                                                    <button type="button" class="vt-mini-btn" id="vt-btnImportProfile">粘贴阅读器画像</button>
+                                                </div>
+                                            </div>
+                                            <div id="vt-bandBarsContainer"></div>
                                         </div>
 
-                                        <button class="btn btn-confirm" id="vt-btnConfirm">确定</button>
-                                        <button class="btn btn-restart" id="vt-btnRestart">重新测试</button>
+                                        <div id="vt-low-vocab-hint" style="display: none; color: #ef4444; font-size: 0.85em; margin-bottom: 15px; line-height: 1.5; text-align: left; padding: 10px; background: #fef2f2; border-radius: 8px; border: 1px solid #fecaca;">
+                                            当前常用词认识量偏低，建议先结合企鹅分级读物、牛津书虫等分级读本过渡，再挑战原版畅销书。
+                                        </div>
+
+                                        <button type="button" class="btn btn-confirm" id="vt-btnConfirm">查看下方甜区推荐书单</button>
+                                        <button type="button" class="btn btn-restart" id="vt-btnRestart">重新测试</button>
                                     </div>
                                 </div>
                             </div>
@@ -1915,13 +2158,34 @@
                 <div class="filter-panel vocab-filter-panel">
                     <span class="filter-badge"></span>
                     <div class="filter-group">
-                        <label>词汇量筛选</label>
+                        <label>选书词汇匹配 / 词汇量筛选</label>
                         <div class="input-wrapper">
                             <input id="vocab-filter" type="text" maxlength="6"
-                                placeholder="填入你测出来的 coca 词汇量，自动获取合适难度的书籍">
+                                placeholder="上方测试后自动启用分频段甜区匹配；也可手动输入数字按 P95 粗筛">
                             <button id="vocab-clear-btn" class="clear-btn" type="button" title="清空按钮">&times;</button>
                         </div>
                         <div id="vocab-error" class="error-message" style="display: none;">请输入有效的数字（最大6位）</div>
+                        <div class="profile-quick-actions" id="profile-quick-actions">
+                            <button type="button" class="vt-mini-btn vt-mini-btn-primary" id="btn-load-saved-profile" style="display: none;">🎯 启用已存/阅读器校准画像</button>
+                            <button type="button" class="vt-mini-btn" id="btn-paste-profile-main">📋 粘贴阅读器画像 JSON</button>
+                        </div>
+                        <div class="active-profile-panel" id="active-profile-panel">
+                            <div class="active-profile-row" style="margin-bottom: 8px;">
+                                <span id="active-profile-summary" style="font-weight: 600;">已启用个人词频画像</span>
+                                <button type="button" class="vt-mini-btn" id="btn-clear-active-profile">✕ 退出画像模式</button>
+                            </div>
+                            <div class="active-profile-row">
+                                <label style="margin:0;font-size:12px;color:#1e40af;">匹配范围：
+                                    <select id="sweet-spot-mode" class="sweet-mode-select">
+                                        <option value="sweet">甜区推荐（预计 ≤ 5.0 生词/百词，约 ≥95% 覆盖）</option>
+                                        <option value="fluent">流畅舒适（预计 ≤ 2.5 生词/百词，约 ≥97.5% 覆盖）</option>
+                                        <option value="challenge">进阶挑战（预计 2.5–8.0 生词/百词）</option>
+                                        <option value="all">全库分档（不筛除，仅计算个人难度档位）</option>
+                                    </select>
+                                </label>
+                                <button type="button" class="vt-mini-btn vt-mini-btn-primary" id="btn-sort-by-match">按难度匹配档位排序</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -2144,6 +2408,30 @@
         const vocabFilterInput = document.getElementById("vocab-filter");
         const vocabClearBtn = document.getElementById("vocab-clear-btn");
         const vocabErrorEl = document.getElementById("vocab-error");
+        const profileQuickActionsEl = document.getElementById("profile-quick-actions");
+        const btnLoadSavedProfile = document.getElementById("btn-load-saved-profile");
+        const btnPasteProfileMain = document.getElementById("btn-paste-profile-main");
+        const activeProfilePanelEl = document.getElementById("active-profile-panel");
+        const activeProfileSummaryEl = document.getElementById("active-profile-summary");
+        const btnClearActiveProfile = document.getElementById("btn-clear-active-profile");
+        const sweetSpotModeSelect = document.getElementById("sweet-spot-mode");
+        const btnSortByMatch = document.getElementById("btn-sort-by-match");
+        const PROFILE_STORAGE_KEY = "wc_latest_reader_profile";
+        const TELEMETRY_STORAGE_KEY = "wc_reader_telemetry_v1";
+        let activeReaderProfile = null;
+        let sweetSpotMode = "sweet";
+
+        const SWEET_COCA_BANDS = [
+            { id: "1-300",       min: 1,     max: 300 },
+            { id: "301-1000",    min: 301,   max: 1000 },
+            { id: "1001-2500",   min: 1001,  max: 2500 },
+            { id: "2501-5000",   min: 2501,  max: 5000 },
+            { id: "5001-9000",   min: 5001,  max: 9000 },
+            { id: "9001-15000",  min: 9001,  max: 15000 },
+            { id: "15001-25000", min: 15001, max: 25000 },
+            { id: "25001-60022", min: 25001, max: 60022 }
+        ];
+
         const percentilePanels = document.querySelectorAll(".filter-panel:not(.vocab-filter-panel)"); // Should only be the P95/P98 ones
         // Actually I only want to disable the first two filter-panels in the second filters div.
         // Let's refine the selector.
@@ -2170,8 +2458,8 @@
                 }
             };
 
-            // Vocab
-            setPanelStatus(vocabPanel, vocabFilterInput.value.trim() !== "");
+            // Vocab / Reader Profile
+            setPanelStatus(vocabPanel, Boolean(activeReaderProfile) || vocabFilterInput.value.trim() !== "");
 
             // Name
             setPanelStatus(namePanel, nameFilterInput.value.trim() !== "");
@@ -2241,6 +2529,8 @@
                 p98Min: p98MinInput.value,
                 p98Max: p98MaxInput.value,
                 vocab: vocabFilterInput.value,
+                useActiveProfile: Boolean(activeReaderProfile),
+                sweetSpotMode,
                 selectedGenres: Array.from(selectedGenres),
                 excludedGenres: Array.from(excludedGenres),
                 sortKey,
@@ -2484,6 +2774,26 @@
                 td.appendChild(link);
             } else {
                 td.textContent = row.title;
+            }
+            if (activeReaderProfile && row.matchUnkPoint !== null && row.matchUnkPoint !== undefined) {
+                const badgeWrap = document.createElement("div");
+                const badge = document.createElement("span");
+                badge.className = "book-match-badge";
+                const tierSpan = document.createElement("span");
+                tierSpan.className = "book-match-tier";
+                if (row._matchTier) {
+                    tierSpan.textContent = row._matchTierTied ? `第 ${row._matchTier} 档（同档）` : `第 ${row._matchTier} 档`;
+                } else {
+                    tierSpan.textContent = "已评估";
+                }
+                const detailSpan = document.createElement("span");
+                const pt = (row.matchUnkPoint * 100).toFixed(1);
+                const lo = (row.matchUnkLow * 100).toFixed(1);
+                const hi = (row.matchUnkHigh * 100).toFixed(1);
+                detailSpan.textContent = `· 预计 ${pt} 生词/百词 [${lo}–${hi}]`;
+                badge.append(tierSpan, detailSpan);
+                badgeWrap.appendChild(badge);
+                td.appendChild(badgeWrap);
             }
             return td;
         };
@@ -2748,6 +3058,59 @@
             updateRangeLabels();
         };
 
+        const legacyWeightsCache = new Map();
+        const approximateLegacyBandWeights = (rawP95, rawP98) => {
+            const clampedP95 = Math.max(100, Math.min(60020, Math.round(Number(rawP95) || 6000)));
+            const clampedP98 = Math.max(clampedP95 + 1, Math.min(60022, Math.round(Number(rawP98) || clampedP95 * 1.4)));
+            const cacheKey = `${Math.round(clampedP95 / 25)}_${Math.round(clampedP98 / 50)}`;
+            const cached = legacyWeightsCache.get(cacheKey);
+            if (cached) return cached;
+
+            const oovPoint = 0.005;
+            const inListScale = 1 - oovPoint;
+            const addRegionMass = (out, regionLo, regionHi, targetShare) => {
+                if (regionLo > regionHi || targetShare <= 0) return;
+                const raw = new Float32Array(SWEET_COCA_BANDS.length);
+                let sum = 0;
+                for (let i = 0; i < SWEET_COCA_BANDS.length; i++) {
+                    const lo = Math.max(SWEET_COCA_BANDS[i].min, regionLo);
+                    const hi = Math.min(SWEET_COCA_BANDS[i].max, regionHi);
+                    if (lo > hi) continue;
+                    // Zipf-Mandelbrot 1/(r + 8)^1.18 integral: exact P95 & P98 quantiles + empirical ~60% top-300 share
+                    const w = (Math.pow(lo + 7.5, -0.18) - Math.pow(hi + 8.5, -0.18)) / 0.18;
+                    raw[i] = w;
+                    sum += w;
+                }
+                if (sum > 0) {
+                    const factor = (targetShare * inListScale) / sum;
+                    for (let i = 0; i < SWEET_COCA_BANDS.length; i++) out[i] += raw[i] * factor;
+                }
+            };
+
+            const weights = new Float32Array(SWEET_COCA_BANDS.length);
+            addRegionMass(weights, 1, clampedP95, 0.95);
+            addRegionMass(weights, clampedP95 + 1, clampedP98, 0.03);
+            addRegionMass(weights, clampedP98 + 1, 60022, 0.02);
+            legacyWeightsCache.set(cacheKey, weights);
+            return weights;
+        };
+
+        const inferGenreMidAcademicRatio = (genres) => {
+            if (!genres || genres.length === 0) return 0.14;
+            let acadScore = 0;
+            let litScore = 0;
+            for (let i = 0; i < genres.length; i++) {
+                const g = genres[i];
+                if (g === "科学" || g === "哲学" || g === "政治" || g === "心理学" || g === "商业" || g === "教育") acadScore += 2;
+                else if (g === "非虚构" || g === "历史" || g === "传记" || g === "散文" || g === "健康" || g === "自然") acadScore += 1;
+                if (g === "虚构" || g === "奇幻" || g === "都市奇幻" || g === "儿童" || g === "青少年" || g === "浪漫" || g === "悬疑" || g === "恐怖" || g === "冒险") litScore += 1.5;
+            }
+            if (acadScore >= 2 && acadScore > litScore) return 0.30;
+            if (acadScore > litScore) return 0.22;
+            if (litScore > acadScore) return 0.06;
+            return 0.14;
+        };
+
         const parseTsv = (text) => {
             const lines = text.trim().split(/\r?\n/);
             if (lines.length === 0) {
@@ -2764,6 +3127,9 @@
             const idxP98 = getIndex("coca_p98");
             const idxCategory = getIndex("category");
             const idxUrl = getIndex("url");
+            const idxOovOccurrences = getIndex("oov_occurrences");
+            const idxBandShares = getIndex("band_shares");
+            const idxAcademicShares = getIndex("academic_shares");
             if (idxTitle < 0 || idxAuthors < 0 || idxRatings < 0 || idxAverage < 0 || idxTotal < 0 || idxP95 < 0 || idxP98 < 0 || idxCategory < 0 || idxUrl < 0) {
                 return [];
             }
@@ -2771,21 +3137,64 @@
                 const parts = parseTsvLine(line);
 
                 const totalWords = toNumber(parts[idxTotal] ?? "");
-                let cocaP95 = toNumber(parts[idxP95] ?? "");
-                let cocaP98 = toNumber(parts[idxP98] ?? "");
+                const rawCocaP95 = toNumber(parts[idxP95] ?? "");
+                const rawCocaP98 = toNumber(parts[idxP98] ?? "");
 
-                if (totalWords === null || cocaP95 === null || cocaP98 === null) {
+                if (totalWords === null || rawCocaP95 === null || rawCocaP98 === null) {
                     return null;
                 }
 
-                // 四舍五入到最近的整百数
-                cocaP95 = Math.round(cocaP95 / 100) * 100;
-                cocaP98 = Math.round(cocaP98 / 100) * 100;
+                // 四舍五入到最近的整百数（用于表格展示与滑块）
+                const cocaP95 = Math.round(rawCocaP95 / 100) * 100;
+                const cocaP98 = Math.round(rawCocaP98 / 100) * 100;
 
                 const ratingsCount = Number(parts[idxRatings] ?? 0);
                 const averageRatingValue = Number(parts[idxAverage] ?? "");
                 const averageRating = Number.isFinite(averageRatingValue) ? averageRatingValue : null;
                 const categoryRaw = parts[idxCategory] ?? "";
+                const genres = parseGenres(categoryRaw);
+
+                let bandWeights = null;
+                let academicWeights = null;
+                let oovPoint = 0.005;
+                let oovLow = 0.0;
+                let oovHigh = 0.010;
+                let hasExactProfile = false;
+
+                if (idxBandShares >= 0 && parts[idxBandShares]) {
+                    const nums = parts[idxBandShares].split(",").map(Number);
+                    if (nums.length === SWEET_COCA_BANDS.length && nums.every(Number.isFinite)) {
+                        bandWeights = Float32Array.from(nums);
+                        hasExactProfile = true;
+                    }
+                }
+                if (!bandWeights) {
+                    bandWeights = approximateLegacyBandWeights(rawCocaP95, rawCocaP98);
+                }
+
+                if (idxAcademicShares >= 0 && parts[idxAcademicShares]) {
+                    const acadNums = parts[idxAcademicShares].split(",").map(Number);
+                    if (acadNums.length === SWEET_COCA_BANDS.length && acadNums.every(Number.isFinite)) {
+                        academicWeights = Float32Array.from(acadNums);
+                    }
+                }
+                if (!academicWeights) {
+                    const midRatio = inferGenreMidAcademicRatio(genres);
+                    academicWeights = new Float32Array(SWEET_COCA_BANDS.length);
+                    for (let b = 2; b <= 5; b++) {
+                        academicWeights[b] = bandWeights[b] * midRatio;
+                    }
+                }
+
+                if (idxOovOccurrences >= 0 && parts[idxOovOccurrences] !== undefined && parts[idxOovOccurrences] !== "" && totalWords > 0) {
+                    const oovOcc = Number(parts[idxOovOccurrences]);
+                    if (Number.isFinite(oovOcc) && oovOcc >= 0) {
+                        oovPoint = clamp(oovOcc / totalWords, 0, 0.15);
+                        oovLow = oovPoint;
+                        oovHigh = oovPoint;
+                    }
+                }
+
                 return {
                     title: (parts[idxTitle] ?? "").trim(),
                     authors: (parts[idxAuthors] ?? "").trim(),
@@ -2795,10 +3204,201 @@
                     totalWords,
                     cocaP95,
                     cocaP98,
-                    genres: parseGenres(categoryRaw),
+                    rawCocaP95,
+                    rawCocaP98,
+                    genres,
                     url: (parts[idxUrl] ?? "").trim(),
+                    _bandWeights: bandWeights,
+                    _academicWeights: academicWeights,
+                    _oovPoint: oovPoint,
+                    _oovLow: oovLow,
+                    _oovHigh: oovHigh,
+                    _hasExactProfile: hasExactProfile,
+                    matchUnkPoint: null,
+                    matchUnkLow: null,
+                    matchUnkHigh: null,
+                    _matchTier: null,
+                    _matchTierTied: false
                 };
             }).filter(item => item !== null);
+        };
+
+        const adjustRegProb = (pBase, delta) => {
+            const scale = 4 * pBase * (1 - pBase);
+            return clamp(pBase + delta * scale, 0, 1);
+        };
+
+        const evaluateAllRowsForProfile = (profile) => {
+            if (!profile || !Array.isArray(profile.bands) || profile.bands.length !== SWEET_COCA_BANDS.length) {
+                for (let i = 0; i < allRows.length; i++) {
+                    allRows[i].matchUnkPoint = null;
+                    allRows[i].matchUnkLow = null;
+                    allRows[i].matchUnkHigh = null;
+                    allRows[i]._matchTier = null;
+                    allRows[i]._matchTierTied = false;
+                }
+                return;
+            }
+            const reg = profile.registerProfile || { deltaAcademic: 0, deltaGeneral: 0 };
+            const dAcad = Number(reg.deltaAcademic) || 0;
+            const dGen = Number(reg.deltaGeneral) || 0;
+            const pPointArr = new Float32Array(SWEET_COCA_BANDS.length);
+            const pStrictArr = new Float32Array(SWEET_COCA_BANDS.length);
+            const pLenientArr = new Float32Array(SWEET_COCA_BANDS.length);
+            for (let b = 0; b < SWEET_COCA_BANDS.length; b++) {
+                const band = profile.bands[b];
+                pStrictArr[b] = clamp(Number(band.pStrict) || 0, 0, 1);
+                pLenientArr[b] = clamp(Number(band.pLenient) ?? pStrictArr[b], pStrictArr[b], 1);
+                const rawPt = band.pPoint !== undefined ? Number(band.pPoint) : (band.pMid !== undefined ? Number(band.pMid) : 0.5 * (pStrictArr[b] + pLenientArr[b]));
+                pPointArr[b] = clamp(rawPt, pStrictArr[b], pLenientArr[b]);
+            }
+
+            for (let i = 0; i < allRows.length; i++) {
+                const row = allRows[i];
+                const bw = row._bandWeights;
+                const aw = row._academicWeights;
+                let unkPoint = row._oovPoint;
+                let unkHigh = row._oovHigh;
+                let unkLow = row._oovLow;
+                for (let b = 0; b < SWEET_COCA_BANDS.length; b++) {
+                    const w = bw[b];
+                    if (w <= 0) continue;
+                    if (b >= 2 && b <= 5 && (dAcad !== 0 || dGen !== 0)) {
+                        const wAcad = clamp(aw[b], 0, w);
+                        const wGen = Math.max(0, w - wAcad);
+                        const pPtAcad = adjustRegProb(pPointArr[b], dAcad);
+                        const pPtGen = adjustRegProb(pPointArr[b], dGen);
+                        unkPoint += wAcad * (1 - pPtAcad) + wGen * (1 - pPtGen);
+
+                        const pStAcad = Math.min(pPtAcad, adjustRegProb(pStrictArr[b], dAcad));
+                        const pStGen = Math.min(pPtGen, adjustRegProb(pStrictArr[b], dGen));
+                        unkHigh += wAcad * (1 - pStAcad) + wGen * (1 - pStGen);
+
+                        const pLnAcad = Math.max(pPtAcad, adjustRegProb(pLenientArr[b], dAcad));
+                        const pLnGen = Math.max(pPtGen, adjustRegProb(pLenientArr[b], dGen));
+                        unkLow += wAcad * (1 - pLnAcad) + wGen * (1 - pLnGen);
+                    } else {
+                        unkPoint += w * (1 - pPointArr[b]);
+                        unkHigh += w * (1 - pStrictArr[b]);
+                        unkLow += w * (1 - pLenientArr[b]);
+                    }
+                }
+                row.matchUnkPoint = clamp(unkPoint, 0, 1);
+                row.matchUnkLow = clamp(unkLow, 0, row.matchUnkPoint);
+                row.matchUnkHigh = clamp(unkHigh, row.matchUnkPoint, 1);
+            }
+        };
+
+        const assignTiersToFilteredRows = (rows, profile) => {
+            if (!profile || !rows || rows.length === 0) return;
+            const ordered = rows.slice().sort((a, b) => a.matchUnkPoint - b.matchUnkPoint);
+            const bandVar = new Float32Array(SWEET_COCA_BANDS.length);
+            for (let b = 0; b < SWEET_COCA_BANDS.length; b++) {
+                const pb = profile.bands[b];
+                if (pb && pb.variance !== undefined) {
+                    bandVar[b] = Math.max(0, Number(pb.variance) || 0);
+                } else {
+                    const se = Number(pb?.se) || 0.02;
+                    bandVar[b] = se * se;
+                }
+            }
+            let currentTier = 1;
+            let anchor = ordered[0];
+            anchor._matchTier = 1;
+            anchor._matchTierTied = false;
+
+            for (let i = 1; i < ordered.length; i++) {
+                const cur = ordered[i];
+                let varDiff = 0;
+                const aw = anchor._bandWeights;
+                const cw = cur._bandWeights;
+                for (let b = 0; b < SWEET_COCA_BANDS.length; b++) {
+                    const dw = cw[b] - aw[b];
+                    varDiff += dw * dw * bandVar[b];
+                }
+                const seDiff = Math.sqrt(varDiff);
+                const diffStrict = cur.matchUnkHigh - anchor.matchUnkHigh;
+                const diffLenient = cur.matchUnkLow - anchor.matchUnkLow;
+                const diffPoint = cur.matchUnkPoint - anchor.matchUnkPoint;
+                const orderMayFlip = (diffStrict <= 0.0015) || (diffLenient <= 0.0015) || (diffPoint < Math.max(0.0025, 1.28 * seDiff));
+                if (orderMayFlip) {
+                    cur._matchTier = currentTier;
+                    cur._matchTierTied = true;
+                    anchor._matchTierTied = true;
+                } else {
+                    currentTier += 1;
+                    cur._matchTier = currentTier;
+                    cur._matchTierTied = false;
+                    anchor = cur;
+                }
+            }
+        };
+
+        const syncProfileUiControls = () => {
+            let hasStoredProfile = false;
+            try {
+                hasStoredProfile = Boolean(localStorage.getItem(PROFILE_STORAGE_KEY));
+            } catch (_) {}
+
+            if (activeReaderProfile) {
+                activeProfilePanelEl.style.display = "block";
+                profileQuickActionsEl.style.display = "none";
+                const c25 = activeReaderProfile.core25kEstimate || { point: 0, low: 0, high: 0 };
+                const regLabel = activeReaderProfile.registerProfile?.label || "均衡";
+                const calBadge = activeReaderProfile.readerCalibration ? " · 已融合阅读实测" : "";
+                activeProfileSummaryEl.textContent = `已启用个人词频画像：前 25k 约 ${Math.round(c25.point).toLocaleString()} 词 [${Math.round(c25.low).toLocaleString()}–${Math.round(c25.high).toLocaleString()}] · ${regLabel}${calBadge}`;
+                vocabFilterInput.placeholder = "当前已由个人词频画像接管选书（直接输入数字可切回 P95 粗筛）";
+            } else {
+                activeProfilePanelEl.style.display = "none";
+                profileQuickActionsEl.style.display = "flex";
+                btnLoadSavedProfile.style.display = hasStoredProfile ? "inline-block" : "none";
+                vocabFilterInput.placeholder = "上方测试后自动启用分频段甜区匹配；也可手动输入数字按 P95 粗筛";
+            }
+        };
+
+        window.EnglishSweetSpotProfileBridge = {
+            applyReaderProfile(profile, options = {}) {
+                if (!profile || !Array.isArray(profile.bands) || profile.bands.length !== SWEET_COCA_BANDS.length) {
+                    return false;
+                }
+                activeReaderProfile = profile;
+                try {
+                    localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profile));
+                } catch (_) {}
+                vocabFilterInput.value = "";
+                if (options.mode) {
+                    sweetSpotMode = options.mode;
+                    sweetSpotModeSelect.value = sweetSpotMode;
+                }
+                if (options.autoSortByMatch) {
+                    sortKey = "matchUnkPoint";
+                    sortDir = "asc";
+                }
+                if (allRows.length > 0) {
+                    evaluateAllRowsForProfile(activeReaderProfile);
+                    syncProfileUiControls();
+                    applyFilters();
+                } else {
+                    syncProfileUiControls();
+                }
+                return true;
+            },
+            clearReaderProfile() {
+                activeReaderProfile = null;
+                if (sortKey === "matchUnkPoint") {
+                    sortKey = "averageRating";
+                    sortDir = "desc";
+                }
+                evaluateAllRowsForProfile(null);
+                syncProfileUiControls();
+                applyFilters();
+            },
+            getActiveProfile() {
+                return activeReaderProfile;
+            },
+            refreshSavedButton() {
+                syncProfileUiControls();
+            }
         };
 
         const renderTable = () => {
@@ -2872,12 +3472,29 @@
             ratingClearBtn.style.display = ratingMinStr !== "" ? "block" : "none";
             ratingsCountClearBtn.style.display = ratingsCountMinStr !== "" ? "block" : "none";
 
-            // Vocab filter logic
+            // Vocab / Reader Profile filter logic
             const vocabValue = vocabFilterInput.value.trim();
-            const isVocabActive = vocabValue !== "" && /^\d+$/.test(vocabValue);
+            if (vocabValue !== "" && /^\d+$/.test(vocabValue) && activeReaderProfile) {
+                // 用户主动输入了纯数字：切回传统 P95 数值粗筛模式
+                activeReaderProfile = null;
+                if (sortKey === "matchUnkPoint") {
+                    sortKey = "averageRating";
+                    sortDir = "desc";
+                }
+                evaluateAllRowsForProfile(null);
+            }
+            syncProfileUiControls();
+
+            const isProfileActive = Boolean(activeReaderProfile);
+            const isVocabActive = !isProfileActive && vocabValue !== "" && /^\d+$/.test(vocabValue);
             let targetP95 = 0;
 
-            if (isVocabActive) {
+            if (isProfileActive) {
+                p95Panel.classList.add("disabled");
+                p98Panel.classList.add("disabled");
+                vocabClearBtn.style.display = "none";
+                vocabErrorEl.style.display = "none";
+            } else if (isVocabActive) {
                 const n = parseInt(vocabValue, 10);
                 targetP95 = Math.max(0, n - 1500);
                 p95Panel.classList.add("disabled");
@@ -2895,10 +3512,10 @@
                 }
             }
 
-            const p95Min = isVocabActive ? 0 : Number(p95MinInput.value);
-            const p95Max = isVocabActive ? targetP95 : Number(p95MaxInput.value);
-            const p98Min = isVocabActive ? 0 : Number(p98MinInput.value);
-            const p98Max = isVocabActive ? 0 : Number(p98MaxInput.value);
+            const p95Min = (isProfileActive || isVocabActive) ? 0 : Number(p95MinInput.value);
+            const p95Max = isVocabActive ? targetP95 : (isProfileActive ? 0 : Number(p95MaxInput.value));
+            const p98Min = (isProfileActive || isVocabActive) ? 0 : Number(p98MinInput.value);
+            const p98Max = (isProfileActive || isVocabActive) ? 0 : Number(p98MaxInput.value);
 
             filteredRows = allRows.filter((row) => {
                 if (nameKeyword && !row.title.toLowerCase().includes(nameKeyword)) return false;
@@ -2906,8 +3523,14 @@
                 if (ratingMin > 0 && (row.averageRating === null || row.averageRating < ratingMin)) return false;
                 if (ratingsCountMin > 0 && row.ratingsCount < ratingsCountMin) return false;
 
-                if (isVocabActive) {
-                    // 当词汇量筛选激活时，仅使用计算出的 P95 限制
+                if (isProfileActive) {
+                    const u = row.matchUnkPoint;
+                    if (u === null || u === undefined) return false;
+                    if (sweetSpotMode === "sweet" && u > 0.05) return false;
+                    if (sweetSpotMode === "fluent" && u > 0.025) return false;
+                    if (sweetSpotMode === "challenge" && (u <= 0.025 || u > 0.08)) return false;
+                } else if (isVocabActive) {
+                    // 当手动词汇量筛选激活时，仅使用计算出的 P95 限制
                     if (row.cocaP95 > targetP95) return false;
                 } else {
                     if (p95Min > 0 && row.cocaP95 < p95Min) return false;
@@ -2919,6 +3542,10 @@
                 if (!matchesGenreFilter(row)) return false;
                 return true;
             });
+
+            if (isProfileActive) {
+                assignTiersToFilteredRows(filteredRows, activeReaderProfile);
+            }
             updateFilterStatus();
             sortRows();
             updateSortUI();
@@ -2936,11 +3563,20 @@
             const dir = sortDir;
             const multiplier = dir === "desc" ? -1 : 1;
             filteredRows.sort((a, b) => {
+                if (key === "matchUnkPoint" && activeReaderProfile) {
+                    const tierA = a._matchTier ?? 999999;
+                    const tierB = b._matchTier ?? 999999;
+                    if (tierA !== tierB) return (tierA - tierB) * multiplier;
+                    const rA = a.averageRating ?? 0;
+                    const rB = b.averageRating ?? 0;
+                    if (rB !== rA) return rB - rA; // 同档内优先展示高分好书
+                    return (a.matchUnkPoint - b.matchUnkPoint) * multiplier;
+                }
                 const valA = a[key];
                 const valB = b[key];
                 if (valA === valB) return 0;
-                if (valA === null) return 1;
-                if (valB === null) return -1;
+                if (valA === null || valA === undefined) return 1;
+                if (valB === null || valB === undefined) return -1;
                 if (typeof valA === "string") {
                     return valA.localeCompare(valB) * multiplier;
                 }
@@ -3034,7 +3670,10 @@
 
         const fetchData = async () => {
             try {
-                const response = await fetch(dataUrl);
+                let response = await fetch(dataUrl);
+                if (!response.ok && dataUrl === "stats_dir_full_joined_deduped.tsv") {
+                    response = await fetch("./stats_dir_full_joined.tsv");
+                }
                 if (!response.ok) {
                     throw new Error("Network response was not ok");
                 }
@@ -3049,6 +3688,22 @@
                     ratingMinInput.value = saved.ratingMin || "";
                     ratingsCountMinInput.value = saved.ratingsCountMin !== undefined ? saved.ratingsCountMin : "30";
                     vocabFilterInput.value = saved.vocab || "";
+                    if (saved.sweetSpotMode) {
+                        sweetSpotMode = saved.sweetSpotMode;
+                        sweetSpotModeSelect.value = sweetSpotMode;
+                    }
+                    if (saved.useActiveProfile) {
+                        try {
+                            const rawProf = localStorage.getItem(PROFILE_STORAGE_KEY);
+                            if (rawProf) {
+                                const parsedProf = JSON.parse(rawProf);
+                                if (parsedProf && Array.isArray(parsedProf.bands) && parsedProf.bands.length === SWEET_COCA_BANDS.length) {
+                                    activeReaderProfile = parsedProf;
+                                    evaluateAllRowsForProfile(activeReaderProfile);
+                                }
+                            }
+                        } catch (_) {}
+                    }
                     sortKey = saved.sortKey || sortKey;
                     sortDir = saved.sortDir || sortDir;
                     currentPage = saved.currentPage || 1;
@@ -3056,6 +3711,7 @@
                     ratingsCountMinInput.value = "30";
                 }
 
+                syncProfileUiControls();
                 initRanges();
                 initGenres();
                 statusEl.style.display = "none";
@@ -3195,8 +3851,54 @@
             }
         });
 
+        btnLoadSavedProfile.addEventListener("click", () => {
+            try {
+                const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                window.EnglishSweetSpotProfileBridge.applyReaderProfile(parsed, { autoSortByMatch: true });
+                updateSortUI();
+            } catch (err) {
+                alert("读取本地已存画像失败：" + err.message);
+            }
+        });
+
+        btnPasteProfileMain.addEventListener("click", () => {
+            const raw = window.prompt("请粘贴从阅读器（epub-reader.html）或词汇测试导出的读者词频画像 JSON：");
+            if (!raw || !raw.trim()) return;
+            try {
+                const parsed = JSON.parse(raw.trim());
+                if (!window.EnglishSweetSpotProfileBridge.applyReaderProfile(parsed, { autoSortByMatch: true })) {
+                    throw new Error("未识别为有效的 8 频段读者画像 JSON");
+                }
+                updateSortUI();
+            } catch (err) {
+                alert("导入失败：" + err.message);
+            }
+        });
+
+        btnClearActiveProfile.addEventListener("click", () => {
+            window.EnglishSweetSpotProfileBridge.clearReaderProfile();
+            updateSortUI();
+        });
+
+        sweetSpotModeSelect.addEventListener("change", () => {
+            sweetSpotMode = sweetSpotModeSelect.value;
+            applyFilters();
+        });
+
+        btnSortByMatch.addEventListener("click", () => {
+            if (!activeReaderProfile) return;
+            sortKey = "matchUnkPoint";
+            sortDir = "asc";
+            updateSortUI();
+            sortRows();
+            currentPage = 1;
+            renderTable();
+        });
+
         resetAllBtn.addEventListener("click", () => {
-            // 1. 清空所有文本和数字输入
+            // 1. 清空所有文本和数字输入及激活画像
             nameFilterInput.value = "";
             authorFilterInput.value = "";
             ratingMinInput.value = "";
@@ -3206,6 +3908,10 @@
             p98MinInput.value = "";
             p98MaxInput.value = "";
             vocabFilterInput.value = "";
+            activeReaderProfile = null;
+            sweetSpotMode = "sweet";
+            sweetSpotModeSelect.value = "sweet";
+            evaluateAllRowsForProfile(null);
 
             // 2. 重置类型选择
             setAllGenresChecked(false);
@@ -3226,17 +3932,22 @@
             sortDir = "desc";
             currentPage = 1;
 
-            // 5. 清除本地存储
+            // 5. 清除本地存储过滤状态
             localStorage.removeItem(STORAGE_KEY);
 
             // 6. 重新应用过滤并更新 UI
+            syncProfileUiControls();
             applyFilters();
             updateSortUI();
         });
 
         document.addEventListener("keydown", (e) => {
             const activeEl = document.activeElement;
-            if (activeEl && (activeEl.tagName === "INPUT" || activeEl.tagName === "TEXTAREA")) {
+            if (activeEl && (activeEl.tagName === "INPUT" || activeEl.tagName === "TEXTAREA" || activeEl.tagName === "SELECT")) {
+                return;
+            }
+            const embedEl = document.getElementById("vocab-test-embed");
+            if (embedEl && embedEl.style.display !== "none" && embedEl.style.display !== "") {
                 return;
             }
             if (e.key === "ArrowLeft") {
@@ -3258,77 +3969,220 @@
 
     <script>
         (function() {
-            class EmbeddedVocabularyTest {
+            const COCA_BANDS = [
+                { id: '1-300',       label: '1–300',         min: 1,     max: 300,   stage1: 8, importance: 0.52 },
+                { id: '301-1000',    label: '301–1,000',     min: 301,   max: 1000,  stage1: 5, importance: 0.19 },
+                { id: '1001-2500',   label: '1,001–2,500',   min: 1001,  max: 2500,  stage1: 4, importance: 0.11 },
+                { id: '2501-5000',   label: '2,501–5,000',   min: 2501,  max: 5000,  stage1: 4, importance: 0.075 },
+                { id: '5001-9000',   label: '5,001–9,000',   min: 5001,  max: 9000,  stage1: 3, importance: 0.045 },
+                { id: '9001-15000',  label: '9,001–15,000',  min: 9001,  max: 15000, stage1: 3, importance: 0.030 },
+                { id: '15001-25000', label: '15,001–25,000', min: 15001, max: 25000, stage1: 2, importance: 0.018 },
+                { id: '25001-60022', label: '25,001–60,022', min: 25001, max: 60022, stage1: 1, importance: 0.012 }
+            ];
+            const STAGE1_TOTAL = COCA_BANDS.reduce((s, b) => s + b.stage1, 0); // 30
+            const STAGE2_TOTAL = 34; // 64 total self-report items
+            const TOTAL_BUDGET = STAGE1_TOTAL + STAGE2_TOTAL;
+            const SPOT_CHECK_MAX = 6;
+            const SPOT_BAND_SENSITIVITY = [0.35, 0.60, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0];
+
+            const ACADEMIC_WORDS_RAW = 'abandon abandoned abandonment abstract academic academically academy access accessible accessory accommodate accompany accompanying accumulate accumulated accurate achieve acknowledge acknowledged acknowledgment acquire adapt adaptation adapter adaptive adequate adjacent adjust adjustable adjustment advocate aggregate aid albeit allocate alter alteration altered alternative ambiguous amend amendment analogy analytical analyze annual anomaly anthology anthropological anthropologist anthropology anticipate anticipated apology apparatus apparent appreciate appreciative appropriate approximate arbitrary archaeological archaeology aristocracy aristocratic aspect assemble assembled assess assessment assign assigned assignment assist assistance assisted assume assurance assure assured attach attachment attain attainment attitude attributable attribute autonomy aware behalf bias bilateral biological biology biotechnology bond brief briefing bulk bureaucracy bureaucratic capable capacity capitalism capitalist catalyst category causality cease census channel chapter chart charter chemical chronological chronology circumstance cite civil civility clarify classic classical clause coalition code cognitive coherent coincide coincidence collapse colleague colonial colonialism commence comment commentary commission commissioner commit commitment commodity communicate communicator communism comparative compatible compensate compensatory competence compilation compile complement complementary complex complexity compliance component compound comprehensive comprise computation computational compute computing conceivable conceive concentrate concentrated concept conceptual conceptualize conclude concurrent conduct conductor confer confine confirm confirmation conflict conflicting conform conformity consensus consent considerable consist constant constituent constitute constitutional constrain constraint construct constructive consult consultation consulting consume consumer contact contemporary context continuum contract contracting contractor contradict contradictory contrary contrast contrasting contribute contributing contributor controversy convene convention conversation converse convert converted convertible convince convinced convincing cooperate cooperative coordinate coordinated coordinator core corporate correlation correspond correspondence corresponding cosmology cosmopolitan credibility credit creditor criteria critique crucial currency curriculum cycle debate decline declining deduce deduction define defined defining definite definition definitive democracy demographic demonstrate demonstrator denote deny depress depressed depressing depressive deregulation derive detect detective detector determinant deviate device devote devoted dialectic dichotomy differentiate dimension diminish diminished diminishing discourse discrete discriminate discriminatory disparity displace displaced display disposable disposal dispose disposition dissertation distinct distinctive distort distorted distribute distributor diverse diversity doctrinal doctrine document documentary documentation dogma domain domestic domestically dominate draft drama duration dynamic ecological ecology economics economist ecosystem edit efficacy egalitarian element elemental elementary eliminate elite emerge emergence emerging emphasis empirical enable encompass encounter enforce enhance enhanced enormous ensure enterprise entity epistemological equate equator equilibrium equip equipment equitable equivalent erode erratic error estate ethic ethical ethically ethnic ethnically ethnicity evaluate eventual evident evolutionary evolve evolving exceed exclude exhibit exhibitor expand expanded expanding expenditure explicit exploit exploitation export exporter expose exposed exposition external extract extrapolate facilitate facilitator fascism feature federation fee feminist file finance financing finite fiscal flexible fluctuate format formative formula formulation forthcoming found foundation founder founding fragmentation framework function functional functioning fundamental fundamentalism fundamentalist furthermore futuristic gender generate generating generation generational generator geological geology geometric geopolitical globalization globe governance grade grant guarantee guaranteed guideline hegemony hence hierarchy highlight homogeneous humanities hypothesis hypothetical identical ideological ideology ignorant illustrate illustrator immigrate imperialism implement implementation implicate implicit imply impose imposing imposition incentive incidence inclination incline inclined income incoming incorporate incremental index indicator indigenous induce induction industrialization inequality inevitable infer inference inflation infrastructure inherent inhibit inhibitor initial initiate initiative injure injured input insert insight inspect inspector instance institute institutionalize instruct instructive instructor instrumental integral integrate integrated integrative integrity intelligence intense intensity intensive interact interactive interdisciplinary intermediary intermediate internal internalize interpret interpretation interpreter interpretive interval intervene intervening intervention intrinsic intrinsically invest investigate investigative investigator investing investment investor invoke isolate isolated item journal journalism journalist jurisdiction justify label labeled labor laborer layer layered lecture lecturer legislate legislative legislator legitimacy legitimate levy liberal liberalism license licensed licensing likewise linguistic link literacy locate logic logical logically magistrate mandate mandatory manipulate manipulative manual margin marginal marginalize marginally mature maturity maximize mechanism mediate mediator medium mental mentality metaphor metaphorical methodological methodology migrate migratory minimal minimize minimum ministry minor minority mobilization mobilize mode modernization modify monetary monitor monitoring monopoly morality motivation motive multilateral mutual mythology nationalism negate negative neurological neutral neutrality neutralize nevertheless nonetheless norm normal normalize normative notion notwithstanding nuclear objective objectivity obtain obvious occupy odd offset ongoing option optional orient oriental orientation orthodoxy outcome output overall overlap overseas panel panelist paradigm paradoxical paragraph parallel parameter participate participating participatory partner passive pathological pathology pedagogy perceive perceived periphery persist persistence perspective phase phenomenon philosophical philosophy physiological physiology pluralism plus polarization populace portion pose positive postcolonial potential practitioner pragmatic pragmatism precede precedence precedent preceding precise predicament predict predictable predicted predictive predictor predominant preliminary presume presuppose previous primary prime principal principle prior priority privatization proceed professional professionalism prohibit proliferation promote promoter propaganda proportion proportional proposition prospect prospective protocol psychological psychology publication publish published publisher publishing purchase purchaser purchasing pursue qualitative quantitative quote radical random ratio rational rationality rationalize react reactive reactor reciprocity recover redistribution referendum refinance refine refined regime register registered regression regulate regulated regulator regulatory reinforce reject relativism relax relaxation relaxed relaxing release relevant reluctance rely repertoire republic reside residence resolve restoration restore restored restoring restrain restrict restricted restrictive retain revenue reversal reverse revise revised revolution revolutionary revolutionize rhetoric rhetorical rigid rigor rigorous route sanction scenario schedule scheduled scheduling scheme scope sector secure select selected selective sequence sequencing shift shifting simulate simulated simulator so-called sociological sociology sole somewhat sovereignty specify speculative sphere stable statistic statistical statistically status straightforward stress stressor subjectivity submit subordinate subsequent subsidy substantiate substitute successor sufficient sum summary supplement supplemental survey surveyor survival survive surviving survivor suspend suspended sustain sustainable sustained symbol symbolic symbolism symbolize synthesis systemic tape target targeted task taxonomy technical technique technological temporal temporary tense tenure terminate terminology text theme theological theology theoretical thereby thesis topic topical totalitarian trace tradition traditionally trajectory transfer transform transformation transit transmit transnational transport transportation treatise trend trigger ultimate undergo underlie undertake undertaking uniform uniformed uniformity unify unifying unique utilization utilize valid validation validity variable variance vary vehicle version via violate virtual visible vision visionary visual visualize volume voluntary welfare whereas whereby widespread';
+            const ACADEMIC_WORD_SET = new Set(ACADEMIC_WORDS_RAW.split(' '));
+
+            const OFFLINE_SPOT_GLOSSARY = {
+                abide: '停留、遵守', able: '能干的、能够的', accept: '接受、承认', accumulator: '积聚者、蓄能器',
+                acquaintance: '认识、相识者', adjust: '调整、适应', advise: '劝告、通知', affair: '事件、事务',
+                aftershock: '余震', agency: '代理机构', agree: '同意、赞成', agreeable: '令人愉快的',
+                anode: '阳极、正极', applicable: '合适的、适用的', apposite: '贴切的、恰当的', asexual: '无性的',
+                asset: '资产、优势', astonished: '吃惊的', atmosphere: '大气、氛围', audibility: '清晰度、可闻度',
+                autocracy: '独裁统治', badly: '严重地、恶劣地', barrage: '弹幕、密集火力', basal: '基础的、基本的',
+                battering: '猛击、撞击', battle: '战役、战斗', believe: '相信、认为', below: '在下面',
+                biologically: '生物学上', biopic: '传记片', blank: '空白、茫然的', blooming: '盛开的',
+                blue: '蓝色、忧郁的', breakage: '破损、裂口', breakfast: '早餐', breathing: '呼吸',
+                cable: '电缆、缆绳', calculation: '计算、权衡', call: '呼叫、拜访', castle: '城堡',
+                casualness: '随意、漫不经心', caustically: '尖刻地、讥讽地', caution: '小心、警告', center: '中心',
+                century: '世纪、百年', champagne: '香槟酒', charge: '指控、收费', chickweed: '繁缕草',
+                client: '客户、委托人', cockroach: '蟑螂', coercion: '强迫、威压', communique: '公报',
+                company: '公司、陪伴', compassionate: '富有同情心的', congregate: '集合、聚集', consistently: '一贯地、始终',
+                contaminated: '受污染的', cortical: '皮层的', costless: '无成本的', crash: '猛撞、坠毁',
+                creditor: '债权人', crone: '干瘪老妇', cufflink: '袖扣', dampen: '弄湿、抑制',
+                deal: '交易、处理', decade: '十年', decently: '得体地、像样地', definitive: '权威的、最终的',
+                demarcate: '划界、区分', democrat: '民主主义者', describe: '描述、形容', difference: '差异、分歧',
+                dimension: '维度、尺寸', directorate: '董事会、管理局', discursively: '散漫地、推论地', disseminate: '散布、传播',
+                dissertation: '学位论文', distinguish: '区分、辨别', dust: '灰尘、粉末', easygoing: '随和的',
+                erode: '侵蚀、削弱', exactly: '确切地、恰好', expect: '预期、盼望', exploit: '开发、利用',
+                exploration: '探索、勘探', exploratory: '探索性的', facsimile: '摹本、传真', family: '家庭、家族',
+                fawn: '小鹿、奉承', final: '最终的、决赛', find: '发现、找到', finely: '精细地、优雅地',
+                finger: '手指', fleet: '舰队、车队', flit: '掠过、轻快飞过', floating: '漂浮的、流动的',
+                floor: '地板、楼层', formation: '形成、编队', former: '从前的、前者', frustrate: '挫败、使懊恼',
+                frustrated: '沮丧的、受挫的', gangrene: '坏疽', general: '普遍的、将军', girl: '女孩',
+                glass: '玻璃、水杯', government: '政府', group: '群体、团队', guess: '猜测',
+                guide: '向导、指南', halftime: '中场休息', happen: '发生、碰巧', harbor: '港口、庇护',
+                have: '拥有、进行', heaven: '天堂', help: '帮助', hesitant: '犹豫的、迟疑的',
+                highly: '高度地、非常', hilltop: '山顶', homicide: '凶杀、杀人', hoot: '鸣响、哄笑',
+                hypothesis: '假说、假设', importance: '重要性', inadequacy: '不足、不称职', inconvenience: '不便、麻烦',
+                indulgently: '宽容地、纵容地', industry: '工业、勤奋', infrequent: '罕见的、稀少的', instigate: '煽动、发起',
+                interceptor: '拦截机、截击者', interview: '面试、采访', intoxication: '陶醉、醉酒', invincible: '不可战胜的',
+                involve: '涉及、卷入', itinerary: '行程、路线', jurisdiction: '司法权、管辖权', keep: '保持、维持',
+                kinswoman: '女性亲属', knee: '膝盖', knitwear: '针织衫', large: '巨大的、广泛的',
+                lecture: '讲座、训诫', lifetime: '一生、终生', like: '相似的、喜欢', malaria: '疟疾',
+                many: '许多的', mercury: '水银、水星', methylene: '亚甲基', might: '力量、可能',
+                milieu: '社会环境、氛围', minimalism: '极简主义', mitigate: '缓解、减轻', mixed: '混合的',
+                mood: '情绪、气氛', mother: '母亲', move: '移动、搬迁', noisily: '喧闹地',
+                northeastern: '东北部的', occasionally: '偶尔、间或', office: '办公室、公职', ordnance: '军械、火炮',
+                otherwise: '否则、另外', outgrowth: '自然结果、副产物', panic: '恐慌、惊慌', paradigm: '范式、典范',
+                parliamentarian: '国会议员', patch: '补丁、小块土地', pendant: '吊坠、垂饰', perfection: '完美、极致',
+                performer: '表演者', peripheral: '外围的、次要的', perpetuation: '延续、永存', personify: '拟人化、化身',
+                pertain: '属于、关于', piety: '虔诚、孝敬', pipe: '管道、烟斗', planning: '规划、筹划',
+                plant: '植物、工厂', pleased: '高兴的、满意的', plenty: '充足、大量', polity: '政体、国家组织',
+                possible: '可能的', postcard: '明信片', price: '价格、代价', prison: '监狱',
+                problem: '问题、难题', proceed: '继续进行、着手', program: '程序、节目', publish: '出版、发表',
+                pupil: '小学生、瞳孔', pyre: '火葬柴堆', quantum: '量子、定量', readout: '读数、数据显示',
+                really: '真正地、确实', rear: '后部、抚养', recover: '恢复、找回', refined: '精致的、提炼的',
+                registry: '登记处、注册表', relapse: '旧病复发、倒退', relate: '关联、讲述', relentless: '不懈的、无情的',
+                reluctant: '不情愿的、勉强的', removal: '移除、免职', reserve: '储备、预订', restart: '重新开始',
+                reunion: '重聚、团聚', riboflavin: '核黄素', roam: '漫游、徜徉', root: '根源、树根',
+                rusty: '生锈的、荒疏的', secret: '秘密', sentinel: '哨兵、守卫', share: '分享、份额',
+                shortcoming: '缺点、短处', shiver: '颤抖、战栗', silica: '二氧化硅、硅石', skeletal: '骨骼的、骨瘦如柴的',
+                social: '社会的、社交的', sofa: '沙发', soothing: '抚慰的、舒缓的', specifically: '明确地、专门地',
+                spittle: '唾沫', split: '分裂、劈开', staff: '全体职员', state: '状态、国家',
+                step: '步骤、脚步', stolidly: '木然地、沉着地', story: '故事、报道', study: '研究、书房',
+                subsequent: '随后的、后来的', such: '这样的', sunflower: '向日葵', supper: '晚餐',
+                survey: '调查、勘测', suspenders: '背带、吊袜带', take: '拿取、采取', tangent: '切线、离题',
+                teak: '柚木', thermal: '热量的、保暖的', think: '思考、认为', thinking: '思维、见解',
+                threshold: '门槛、临界点', tightly: '紧紧地', timing: '时机、计时', tractable: '易处理的、温顺的',
+                transplantation: '移植、迁徙', tribute: '致敬、贡品', tricky: '棘手的、狡猾的', trigger: '触发、扳机',
+                trilobite: '三叶虫', ubiquitous: '无处不在的', unanimous: '全体一致的', under: '在下面、低于',
+                ungrateful: '忘恩负义的', vengeance: '复仇', verdict: '裁决、定论', very: '非常、正是',
+                viciousness: '恶毒、凶残', wander: '漫步、走神', want: '想要、缺乏', weather: '天气、经受住',
+                whirl: '旋转、眩晕', whisper: '低语、耳语', white: '白色的', will: '意志、遗嘱',
+                winner: '获胜者', witless: '愚蠢的', woman: '女性', wonderful: '精彩的、极好的',
+                work: '工作、作品', would: '将会、愿意', wrapping: '包装纸', writhe: '扭动、翻滚'
+            };
+
+            const DICT_CDN_URLS = [
+                'https://cdn.jsdelivr.net/gh/weirany/ecdict_json_import@master/words_bnc_only.json',
+                'https://raw.githubusercontent.com/weirany/ecdict_json_import/master/words_bnc_only.json'
+            ];
+
+            const clampVal = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+            const zipfWeight = (rank) => 1 / Math.pow(rank + 25, 1.02);
+
+            const medianOf = (arr) => {
+                if (!arr || arr.length === 0) return 0;
+                const sorted = [...arr].sort((a, b) => a - b);
+                const mid = Math.floor(sorted.length / 2);
+                return sorted.length % 2 === 1 ? sorted[mid] : 0.5 * (sorted[mid - 1] + sorted[mid]);
+            };
+
+            const applyWeakPava = (rawProbs, rawWeights, blendLambda = 0.85) => {
+                const blocks = [];
+                for (let i = 0; i < rawProbs.length; i++) {
+                    const w = Math.max(1e-6, rawWeights[i]);
+                    blocks.push({ start: i, end: i, weight: w, value: rawProbs[i] });
+                    while (blocks.length >= 2) {
+                        const prev = blocks[blocks.length - 2];
+                        const curr = blocks[blocks.length - 1];
+                        if (prev.value < curr.value - 1e-12) {
+                            const totalW = prev.weight + curr.weight;
+                            prev.end = curr.end;
+                            prev.value = (prev.value * prev.weight + curr.value * curr.weight) / totalW;
+                            prev.weight = totalW;
+                            blocks.pop();
+                        } else {
+                            break;
+                        }
+                    }
+                }
+                const iso = new Array(rawProbs.length).fill(0);
+                for (const blk of blocks) {
+                    for (let idx = blk.start; idx <= blk.end; idx++) iso[idx] = blk.value;
+                }
+                return rawProbs.map((raw, i) => clampVal(blendLambda * iso[i] + (1 - blendLambda) * raw, 0, 1));
+            };
+
+            const cleanSpotGloss = (rawText) => {
+                if (!rawText) return '';
+                const lines = String(rawText)
+                    .replace(/\\n/g, '\n')
+                    .split(/[\n;；]+/)
+                    .map(s => s.replace(/^\s*[a-zA-Z]{1,6}\.\s*/, '').replace(/\[.*?\]|\(.*?\)|（.*?）/g, '').trim())
+                    .filter(s => /[\u4e00-\u9fa5]/.test(s));
+                if (lines.length === 0) return '';
+                const joined = lines.slice(0, 2).join('；');
+                return joined.length > 22 ? joined.slice(0, 22) + '…' : joined;
+            };
+
+            class EmbeddedVocabularyMatcherTest {
                 constructor() {
-                    this.words = [];
-                    this.totalWords = 0;
-                    this.k = 800;
-                    this.binSize = 100;
-                    this.numBins = 0;
-                    this.logPosterior = [];
-                    this.testedWords = new Map();
-                    this.currentWordRank = 0;
+                    this.bandPools = COCA_BANDS.map(() => []);
+                    this.testedStrings = new Set();
+                    this.responses = [];
+                    this.spotResponses = [];
+                    this.currentQueue = [];
+                    this.currentQueueIdx = 0;
+                    this.stage = 1;
+                    this.itemShownAt = 0;
                     this.isComplete = false;
-                    this.initialBatchSize = 8;
-                    this.minBatchSize = 1;
-                    this.batchCount = 0;
-                    this.pendingResponses = [];
-                    this.currentBatch = [];
-                    this.currentBatchIndex = 0;
-                    this.minWords = 10;
-                    this.maxWords = 200;
-                    this.targetConfidenceWidth = 0.10;
-                    this.boundaryValidationDone = false;
-                    this.boundaryValidationInProgress = false;
-                    this.boundaryValidationResults = [];
-                    this.slip = 0.02;
-                    this.guess = 0.10;
-                    this.elements = {};
                     this.isInitialized = false;
+                    this.readerProfile = null;
+                    this.spotDict = new Map(Object.entries(OFFLINE_SPOT_GLOSSARY));
+                    this.elements = {};
                 }
 
                 async init() {
                     if (this.isInitialized) {
+                        this.refreshSavedBanner();
                         return;
                     }
                     this.cacheElements();
                     this.bindEvents();
+                    this.loadSpotDictionaryNonBlocking();
                     try {
                         await this.loadWordList();
                         this.startTest();
                         this.isInitialized = true;
                     } catch (error) {
-                        console.error('Failed to initialize:', error);
+                        console.error('Failed to initialize embedded vocab matcher:', error);
                         this.showError();
                     }
                 }
 
                 cacheElements() {
                     this.elements = {
+                        embedContainer: document.getElementById('vocab-test-embed'),
+                        closeBtn: document.getElementById('vt-close-btn'),
                         loading: document.getElementById('vt-loading'),
                         error: document.getElementById('vt-error'),
                         testContainer: document.getElementById('vt-testContainer'),
                         resultsContainer: document.getElementById('vt-resultsContainer'),
+                        savedBanner: document.getElementById('vt-savedBanner'),
+                        savedBannerText: document.getElementById('vt-savedBannerText'),
+                        btnUseSaved: document.getElementById('vt-btnUseSaved'),
                         wordsTestedCount: document.getElementById('vt-wordsTestedCount'),
-                        currentEstimate: document.getElementById('vt-currentEstimate'),
-                        estimateRange: document.getElementById('vt-estimateRange'),
-                        confidencePercent: document.getElementById('vt-confidencePercent'),
-                        confidenceBar: document.getElementById('vt-confidenceBar'),
-                        confidenceMarker: document.getElementById('vt-confidenceMarker'),
+                        stageLabel: document.getElementById('vt-stageLabel'),
+                        progressBarFill: document.getElementById('vt-progressBarFill'),
                         currentWord: document.getElementById('vt-currentWord'),
                         wordRank: document.getElementById('vt-wordRank'),
+                        yesNoGroup: document.getElementById('vt-yesNoGroup'),
+                        spotOptionsGroup: document.getElementById('vt-spotOptionsGroup'),
+                        hintText: document.getElementById('vt-hintText'),
+                        keyboardHintText: document.getElementById('vt-keyboardHintText'),
                         btnKnow: document.getElementById('vt-btnKnow'),
                         btnUncertain: document.getElementById('vt-btnUncertain'),
                         btnUnknown: document.getElementById('vt-btnUnknown'),
-                        btnRestart: document.getElementById('vt-btnRestart'),
                         resultNumber: document.getElementById('vt-resultNumber'),
                         resultRange: document.getElementById('vt-resultRange'),
                         statWordsTested: document.getElementById('vt-statWordsTested'),
                         statAccuracy: document.getElementById('vt-statAccuracy'),
+                        statSpotVerify: document.getElementById('vt-statSpotVerify'),
+                        statRegisterBias: document.getElementById('vt-statRegisterBias'),
+                        calibrationStrip: document.getElementById('vt-calibrationStrip'),
+                        bandBarsContainer: document.getElementById('vt-bandBarsContainer'),
+                        btnCopyProfile: document.getElementById('vt-btnCopyProfile'),
+                        btnImportProfile: document.getElementById('vt-btnImportProfile'),
                         lowVocabHint: document.getElementById('vt-low-vocab-hint'),
-                        embedContainer: document.getElementById('vocab-test-embed'),
-                        closeBtn: document.getElementById('vt-close-btn'),
-                        btnConfirm: document.getElementById('vt-btnConfirm')
+                        btnConfirm: document.getElementById('vt-btnConfirm'),
+                        btnRestart: document.getElementById('vt-btnRestart')
                     };
                 }
 
@@ -3336,34 +4190,145 @@
                     this.elements.btnKnow.addEventListener('click', () => this.respond('know'));
                     this.elements.btnUncertain.addEventListener('click', () => this.respond('uncertain'));
                     this.elements.btnUnknown.addEventListener('click', () => this.respond('unknown'));
-                    this.elements.btnRestart.addEventListener('click', () => this.restart());
+                    this.elements.btnRestart.addEventListener('click', () => this.startTest());
                     this.elements.closeBtn.addEventListener('click', () => {
                         this.elements.embedContainer.style.display = 'none';
                     });
                     this.elements.btnConfirm.addEventListener('click', () => {
                         this.elements.embedContainer.style.display = 'none';
+                        const filterCard = document.querySelector('.filter-card');
+                        if (filterCard) filterCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     });
-                    
+                    this.elements.btnUseSaved.addEventListener('click', () => this.loadSavedProfileIntoResults());
+                    this.elements.btnCopyProfile.addEventListener('click', () => this.copyReaderProfile());
+                    this.elements.btnImportProfile.addEventListener('click', () => this.promptImportProfile());
+
                     document.addEventListener('keydown', (e) => {
-                        if (this.elements.embedContainer.style.display === 'none') return;
+                        if (this.elements.embedContainer.style.display === 'none' || this.elements.embedContainer.style.display === '') return;
                         if (this.isComplete) return;
+                        const activeTag = document.activeElement ? document.activeElement.tagName : '';
+                        if (activeTag === 'TEXTAREA' || activeTag === 'INPUT' || activeTag === 'SELECT') return;
+
+                        if (this.stage === 3) {
+                            if (['1', '2', '3', '4'].includes(e.key)) {
+                                e.preventDefault();
+                                this.respondSpotIndex(Number(e.key) - 1);
+                            }
+                            return;
+                        }
                         if (e.key === 'ArrowLeft' || e.key === 'y' || e.key === 'Y') {
+                            e.preventDefault();
                             this.respond('know');
                         } else if (e.key === 'ArrowDown' || e.key === 'm' || e.key === 'M') {
+                            e.preventDefault();
                             this.respond('uncertain');
                         } else if (e.key === 'ArrowRight' || e.key === 'n' || e.key === 'N') {
+                            e.preventDefault();
                             this.respond('unknown');
                         }
                     });
                 }
 
+                async loadSpotDictionaryNonBlocking() {
+                    try {
+                        if (typeof indexedDB !== 'undefined') {
+                            const idbLoaded = await new Promise((resolve) => {
+                                const req = indexedDB.open('EPUBReaderDB');
+                                req.onerror = () => resolve(false);
+                                req.onsuccess = () => {
+                                    const db = req.result;
+                                    if (!db.objectStoreNames.contains('dictionary')) {
+                                        db.close();
+                                        resolve(false);
+                                        return;
+                                    }
+                                    try {
+                                        const tx = db.transaction('dictionary', 'readonly');
+                                        const store = tx.objectStore('dictionary');
+                                        const getReq = store.get('ecdict_bnc');
+                                        getReq.onsuccess = () => {
+                                            const data = getReq.result?.data;
+                                            if (data && typeof data === 'object') {
+                                                for (const [k, v] of Object.entries(data)) {
+                                                    const g = cleanSpotGloss(v?.t || v?.d);
+                                                    if (g) this.spotDict.set(k.toLowerCase(), g);
+                                                }
+                                                db.close();
+                                                resolve(this.spotDict.size > 500);
+                                                return;
+                                            }
+                                            db.close();
+                                            resolve(false);
+                                        };
+                                        getReq.onerror = () => { db.close(); resolve(false); };
+                                    } catch (_) {
+                                        db.close();
+                                        resolve(false);
+                                    }
+                                };
+                            });
+                            if (idbLoaded) return;
+                        }
+                    } catch (_) {}
+
+                    for (const url of DICT_CDN_URLS) {
+                        try {
+                            const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                            const timer = controller ? setTimeout(() => controller.abort(), 4500) : null;
+                            const res = await fetch(url, controller ? { signal: controller.signal } : undefined);
+                            if (timer) clearTimeout(timer);
+                            if (!res.ok) continue;
+                            const json = await res.json();
+                            if (json && typeof json === 'object') {
+                                for (const [k, v] of Object.entries(json)) {
+                                    const g = cleanSpotGloss(v?.t || v?.d);
+                                    if (g) this.spotDict.set(k.toLowerCase(), g);
+                                }
+                                if (this.spotDict.size > 500) return;
+                            }
+                        } catch (_) {}
+                    }
+                }
+
                 async loadWordList() {
-                    const response = await fetch('https://huiget.github.io/COCA60000.txt');
-                    if (!response.ok) throw new Error('Failed to fetch word list');
-                    const text = await response.text();
-                    this.words = text.split('\n').map(line => line.trim()).filter(word => word.length > 0);
-                    this.totalWords = this.words.length;
-                    this.numBins = Math.ceil(this.totalWords / this.binSize);
+                    const candidateUrls = ['./COCA60000.txt', './.coca60000.txt', 'https://huiget.github.io/COCA60000.txt'];
+                    let text = null;
+                    for (const url of candidateUrls) {
+                        try {
+                            const res = await fetch(url);
+                            if (res.ok) {
+                                text = await res.text();
+                                if (text && text.length > 1000) break;
+                            }
+                        } catch (_) {}
+                    }
+                    if (!text) throw new Error('Failed to fetch COCA60000 word list');
+
+                    const rawLines = text.split(/\r?\n/);
+                    const seen = new Set();
+                    this.bandPools = COCA_BANDS.map(() => []);
+
+                    for (let i = 0; i < rawLines.length; i++) {
+                        const raw = rawLines[i].trim();
+                        if (!raw) continue;
+                        const clean = raw.toLowerCase();
+                        const rank = i + 1;
+                        if (seen.has(clean)) continue;
+                        seen.add(clean);
+                        if (!/^[a-z]+(?:-[a-z]+)?$/.test(clean)) continue;
+                        if (clean.length < 2 && clean !== 'a' && clean !== 'i') continue;
+
+                        const bandIdx = COCA_BANDS.findIndex(b => rank >= b.min && rank <= b.max);
+                        if (bandIdx !== -1) {
+                            this.bandPools[bandIdx].push({
+                                word: clean,
+                                rank,
+                                bandIdx,
+                                weight: zipfWeight(rank),
+                                isAcademic: ACADEMIC_WORD_SET.has(clean)
+                            });
+                        }
+                    }
                 }
 
                 showError() {
@@ -3371,362 +4336,740 @@
                     this.elements.error.style.display = 'block';
                 }
 
+                refreshSavedBanner() {
+                    if (!this.elements.savedBanner) return;
+                    try {
+                        const saved = localStorage.getItem('wc_latest_reader_profile');
+                        const telemetry = localStorage.getItem('wc_reader_telemetry_v1');
+                        if (saved) {
+                            this.elements.savedBanner.style.display = 'flex';
+                            this.elements.savedBannerText.textContent = telemetry
+                                ? '检测到已保存画像及阅读器实测查词校准数据'
+                                : '检测到上次保存的选书词频画像';
+                        } else {
+                            this.elements.savedBanner.style.display = 'none';
+                        }
+                    } catch (_) {
+                        this.elements.savedBanner.style.display = 'none';
+                    }
+                }
+
+                sampleFromPool(candidates, count) {
+                    const picked = [];
+                    const available = candidates.filter(c => !this.testedStrings.has(c.word));
+                    for (let k = 0; k < count && available.length > 0; k++) {
+                        let totalW = 0;
+                        for (const item of available) totalW += item.weight;
+                        let r = Math.random() * totalW;
+                        let chosenIdx = available.length - 1;
+                        for (let i = 0; i < available.length; i++) {
+                            r -= available[i].weight;
+                            if (r <= 0) { chosenIdx = i; break; }
+                        }
+                        const [chosen] = available.splice(chosenIdx, 1);
+                        this.testedStrings.add(chosen.word);
+                        picked.push(chosen);
+                    }
+                    return picked;
+                }
+
+                sampleFromBand(bandIdx, count) {
+                    const pool = this.bandPools[bandIdx];
+                    if (bandIdx >= 2 && bandIdx <= 5 && count >= 2) {
+                        const acadTarget = Math.max(1, Math.round(count * 0.35));
+                        const acadPicked = this.sampleFromPool(pool.filter(c => c.isAcademic), acadTarget);
+                        const genPicked = this.sampleFromPool(pool.filter(c => !c.isAcademic), count - acadPicked.length);
+                        const combined = [...acadPicked, ...genPicked];
+                        if (combined.length < count) {
+                            combined.push(...this.sampleFromPool(pool, count - combined.length));
+                        }
+                        return combined;
+                    }
+                    return this.sampleFromPool(pool, count);
+                }
+
+                shuffleArray(arr) {
+                    for (let i = arr.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        [arr[i], arr[j]] = [arr[j], arr[i]];
+                    }
+                    return arr;
+                }
+
                 startTest() {
-                    this.logPosterior = new Array(this.numBins).fill(-Math.log(this.numBins));
-                    this.testedWords.clear();
+                    this.testedStrings.clear();
+                    this.responses = [];
+                    this.spotResponses = [];
+                    this.stage = 1;
                     this.isComplete = false;
-                    this.batchCount = 0;
-                    this.pendingResponses = [];
-                    this.currentBatch = [];
-                    this.currentBatchIndex = 0;
-                    this.boundaryValidationDone = false;
-                    this.boundaryValidationInProgress = false;
-                    this.boundaryValidationResults = [];
+                    this.readerProfile = null;
+
+                    const stage1Items = [];
+                    for (let b = 0; b < COCA_BANDS.length; b++) {
+                        stage1Items.push(...this.sampleFromBand(b, COCA_BANDS[b].stage1));
+                    }
+                    this.currentQueue = this.shuffleArray(stage1Items);
+                    this.currentQueueIdx = 0;
+
                     this.elements.loading.style.display = 'none';
                     this.elements.error.style.display = 'none';
                     this.elements.resultsContainer.style.display = 'none';
                     this.elements.testContainer.style.display = 'block';
-                    this.selectNextBatch();
-                    this.showCurrentWord();
-                    this.updateUI();
+                    this.elements.wordRank.textContent = '';
+                    this.refreshSavedBanner();
+                    this.renderCurrentPrompt();
                 }
 
-                sigmoidRaw(r, V) {
-                    const x = (V - r) / this.k;
-                    if (x > 20) return 1;
-                    if (x < -20) return 0;
-                    return 1 / (1 + Math.exp(-x));
-                }
+                computeRawBandTallies() {
+                    const knowRts = this.responses
+                        .filter(r => r.response === 'know' && Number.isFinite(r.rtMs) && r.rtMs >= 180 && r.rtMs <= 15000)
+                        .map(r => r.rtMs);
+                    const medianKnowRt = knowRts.length >= 4 ? medianOf(knowRts) : 950;
+                    const slowThreshold = Math.max(2200, medianKnowRt * 2.4);
 
-                pSayKnow(r, V) {
-                    const pActuallyKnow = this.sigmoidRaw(r, V);
-                    return this.guess + (1 - this.guess - this.slip) * pActuallyKnow;
-                }
+                    const tallies = COCA_BANDS.map((band, b) => ({
+                        bandIdx: b, n: 0, know: 0, hesitantKnow: 0, uncertain: 0, unknown: 0,
+                        acadN: 0, acadScore: 0, genN: 0, genScore: 0
+                    }));
 
-                binToVocab(binIndex) {
-                    return (binIndex + 0.5) * this.binSize;
-                }
-
-                getPosterior() {
-                    const maxLog = Math.max(...this.logPosterior);
-                    return this.logPosterior.map(lp => Math.exp(lp - maxLog));
-                }
-
-                getEstimate() {
-                    const posterior = this.getPosterior();
-                    const sum = posterior.reduce((a, b) => a + b, 0);
-                    const normalized = posterior.map(p => p / sum);
-                    let mean = 0;
-                    for (let i = 0; i < this.numBins; i++) {
-                        mean += normalized[i] * this.binToVocab(i);
-                    }
-                    let cumSum = 0;
-                    let lower = 0;
-                    let upper = this.totalWords;
-                    for (let i = 0; i < this.numBins; i++) {
-                        cumSum += normalized[i];
-                        if (cumSum >= 0.025 && lower === 0) lower = this.binToVocab(i);
-                        if (cumSum >= 0.975) {
-                            upper = this.binToVocab(i);
-                            break;
+                    for (const r of this.responses) {
+                        const t = tallies[r.bandIdx];
+                        const isHesitant = r.response === 'know' && Number.isFinite(r.rtMs) && r.rtMs > slowThreshold && r.rtMs <= 20000;
+                        t.n += 1;
+                        if (r.response === 'know') {
+                            t.know += 1;
+                            if (isHesitant) t.hesitantKnow += 1;
+                        } else if (r.response === 'uncertain') {
+                            t.uncertain += 1;
+                        } else {
+                            t.unknown += 1;
+                        }
+                        const score = r.response === 'know' ? (isHesitant ? 0.85 : 1.0) : (r.response === 'uncertain' ? 0.5 : 0.0);
+                        if (r.isAcademic) {
+                            t.acadN += 1;
+                            t.acadScore += score;
+                        } else {
+                            t.genN += 1;
+                            t.genScore += score;
                         }
                     }
-                    return { mean, lower, upper };
+                    return { tallies, medianKnowRt, slowThreshold };
                 }
 
-                selectFirstBatch() {
-                    const selectedBatch = [];
-                    const ranges = [
-                        { min: 500, max: 3000, count: 2 },
-                        { min: 3000, max: 8000, count: 2 },
-                        { min: 8000, max: 15000, count: 2 },
-                        { min: 15000, max: 25000, count: 1 },
-                        { min: 25000, max: 45000, count: 1 },
-                    ];
-                    for (const range of ranges) {
-                        for (let i = 0; i < range.count; i++) {
-                            let attempts = 0;
-                            let rank;
-                            do {
-                                rank = Math.floor(Math.random() * (range.max - range.min)) + range.min;
-                                attempts++;
-                            } while (this.testedWords.has(rank) && attempts < 50);
-                            if (!this.testedWords.has(rank) && rank <= this.totalWords) selectedBatch.push(rank);
-                        }
-                    }
-                    for (let i = selectedBatch.length - 1; i > 0; i--) {
-                        const j = Math.floor(Math.random() * (i + 1));
-                        [selectedBatch[i], selectedBatch[j]] = [selectedBatch[j], selectedBatch[i]];
-                    }
-                    this.currentBatch = selectedBatch;
-                    this.currentBatchIndex = 0;
-                }
-
-                getCurrentBatchSize() {
-                    if (this.batchCount === 0) return this.initialBatchSize;
-                    if (this.batchCount === 1) return 6;
-                    if (this.batchCount === 2) return 5;
-                    if (this.batchCount === 3) return 4;
-                    if (this.batchCount === 4) return 3;
-                    if (this.batchCount <= 7) return 2;
-                    return this.minBatchSize;
-                }
-
-                selectNextBatch() {
-                    const estimate = this.getEstimate();
-                    const mean = estimate.mean;
-                    const currentBatchSize = this.getCurrentBatchSize();
-                    if (this.batchCount === 0) {
-                        this.selectFirstBatch();
-                        return;
-                    }
-                    const baseRange = this.batchCount < 2 ? 8000 : 4000;
-                    const searchRange = Math.max(baseRange, (estimate.upper - estimate.lower) * 1.5);
-                    const randomOffset = (Math.random() - 0.5) * 500;
-                    const searchCenter = Math.max(1, Math.min(this.totalWords, mean + randomOffset));
-                    const minCandidates = Math.max(40, currentBatchSize * 5);
-                    const candidates = [];
-                    const stepSize = 15 + Math.floor(Math.random() * 25);
-                    for (let offset = 0; offset < searchRange; offset += stepSize) {
-                        const jitter = Math.floor(Math.random() * stepSize);
-                        const ranks = [Math.round(searchCenter + offset + jitter), Math.round(searchCenter - offset - jitter)];
-                        for (const rank of ranks) {
-                            if (rank > 0 && rank <= this.totalWords && !this.testedWords.has(rank)) candidates.push(rank);
-                        }
-                        if (candidates.length >= minCandidates) break;
-                    }
-                    if (candidates.length === 0) {
-                        const randomStart = 1 + Math.floor(Math.random() * 100);
-                        for (let rank = randomStart; rank <= this.totalWords; rank += 100) {
-                            if (!this.testedWords.has(rank)) candidates.push(rank);
-                        }
-                    }
-                    const scored = candidates.map(rank => {
-                        const p = this.pSayKnow(rank, mean);
-                        const entropy = -p * Math.log2(p + 1e-10) - (1-p) * Math.log2(1-p + 1e-10);
-                        return { rank, score: entropy };
+                buildStage2Queue() {
+                    const { tallies } = this.computeRawBandTallies();
+                    const priorities = tallies.map((t, b) => {
+                        const alpha0 = 1.2 * Math.max(0.05, 1 - b * 0.11);
+                        const beta0 = 1.2 - alpha0 + 0.2;
+                        const pMid = (t.know + 0.5 * t.uncertain + alpha0) / (t.n + alpha0 + beta0);
+                        const uncRate = t.n > 0 ? t.uncertain / t.n : 0;
+                        const sd = Math.sqrt(pMid * (1 - pMid) + 0.30 * uncRate);
+                        return COCA_BANDS[b].importance * sd;
                     });
-                    scored.sort((a, b) => b.score - a.score);
-                    const topCandidates = scored.slice(0, Math.min(currentBatchSize * 3, scored.length));
-                    const temperature = 0.5;
-                    const selectedBatch = [];
-                    const usedIndices = new Set();
-                    for (let b = 0; b < currentBatchSize && topCandidates.length > usedIndices.size; b++) {
-                        const availableCandidates = topCandidates.map((c, i) => ({ ...c, index: i })).filter(c => !usedIndices.has(c.index));
-                        if (availableCandidates.length === 0) break;
-                        const weights = availableCandidates.map(c => Math.exp(c.score / temperature));
-                        const totalWeight = weights.reduce((a, b) => a + b, 0);
-                        let random = Math.random() * totalWeight;
-                        let selectedIdx = 0;
-                        for (let i = 0; i < availableCandidates.length; i++) {
-                            random -= weights[i];
-                            if (random <= 0) { selectedIdx = i; break; }
+                    const sumP = priorities.reduce((a, b) => a + b, 0) || 1;
+                    const quotas = priorities.map(p => Math.floor((STAGE2_TOTAL * p) / sumP));
+                    let rem = STAGE2_TOTAL - quotas.reduce((a, b) => a + b, 0);
+                    const fracs = priorities
+                        .map((p, b) => ({ b, frac: (STAGE2_TOTAL * p) / sumP - quotas[b] }))
+                        .sort((x, y) => y.frac - x.frac);
+                    for (let i = 0; i < rem; i++) quotas[fracs[i % fracs.length].b] += 1;
+
+                    const stage2Items = [];
+                    for (let b = 0; b < COCA_BANDS.length; b++) {
+                        if (quotas[b] > 0) stage2Items.push(...this.sampleFromBand(b, quotas[b]));
+                    }
+                    this.stage = 2;
+                    this.currentQueue = this.shuffleArray(stage2Items);
+                    this.currentQueueIdx = 0;
+                }
+
+                buildStage3SpotQueue() {
+                    const { slowThreshold } = this.computeRawBandTallies();
+                    const knowCandidates = this.responses
+                        .map((r, responseIdx) => ({ ...r, responseIdx }))
+                        .filter(r => r.response === 'know' && this.spotDict.has(r.word))
+                        .map(r => {
+                            const hesitantBonus = (Number.isFinite(r.rtMs) && r.rtMs > slowThreshold) ? 2.5 : 1.0;
+                            const bandBonus = r.bandIdx >= 1 ? (1.0 + 0.35 * r.bandIdx) : 0.35;
+                            return { ...r, priority: hesitantBonus * bandBonus + Math.random() * 0.25 };
+                        })
+                        .sort((a, b) => b.priority - a.priority);
+
+                    const selected = knowCandidates.slice(0, SPOT_CHECK_MAX);
+                    if (selected.length === 0) return false;
+
+                    const allDictEntries = Array.from(this.spotDict.entries());
+                    const spotQueue = [];
+                    for (const item of selected) {
+                        const correctGloss = this.spotDict.get(item.word);
+                        if (!correctGloss) continue;
+                        const distractors = [];
+                        const usedGlosses = new Set([correctGloss]);
+
+                        const bandPeers = this.bandPools[item.bandIdx]
+                            .filter(p => p.word !== item.word && this.spotDict.has(p.word));
+                        this.shuffleArray(bandPeers);
+                        for (const peer of bandPeers) {
+                            const g = this.spotDict.get(peer.word);
+                            if (g && !usedGlosses.has(g)) {
+                                usedGlosses.add(g);
+                                distractors.push(g);
+                                if (distractors.length >= 2) break;
+                            }
                         }
-                        const selected = availableCandidates[selectedIdx];
-                        usedIndices.add(selected.index);
-                        selectedBatch.push(selected.rank);
-                    }
-                    if (selectedBatch.length === 0) selectedBatch.push(Math.round(mean));
-                    for (let i = selectedBatch.length - 1; i > 0; i--) {
-                        const j = Math.floor(Math.random() * (i + 1));
-                        [selectedBatch[i], selectedBatch[j]] = [selectedBatch[j], selectedBatch[i]];
-                    }
-                    this.currentBatch = selectedBatch;
-                    this.currentBatchIndex = 0;
-                }
-
-                showCurrentWord() {
-                    if (this.currentBatchIndex < this.currentBatch.length) {
-                        this.currentWordRank = this.currentBatch[this.currentBatchIndex];
-                    }
-                }
-
-                shouldStop() {
-                    const numTested = this.testedWords.size;
-                    if (numTested < this.minWords) return false;
-                    if (numTested >= this.maxWords) return true;
-                    const estimate = this.getEstimate();
-                    const width = estimate.upper - estimate.lower;
-                    const relativeWidth = width / Math.max(estimate.mean, 1000);
-                    const confidenceReached = relativeWidth < this.targetConfidenceWidth;
-                    if (confidenceReached && !this.boundaryValidationDone && !this.boundaryValidationInProgress) {
-                        return this.triggerBoundaryValidation();
-                    }
-                    if (this.boundaryValidationInProgress) return false;
-                    return confidenceReached && this.boundaryValidationDone;
-                }
-
-                triggerBoundaryValidation() {
-                    const estimate = this.getEstimate();
-                    const testedRanks = Array.from(this.testedWords.keys());
-                    const minTestedRank = Math.min(...testedRanks);
-                    const validationNeeded = minTestedRank > estimate.lower * 0.7;
-                    if (!validationNeeded) {
-                        this.boundaryValidationDone = true;
-                        return true;
-                    }
-                    this.boundaryValidationInProgress = true;
-                    this.selectBoundaryValidationBatch();
-                    return false;
-                }
-
-                selectBoundaryValidationBatch() {
-                    const estimate = this.getEstimate();
-                    const mean = estimate.mean;
-                    const lower = estimate.lower;
-                    const validationLevels = [0.3, 0.5, 0.7, 0.85];
-                    const validationBatch = [];
-                    for (const level of validationLevels) {
-                        const targetRank = Math.round(lower * level);
-                        for (let offset = 0; offset < 500; offset += 10) {
-                            const candidates = [targetRank + offset, targetRank - offset].filter(r => r > 0 && r <= this.totalWords && !this.testedWords.has(r));
-                            if (candidates.length > 0) { validationBatch.push(candidates[0]); break; }
+                        let guard = 0;
+                        while (distractors.length < 2 && guard < 80 && allDictEntries.length > 5) {
+                            guard++;
+                            const [, g] = allDictEntries[Math.floor(Math.random() * allDictEntries.length)];
+                            if (g && !usedGlosses.has(g)) {
+                                usedGlosses.add(g);
+                                distractors.push(g);
+                            }
                         }
-                    }
-                    const midLevels = [0.9, 0.95];
-                    for (const level of midLevels) {
-                        const targetRank = Math.round(lower + (mean - lower) * level);
-                        for (let offset = 0; offset < 200; offset += 5) {
-                            const candidates = [targetRank + offset, targetRank - offset].filter(r => r > 0 && r <= this.totalWords && !this.testedWords.has(r));
-                            if (candidates.length > 0) { validationBatch.push(candidates[0]); break; }
-                        }
-                    }
-                    this.currentBatch = validationBatch;
-                    this.currentBatchIndex = 0;
-                    this.boundaryValidationResults = [];
-                }
+                        if (distractors.length < 2) continue;
 
-                processBoundaryValidationResults() {
-                    const estimate = this.getEstimate();
-                    const lower = estimate.lower;
-                    let shouldKnowCount = 0;
-                    let actuallyKnowCount = 0;
-                    for (const result of this.boundaryValidationResults) {
-                        if (result.rank < lower * 0.8) {
-                            shouldKnowCount++;
-                            if (result.response === 'know') actuallyKnowCount++;
-                        }
+                        const choices = this.shuffleArray([
+                            { label: correctGloss, isCorrect: true, isUnsure: false },
+                            { label: distractors[0], isCorrect: false, isUnsure: false },
+                            { label: distractors[1], isCorrect: false, isUnsure: false }
+                        ]);
+                        choices.push({ label: '其实不确定 / 记混了', isCorrect: false, isUnsure: true });
+                        spotQueue.push({ responseIdx: item.responseIdx, word: item.word, bandIdx: item.bandIdx, rank: item.rank, choices });
                     }
-                    const knowRatio = shouldKnowCount > 0 ? actuallyKnowCount / shouldKnowCount : 1;
-                    const estimateNeedsAdjustment = knowRatio < 0.6;
-                    this.boundaryValidationInProgress = false;
-                    this.boundaryValidationDone = true;
-                    if (estimateNeedsAdjustment) {
-                        this.boundaryValidationDone = false;
-                        return false;
-                    }
+
+                    if (spotQueue.length === 0) return false;
+                    this.stage = 3;
+                    this.currentQueue = spotQueue;
+                    this.currentQueueIdx = 0;
                     return true;
                 }
 
-                respond(response) {
-                    if (this.isComplete) return;
-                    this.testedWords.set(this.currentWordRank, response);
-                    this.pendingResponses.push({ rank: this.currentWordRank, response });
-                    if (this.boundaryValidationInProgress) this.boundaryValidationResults.push({ rank: this.currentWordRank, response });
-                    this.currentBatchIndex++;
-                    if (this.currentBatchIndex >= this.currentBatch.length) {
-                        this.updatePosteriorBatch(this.pendingResponses);
-                        this.pendingResponses = [];
-                        this.batchCount++;
-                        if (this.boundaryValidationInProgress) {
-                            const canStop = this.processBoundaryValidationResults();
-                            if (canStop && this.shouldStop()) { this.completeTest(); return; }
-                            this.selectNextBatch();
+                renderCurrentPrompt() {
+                    const item = this.currentQueue[this.currentQueueIdx];
+                    if (!item) return;
+                    this.itemShownAt = typeof performance !== 'undefined' ? performance.now() : Date.now();
+                    this.elements.currentWord.textContent = item.word;
+                    this.elements.wordRank.textContent = '';
+
+                    if (this.stage === 3) {
+                        const spotTotal = this.currentQueue.length;
+                        const spotDone = this.spotResponses.length;
+                        this.elements.wordsTestedCount.textContent = `抽检 ${spotDone + 1} / ${spotTotal}`;
+                        this.elements.stageLabel.textContent = '第 3 阶段：词义快速抽检（校准自评偏差）';
+                        this.elements.progressBarFill.style.width = `${Math.min(100, (90 + (spotDone / spotTotal) * 10)).toFixed(1)}%`;
+
+                        this.elements.yesNoGroup.style.display = 'none';
+                        this.elements.spotOptionsGroup.style.display = 'flex';
+                        this.elements.spotOptionsGroup.innerHTML = item.choices.map((ch, idx) => `
+                            <button type="button" class="vt-spot-btn ${ch.isUnsure ? 'vt-spot-optout' : ''}" data-spot-idx="${idx}">
+                                ${idx + 1}. ${ch.label}
+                            </button>
+                        `).join('');
+                        this.elements.spotOptionsGroup.querySelectorAll('.vt-spot-btn').forEach(btn => {
+                            btn.addEventListener('click', () => this.respondSpotIndex(Number(btn.dataset.spotIdx)));
+                        });
+                        this.elements.hintText.textContent = '请选出最接近该词常见含义的一项；拿不准可直接选 4';
+                        this.elements.keyboardHintText.innerHTML = '按数字键 <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> 选择词义，按 <kbd>4</kbd> 表示不确定';
+                    } else {
+                        const done = this.responses.length;
+                        const totalPlanned = STAGE1_TOTAL + (this.stage === 2 ? this.currentQueue.length : STAGE2_TOTAL);
+                        this.elements.wordsTestedCount.textContent = `${done} / ${totalPlanned}`;
+                        this.elements.stageLabel.textContent = this.stage === 1
+                            ? '第 1 阶段：全频段基线摸底'
+                            : '第 2 阶段：阅读甜区与学术/文学双维加密';
+                        this.elements.progressBarFill.style.width = `${Math.min(90, (done / Math.max(1, totalPlanned)) * 90).toFixed(1)}%`;
+
+                        this.elements.yesNoGroup.style.display = 'flex';
+                        this.elements.spotOptionsGroup.style.display = 'none';
+                        this.elements.hintText.textContent = '能直接回想起至少一个常见词义选“认识”；眼熟但拿不准选“不确定”或“不认识”';
+                        this.elements.keyboardHintText.innerHTML = '按 <kbd>←</kbd> 或 <kbd>Y</kbd> 认识，<kbd>↓</kbd> 或 <kbd>M</kbd> 不确定，<kbd>→</kbd> 或 <kbd>N</kbd> 不认识';
+                    }
+                }
+
+                respond(responseType) {
+                    if (this.isComplete || this.stage === 3) return;
+                    const item = this.currentQueue[this.currentQueueIdx];
+                    if (!item) return;
+                    const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+                    const rtMs = Math.max(0, now - this.itemShownAt);
+
+                    this.responses.push({
+                        word: item.word,
+                        rank: item.rank,
+                        bandIdx: item.bandIdx,
+                        isAcademic: Boolean(item.isAcademic),
+                        response: responseType,
+                        rtMs
+                    });
+                    this.currentQueueIdx += 1;
+
+                    if (this.currentQueueIdx >= this.currentQueue.length) {
+                        if (this.stage === 1) {
+                            this.buildStage2Queue();
+                            if (this.currentQueue.length === 0) {
+                                if (!this.buildStage3SpotQueue()) { this.finishTest(); return; }
+                            }
+                        } else if (this.stage === 2) {
+                            if (!this.buildStage3SpotQueue()) { this.finishTest(); return; }
+                        }
+                    }
+                    this.renderCurrentPrompt();
+                }
+
+                respondSpotIndex(choiceIdx) {
+                    if (this.isComplete || this.stage !== 3) return;
+                    const item = this.currentQueue[this.currentQueueIdx];
+                    if (!item || !item.choices[choiceIdx]) return;
+                    const chosen = item.choices[choiceIdx];
+                    this.spotResponses.push({
+                        responseIdx: item.responseIdx,
+                        word: item.word,
+                        bandIdx: item.bandIdx,
+                        rank: item.rank,
+                        isCorrect: Boolean(chosen.isCorrect),
+                        isUnsure: Boolean(chosen.isUnsure)
+                    });
+                    this.currentQueueIdx += 1;
+                    if (this.currentQueueIdx >= this.currentQueue.length) {
+                        this.finishTest();
+                        return;
+                    }
+                    this.renderCurrentPrompt();
+                }
+
+                loadReaderTelemetry() {
+                    try {
+                        const raw = localStorage.getItem('wc_reader_telemetry_v1');
+                        if (!raw) return null;
+                        const parsed = JSON.parse(raw);
+                        if (!parsed || typeof parsed !== 'object') return null;
+                        if (Array.isArray(parsed.bandAnnotatedExposed) && parsed.bandAnnotatedExposed.length === COCA_BANDS.length) {
+                            const totExp = parsed.bandAnnotatedExposed.reduce((a, b) => a + (Number(b) || 0), 0);
+                            if (totExp >= 4) return parsed;
+                        }
+                        if (Array.isArray(parsed.bands) && parsed.bands.length === COCA_BANDS.length) {
+                            return parsed;
+                        }
+                        return null;
+                    } catch (_) {
+                        return null;
+                    }
+                }
+
+                extractBandTelemetry(telemetry, b) {
+                    if (!telemetry) return null;
+                    if (Array.isArray(telemetry.bandAnnotatedExposed)) {
+                        const exposed = Number(telemetry.bandAnnotatedExposed[b]) || 0;
+                        const hovers = Math.min(exposed, Number(telemetry.bandHoverLookups?.[b]) || 0);
+                        if (exposed >= 4) {
+                            return { empN: Math.min(14, exposed / 3.5), empRate: clampVal(1 - hovers / exposed, 0, 1) };
+                        }
+                        return null;
+                    }
+                    if (Array.isArray(telemetry.bands) && telemetry.bands[b] && telemetry.bands[b].exposureTokens >= 30) {
+                        const tb = telemetry.bands[b];
+                        return {
+                            empN: Math.min(10, tb.exposureTokens / 160),
+                            empRate: clampVal(1 - (tb.lookupTokens / tb.exposureTokens) * 1.35, 0.02, 0.995)
+                        };
+                    }
+                    return null;
+                }
+
+                computeSpotCalibration() {
+                    const m = this.spotResponses.length;
+                    if (m === 0) return { tested: 0, correct: 0, unsure: 0, wrong: 0, gammaStrict: 1.0, gammaPoint: 1.0 };
+                    let correct = 0;
+                    let unsure = 0;
+                    let wrong = 0;
+                    for (const s of this.spotResponses) {
+                        if (s.isCorrect) correct += 1;
+                        else if (s.isUnsure) unsure += 1;
+                        else wrong += 1;
+                    }
+                    const netVerified = Math.max(0, correct - 0.5 * wrong);
+                    const gammaPoint = clampVal((1.5 + netVerified) / (1.5 + m), 0.35, 1.0);
+                    const gammaStrict = clampVal((1.35 + netVerified) / (1.5 + m), 0.25, gammaPoint);
+                    return { tested: m, correct, unsure, wrong, gammaStrict, gammaPoint };
+                }
+
+                computeRegisterProfile(tallies) {
+                    let numDiff = 0;
+                    let denW = 0;
+                    let totalAcad = 0;
+                    let totalGen = 0;
+                    for (let b = 2; b <= 5; b++) {
+                        const t = tallies[b];
+                        totalAcad += t.acadN;
+                        totalGen += t.genN;
+                        if (t.acadN >= 1 && t.genN >= 1) {
+                            const pAcad = (t.acadScore + 0.5) / (t.acadN + 1.0);
+                            const pGen = (t.genScore + 0.5) / (t.genN + 1.0);
+                            const w = (t.acadN * t.genN) / (t.acadN + t.genN);
+                            numDiff += w * (pAcad - pGen);
+                            denW += w;
+                        }
+                    }
+                    const rawDiff = denW > 0 ? numDiff / denW : 0;
+                    const shrinkage = denW / (denW + 2.5);
+                    const shrunkDiff = clampVal(rawDiff * shrinkage, -0.25, 0.25);
+                    let label = '均衡型';
+                    if (shrunkDiff >= 0.06) label = '偏强：社科/学术';
+                    else if (shrunkDiff <= -0.06) label = '偏强：文学/叙事';
+                    return {
+                        acadGenDiff: Number(shrunkDiff.toFixed(4)),
+                        deltaAcademic: Number((0.65 * shrunkDiff).toFixed(4)),
+                        deltaGeneral: Number((-0.35 * shrunkDiff).toFixed(4)),
+                        midAcademicTested: totalAcad,
+                        midGeneralTested: totalGen,
+                        label
+                    };
+                }
+
+                computeReaderProfile() {
+                    const { tallies, medianKnowRt, slowThreshold } = this.computeRawBandTallies();
+                    const spotCal = this.computeSpotCalibration();
+                    const registerProfile = this.computeRegisterProfile(tallies);
+                    const telemetry = this.loadReaderTelemetry();
+
+                    const spotByRespIdx = new Map();
+                    for (const s of this.spotResponses) {
+                        if (s.responseIdx !== undefined) spotByRespIdx.set(s.responseIdx, s);
+                    }
+
+                    const bandAccum = COCA_BANDS.map(() => ({ sumStrict: 0, sumPoint: 0, sumLenient: 0, n: 0 }));
+                    this.responses.forEach((item, idx) => {
+                        const b = item.bandIdx;
+                        const acc = bandAccum[b];
+                        acc.n += 1;
+                        if (item.response === 'unknown') return;
+                        if (item.response === 'uncertain') {
+                            acc.sumPoint += 0.15;
+                            acc.sumLenient += 0.50;
+                            return;
+                        }
+                        const isHesitant = Number.isFinite(item.rtMs) && item.rtMs > slowThreshold && item.rtMs <= 20000;
+                        const rtStrictMul = isHesitant ? 0.65 : 1.0;
+                        const rtPointMul = isHesitant ? 0.85 : 1.0;
+                        if (spotByRespIdx.has(idx)) {
+                            const ver = spotByRespIdx.get(idx);
+                            if (ver.isCorrect) {
+                                acc.sumStrict += 1.0 * rtStrictMul;
+                                acc.sumPoint += 1.0 * rtPointMul;
+                                acc.sumLenient += 1.0;
+                            } else if (ver.isUnsure) {
+                                acc.sumPoint += 0.10;
+                                acc.sumLenient += 0.35;
+                            }
                         } else {
-                            const wasValidationInProgress = this.boundaryValidationInProgress;
-                            if (this.shouldStop()) { this.completeTest(); return; }
-                            if (!this.boundaryValidationInProgress || wasValidationInProgress) this.selectNextBatch();
+                            const sens = SPOT_BAND_SENSITIVITY[b];
+                            acc.sumStrict += (1 - (1 - spotCal.gammaStrict) * sens) * rtStrictMul;
+                            acc.sumPoint += (1 - (1 - spotCal.gammaPoint) * sens) * rtPointMul;
+                            acc.sumLenient += 1 - (1 - Math.min(1, spotCal.gammaPoint + 0.08)) * (sens * 0.6);
+                        }
+                    });
+
+                    const rawStrict = [];
+                    const rawLenient = [];
+                    const pavaWeights = [];
+                    const effCounts = [];
+
+                    for (let b = 0; b < COCA_BANDS.length; b++) {
+                        const acc = bandAccum[b];
+                        const nTest = Math.max(acc.n, 1);
+                        let pS = acc.sumStrict / nTest;
+                        let pP = acc.sumPoint / nTest;
+                        let pL = acc.sumLenient / nTest;
+                        let nEff = nTest;
+
+                        const telBand = this.extractBandTelemetry(telemetry, b);
+                        if (telBand && telBand.empN > 0) {
+                            const wTot = nTest + telBand.empN;
+                            pP = (nTest * pP + telBand.empN * telBand.empRate) / wTot;
+                            pS = (nTest * pS + telBand.empN * Math.max(0, telBand.empRate - 0.04)) / wTot;
+                            pL = (nTest * pL + telBand.empN * Math.min(1, telBand.empRate + 0.04)) / wTot;
+                            nEff = wTot;
+                        }
+
+                        pS = clampVal(pS, 0, 1);
+                        pP = clampVal(Math.max(pS, pP), 0, 1);
+                        pL = clampVal(Math.max(pP, pL), 0, 1);
+                        rawStrict.push(pS);
+                        rawLenient.push(pL);
+                        pavaWeights.push(nEff);
+                        effCounts.push({ nEff, pP });
+                    }
+
+                    const rawPoint = effCounts.map(x => x.pP);
+                    const smoothStrict = applyWeakPava(rawStrict, pavaWeights, 0.85);
+                    const smoothPoint = applyWeakPava(rawPoint, pavaWeights, 0.85);
+                    const smoothLenientRaw = applyWeakPava(rawLenient, pavaWeights, 0.85);
+                    const bands = COCA_BANDS.map((band, b) => {
+                        const pPoint = smoothPoint[b];
+                        const pStrict = Math.min(pPoint, smoothStrict[b]);
+                        const pLenient = Math.max(pPoint, smoothLenientRaw[b]);
+                        const variance = (pPoint * (1 - pPoint)) / (effCounts[b].nEff + 1);
+                        const se = Math.sqrt(variance);
+                        const poolSize = this.bandPools[b]?.length || (band.max - band.min + 1);
+                        return {
+                            id: band.id,
+                            label: band.label,
+                            min: band.min,
+                            max: band.max,
+                            poolSize,
+                            tested: tallies[b].n,
+                            n: tallies[b].n,
+                            know: tallies[b].know,
+                            hesitantKnow: tallies[b].hesitantKnow,
+                            uncertain: tallies[b].uncertain,
+                            unknown: tallies[b].unknown,
+                            pStrict: Number(pStrict.toFixed(4)),
+                            pPoint: Number(pPoint.toFixed(4)),
+                            pLenient: Number(pLenient.toFixed(4)),
+                            pMid: Number(pPoint.toFixed(4)),
+                            variance: Number(variance.toFixed(6)),
+                            se: Number(se.toFixed(4))
+                        };
+                    });
+
+                    let corePoolSize = 0;
+                    let coreStrict = 0;
+                    let corePoint = 0;
+                    let coreLenient = 0;
+                    let coreVar = 0;
+                    for (let b = 0; b < 7; b++) {
+                        const poolSz = bands[b].poolSize;
+                        corePoolSize += poolSz;
+                        coreStrict += poolSz * bands[b].pStrict;
+                        corePoint += poolSz * bands[b].pPoint;
+                        coreLenient += poolSz * bands[b].pLenient;
+                        coreVar += (poolSz * poolSz) * bands[b].variance;
+                    }
+                    const coreMargin = 1.28 * Math.sqrt(coreVar);
+                    const coreLow = Math.max(0, Math.round(coreStrict - coreMargin));
+                    const coreHigh = Math.min(corePoolSize, Math.round(coreLenient + coreMargin));
+                    const coreMid = Math.round(corePoint);
+
+                    const hesitantCount = tallies.reduce((s, t) => s + t.hesitantKnow, 0);
+                    const spotCheckObj = {
+                        tested: spotCal.tested,
+                        correct: spotCal.correct,
+                        optOut: spotCal.unsure,
+                        unsure: spotCal.unsure,
+                        wrong: spotCal.wrong,
+                        gammaStrict: Number(spotCal.gammaStrict.toFixed(4)),
+                        gammaPoint: Number(spotCal.gammaPoint.toFixed(4)),
+                        medianKnowRtMs: Math.round(medianKnowRt),
+                        hesitantKnowCount: hesitantCount
+                    };
+
+                    let calSummary = null;
+                    if (telemetry) {
+                        if (Array.isArray(telemetry.bandAnnotatedExposed)) {
+                            calSummary = {
+                                totalReadWords: Number(telemetry.totalReadWords) || 0,
+                                annotatedExposed: telemetry.bandAnnotatedExposed.reduce((a, b) => a + (Number(b) || 0), 0),
+                                hoverLookups: (telemetry.bandHoverLookups || []).reduce((a, b) => a + (Number(b) || 0), 0)
+                            };
+                        } else if (Array.isArray(telemetry.bands)) {
+                            const expSum = telemetry.bands.reduce((s, x) => s + (x.exposureTokens || 0), 0);
+                            calSummary = {
+                                totalReadWords: expSum,
+                                annotatedExposed: expSum,
+                                hoverLookups: telemetry.bands.reduce((s, x) => s + (x.lookupTokens || 0), 0)
+                            };
                         }
                     }
-                    this.showCurrentWord();
-                    this.updateUI();
+
+                    return {
+                        schema: 'wc-reader-vocab-profile-v2',
+                        ruler: 'COCA60000-first-occurrence-1based',
+                        createdAt: new Date().toISOString(),
+                        testedAt: new Date().toISOString(),
+                        totalTested: this.responses.length,
+                        spotCheck: spotCheckObj,
+                        spotVerification: spotCheckObj,
+                        reactionTimeSummary: {
+                            medianKnowRtMs: Math.round(medianKnowRt),
+                            hesitantThresholdMs: Math.round(slowThreshold),
+                            hesitantCount
+                        },
+                        registerProfile,
+                        readerCalibration: calSummary,
+                        core25kEstimate: { maxRank: 25000, poolSize: corePoolSize, low: coreLow, high: coreHigh, point: coreMid },
+                        bands
+                    };
                 }
 
-                updatePosteriorBatch(responses) {
-                    if (responses.length === 0) return;
-                    const batchLogLikelihoods = new Array(this.numBins).fill(0);
-                    const uncertainWeight = 0.3;
-                    for (const { rank, response } of responses) {
-                        for (let i = 0; i < this.numBins; i++) {
-                            const V = this.binToVocab(i);
-                            const pKnow = this.pSayKnow(rank, V);
-                            let likelihood;
-                            let weight = 1.0;
-                            if (response === 'know') likelihood = pKnow;
-                            else if (response === 'unknown') likelihood = 1 - pKnow;
-                            else { likelihood = 0.4 * pKnow + 0.3; weight = uncertainWeight; }
-                            batchLogLikelihoods[i] += weight * Math.log(Math.max(likelihood, 1e-10));
-                        }
-                    }
-                    for (let i = 0; i < this.numBins; i++) this.logPosterior[i] += batchLogLikelihoods[i];
-                    const maxLog = Math.max(...this.logPosterior);
-                    const sumExp = this.logPosterior.reduce((sum, lp) => sum + Math.exp(lp - maxLog), 0);
-                    const logNorm = maxLog + Math.log(sumExp);
-                    for (let i = 0; i < this.numBins; i++) this.logPosterior[i] -= logNorm;
-                }
-
-                updateUI() {
-                    const estimate = this.getEstimate();
-                    const numTested = this.testedWords.size;
-                    this.elements.wordsTestedCount.textContent = numTested;
-                    this.elements.currentEstimate.textContent = numTested > 0 ? Math.round(estimate.mean).toLocaleString() : '—';
-                    this.elements.estimateRange.textContent = numTested > 0 ? `${Math.round(estimate.lower).toLocaleString()} — ${Math.round(estimate.upper).toLocaleString()}` : '—';
-                    const width = estimate.upper - estimate.lower;
-                    const relativeWidth = width / Math.max(estimate.mean, 1000);
-                    const confidence = Math.max(0, Math.min(100, (1 - relativeWidth / 0.5) * 100));
-                    this.elements.confidencePercent.textContent = `${Math.round(confidence)}%`;
-                    const barLeft = (estimate.lower / this.totalWords) * 100;
-                    const barWidth = ((estimate.upper - estimate.lower) / this.totalWords) * 100;
-                    const markerPos = (estimate.mean / this.totalWords) * 100;
-                    this.elements.confidenceBar.style.left = `${barLeft}%`;
-                    this.elements.confidenceBar.style.width = `${barWidth}%`;
-                    this.elements.confidenceMarker.style.left = `${markerPos}%`;
-                    const word = this.words[this.currentWordRank - 1] || '—';
-                    this.elements.currentWord.textContent = word;
-                    this.elements.wordRank.textContent = `排名：${this.currentWordRank.toLocaleString()} / ${this.totalWords.toLocaleString()}`;
-                }
-
-                completeTest() {
+                renderProfileResults(profile) {
+                    this.readerProfile = profile;
                     this.isComplete = true;
-                    const estimate = this.getEstimate();
-                    const numTested = this.testedWords.size;
-                    const responses = Array.from(this.testedWords.values());
-                    const numKnown = responses.filter(v => v === 'know').length;
-                    const numUncertain = responses.filter(v => v === 'uncertain').length;
+                    try {
+                        localStorage.setItem('wc_latest_reader_profile', JSON.stringify(profile));
+                    } catch (_) {}
+
                     this.elements.testContainer.style.display = 'none';
                     this.elements.resultsContainer.style.display = 'block';
-                    const finalCount = Math.round(estimate.mean);
-                    this.elements.resultNumber.textContent = finalCount.toLocaleString();
-                    this.elements.resultRange.textContent = `95% 置信区间：${Math.round(estimate.lower).toLocaleString()} — ${Math.round(estimate.upper).toLocaleString()} 个单词`;
-                    this.elements.statWordsTested.textContent = numTested;
-                    this.elements.statAccuracy.textContent = numUncertain > 0 ? `${numKnown} 认识 / ${numUncertain} 不确定` : `${numKnown} / ${numTested}`;
-                    
-                    if (finalCount < 4000) {
-                        this.elements.lowVocabHint.style.display = 'block';
-                    } else {
-                        this.elements.lowVocabHint.style.display = 'none';
-                    }
 
-                    window.lastVocabCount = finalCount;
-                    const filterInput = document.getElementById('vocab-filter');
-                    if (filterInput) {
-                        filterInput.value = finalCount;
-                        filterInput.dispatchEvent(new Event('input', { bubbles: true }));
-                        filterInput.dispatchEvent(new Event('change', { bubbles: true }));
+                    const c25 = profile.core25kEstimate || { low: 0, high: 0, point: 0, poolSize: 21290 };
+                    this.elements.resultNumber.textContent = `${c25.low.toLocaleString()} — ${c25.high.toLocaleString()}`;
+                    this.elements.resultRange.textContent = `中位参考约 ${c25.point.toLocaleString()} 词（前 25k 去重词池 ${ (c25.poolSize || 21290).toLocaleString() } 词）· 下方书表已切换为个人甜区匹配`;
+
+                    const totalKnow = profile.bands.reduce((s, b) => s + (b.know || 0), 0);
+                    const totalUnc = profile.bands.reduce((s, b) => s + (b.uncertain || 0), 0);
+                    const totalUnk = profile.bands.reduce((s, b) => s + (b.unknown || 0), 0);
+                    const spot = profile.spotCheck || profile.spotVerification || { tested: 0, correct: 0, gammaPoint: 1 };
+                    const reg = profile.registerProfile || { label: '均衡' };
+
+                    this.elements.statWordsTested.textContent = spot.tested > 0
+                        ? `${profile.totalTested || 64} + ${spot.tested} 抽检`
+                        : `${profile.totalTested || '已导入'}`;
+                    this.elements.statAccuracy.textContent = `${totalKnow} / ${totalUnc} / ${totalUnk}`;
+                    this.elements.statSpotVerify.textContent = spot.tested > 0
+                        ? `${spot.correct}/${spot.tested} (${Math.round((spot.gammaPoint ?? 1) * 100)}%)`
+                        : '免抽检/外部画像';
+                    this.elements.statRegisterBias.textContent = reg.label || '均衡';
+
+                    const medianRt = spot.medianKnowRtMs || profile.reactionTimeSummary?.medianKnowRtMs || 0;
+                    const hesCnt = spot.hesitantKnowCount ?? profile.reactionTimeSummary?.hesitantCount ?? 0;
+                    const calParts = [];
+                    if (spot.tested > 0) {
+                        calParts.push(`词义抽检：答对 ${spot.correct}/${spot.tested} 题，自评真实度系数 ${((spot.gammaPoint ?? 1) * 100).toFixed(0)}%`);
                     }
-                    // setTimeout(() => {
-                    //     this.elements.embedContainer.style.display = 'none';
-                    // }, 3000);
+                    if (medianRt > 0) {
+                        calParts.push(`反应时中位数 ${medianRt}ms（长犹豫“认识” ${hesCnt} 词已折算下界）`);
+                    }
+                    const cal = profile.readerCalibration;
+                    if (cal && (cal.annotatedExposed > 0 || cal.totalReadWords > 0 || cal.totalExposureTokens > 0)) {
+                        const rw = cal.totalReadWords || cal.totalExposureTokens || cal.annotatedExposed;
+                        calParts.push(`已融合 epub-reader 阅读实测（累计 ${rw.toLocaleString()} 词）`);
+                    } else {
+                        calParts.push('同源打开阅读器阅读后，会自动融合真实悬停查词率');
+                    }
+                    this.elements.calibrationStrip.textContent = calParts.join(' · ');
+
+                    this.elements.bandBarsContainer.innerHTML = profile.bands.map(b => {
+                        const strictPct = (b.pStrict * 100).toFixed(0);
+                        const lenientPct = (b.pLenient * 100).toFixed(0);
+                        const rangeWidth = Math.max(0, (b.pLenient - b.pStrict) * 100).toFixed(1);
+                        const nCnt = b.tested ?? b.n ?? 0;
+                        return `
+                            <div class="vt-band-row">
+                                <div class="vt-band-name">${b.label}</div>
+                                <div class="vt-band-track">
+                                    <div class="vt-band-strict" style="width:${(b.pStrict * 100).toFixed(1)}%"></div>
+                                    <div class="vt-band-range" style="left:${(b.pStrict * 100).toFixed(1)}%;width:${rangeWidth}%"></div>
+                                </div>
+                                <div class="vt-band-meta">${strictPct}%–${lenientPct}% (n=${nCnt})</div>
+                            </div>
+                        `;
+                    }).join('');
+
+                    this.elements.lowVocabHint.style.display = c25.point < 3200 ? 'block' : 'none';
+                    window.lastVocabCount = c25.point;
+
+                    if (window.EnglishSweetSpotProfileBridge) {
+                        window.EnglishSweetSpotProfileBridge.applyReaderProfile(profile, { autoSortByMatch: false });
+                    }
                 }
 
-                restart() {
-                    this.startTest();
+                finishTest() {
+                    const profile = this.computeReaderProfile();
+                    this.renderProfileResults(profile);
+                }
+
+                loadSavedProfileIntoResults() {
+                    try {
+                        const raw = localStorage.getItem('wc_latest_reader_profile');
+                        if (!raw) return;
+                        const saved = JSON.parse(raw);
+                        const telemetry = this.loadReaderTelemetry();
+                        if (telemetry && Array.isArray(saved.bands) && saved.bands.length === COCA_BANDS.length) {
+                            const rawS = [];
+                            const rawP = [];
+                            const rawL = [];
+                            const weights = [];
+                            for (let b = 0; b < COCA_BANDS.length; b++) {
+                                const sb = saved.bands[b];
+                                const baseN = (sb.tested ?? sb.n ?? 4) + 1.2;
+                                const ptBase = sb.pPoint ?? sb.pMid ?? (0.5 * (sb.pStrict + sb.pLenient));
+                                let sVal = sb.pStrict * baseN;
+                                let pVal = ptBase * baseN;
+                                let lVal = sb.pLenient * baseN;
+                                let nTot = baseN;
+                                const telBand = this.extractBandTelemetry(telemetry, b);
+                                if (telBand && telBand.empN > 0) {
+                                    sVal += telBand.empN * Math.max(0.01, telBand.empRate - 0.04);
+                                    pVal += telBand.empN * telBand.empRate;
+                                    lVal += telBand.empN * Math.min(1, telBand.empRate + 0.04);
+                                    nTot += telBand.empN;
+                                }
+                                rawS.push(clampVal(sVal / nTot, 0, 1));
+                                rawP.push(clampVal(Math.max(sVal / nTot, pVal / nTot), 0, 1));
+                                rawL.push(clampVal(Math.max(pVal / nTot, lVal / nTot), 0, 1));
+                                weights.push(nTot);
+                            }
+                            const smS = applyWeakPava(rawS, weights, 0.85);
+                            const smP = applyWeakPava(rawP, weights, 0.85);
+                            const smL = applyWeakPava(rawL, weights, 0.85);
+                            saved.bands = saved.bands.map((sb, b) => {
+                                const pPt = smP[b];
+                                const pSt = Math.min(pPt, smS[b]);
+                                const pLn = Math.max(pPt, smL[b]);
+                                return {
+                                    ...sb,
+                                    pStrict: Number(pSt.toFixed(4)),
+                                    pPoint: Number(pPt.toFixed(4)),
+                                    pLenient: Number(pLn.toFixed(4)),
+                                    pMid: Number(pPt.toFixed(4))
+                                };
+                            });
+                            if (Array.isArray(telemetry.bandAnnotatedExposed)) {
+                                saved.readerCalibration = {
+                                    totalReadWords: Number(telemetry.totalReadWords) || 0,
+                                    annotatedExposed: telemetry.bandAnnotatedExposed.reduce((a, b) => a + (Number(b) || 0), 0),
+                                    hoverLookups: (telemetry.bandHoverLookups || []).reduce((a, b) => a + (Number(b) || 0), 0)
+                                };
+                            }
+                        }
+                        this.renderProfileResults(saved);
+                    } catch (err) {
+                        console.error('Failed to load saved profile:', err);
+                    }
+                }
+
+                async copyReaderProfile() {
+                    if (!this.readerProfile) return;
+                    const text = JSON.stringify(this.readerProfile, null, 2);
+                    try {
+                        await navigator.clipboard.writeText(text);
+                        const orig = this.elements.btnCopyProfile.textContent;
+                        this.elements.btnCopyProfile.textContent = '已复制！';
+                        setTimeout(() => { this.elements.btnCopyProfile.textContent = orig; }, 1800);
+                    } catch (_) {
+                        window.prompt('请复制以下读者词频画像 JSON：', text);
+                    }
+                }
+
+                promptImportProfile() {
+                    const raw = window.prompt('请粘贴从 epub-reader.html 导出的校准后读者画像 JSON：');
+                    if (!raw || !raw.trim()) return;
+                    try {
+                        const parsed = JSON.parse(raw.trim());
+                        if (!parsed || !Array.isArray(parsed.bands) || parsed.bands.length !== COCA_BANDS.length) {
+                            throw new Error('未识别为有效的 8 频段读者画像 JSON');
+                        }
+                        this.renderProfileResults(parsed);
+                    } catch (err) {
+                        alert('导入失败：' + err.message);
+                    }
                 }
             }
 
             const toggleLink = document.getElementById('vocab-test-toggle');
             const embedContainer = document.getElementById('vocab-test-embed');
-            const testInstance = new EmbeddedVocabularyTest();
+            const testInstance = new EmbeddedVocabularyMatcherTest();
+            window.__embeddedVocabMatcher = testInstance;
 
             toggleLink.addEventListener('click', function(e) {
                 e.preventDefault();

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>自适应词汇量测试</title>
+    <title>选书词汇匹配测试</title>
     <style>
         * {
             margin: 0;
@@ -17,14 +17,15 @@
             min-height: 100vh;
             display: flex;
             justify-content: center;
-            align-items: center;
+            align-items: flex-start;
+            padding: 36px 16px;
             color: #fff;
         }
 
         .container {
-            max-width: 600px;
-            width: 90%;
-            padding: 40px;
+            max-width: 720px;
+            width: 100%;
+            padding: 36px;
             background: rgba(255, 255, 255, 0.1);
             backdrop-filter: blur(10px);
             border-radius: 20px;
@@ -34,8 +35,8 @@
 
         h1 {
             text-align: center;
-            margin-bottom: 10px;
-            font-size: 2em;
+            margin-bottom: 8px;
+            font-size: 1.9em;
             background: linear-gradient(90deg, #00d2ff, #3a7bd5);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -44,9 +45,10 @@
 
         .subtitle {
             text-align: center;
-            color: rgba(255, 255, 255, 0.7);
-            margin-bottom: 30px;
-            font-size: 0.95em;
+            color: rgba(255, 255, 255, 0.72);
+            margin-bottom: 28px;
+            font-size: 0.92em;
+            line-height: 1.5;
         }
 
         /* Loading State */
@@ -69,23 +71,35 @@
             to { transform: rotate(360deg); }
         }
 
+        /* Error state */
+        .error {
+            text-align: center;
+            color: #f45c43;
+            padding: 40px 20px;
+        }
+
+        .error-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
         /* Test UI */
         .test-container {
             display: none;
         }
 
         .progress-panel {
-            background: rgba(0, 0, 0, 0.2);
+            background: rgba(0, 0, 0, 0.22);
             border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 30px;
+            padding: 18px 20px;
+            margin-bottom: 28px;
         }
 
         .progress-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
         }
 
         .progress-label {
@@ -96,45 +110,28 @@
         .progress-value {
             font-weight: 600;
             color: #00d2ff;
+            font-size: 0.92em;
         }
 
-        .confidence-bar-container {
-            background: rgba(0, 0, 0, 0.3);
-            border-radius: 10px;
-            height: 30px;
-            position: relative;
+        .progress-bar-track {
+            background: rgba(0, 0, 0, 0.35);
+            border-radius: 8px;
+            height: 12px;
             overflow: hidden;
         }
 
-        .confidence-bar {
-            position: absolute;
+        .progress-bar-fill {
             height: 100%;
+            width: 0%;
             background: linear-gradient(90deg, #3a7bd5, #00d2ff);
-            border-radius: 10px;
-            transition: left 0.3s, width 0.3s;
-        }
-
-        .confidence-marker {
-            position: absolute;
-            height: 100%;
-            width: 3px;
-            background: #fff;
-            border-radius: 2px;
-            transition: left 0.3s;
-        }
-
-        .confidence-labels {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 5px;
-            font-size: 0.75em;
-            color: rgba(255, 255, 255, 0.5);
+            border-radius: 8px;
+            transition: width 0.25s ease;
         }
 
         .word-display {
             text-align: center;
-            padding: 40px 20px;
-            margin-bottom: 30px;
+            padding: 44px 20px;
+            margin-bottom: 24px;
         }
 
         .current-word {
@@ -146,28 +143,28 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
+            word-break: break-word;
         }
 
+        /* Hidden during test to eliminate rank anchoring bias */
         .word-rank {
-            margin-top: 10px;
-            font-size: 0.85em;
-            color: rgba(255, 255, 255, 0.5);
+            display: none;
         }
 
         .button-group {
             display: flex;
-            gap: 15px;
+            gap: 14px;
         }
 
         .btn {
             flex: 1;
-            padding: 18px 24px;
+            padding: 17px 20px;
             border: none;
             border-radius: 12px;
-            font-size: 1.1em;
+            font-size: 1.08em;
             font-weight: 600;
             cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
+            transition: transform 0.18s, box-shadow 0.18s;
         }
 
         .btn:hover {
@@ -184,8 +181,10 @@
             box-shadow: 0 4px 15px rgba(56, 239, 125, 0.3);
         }
 
-        .btn-know:hover {
-            box-shadow: 0 6px 20px rgba(56, 239, 125, 0.4);
+        .btn-uncertain {
+            background: linear-gradient(135deg, #f7971e, #ffd200);
+            color: #333;
+            box-shadow: 0 4px 15px rgba(247, 151, 30, 0.3);
         }
 
         .btn-unknown {
@@ -194,170 +193,408 @@
             box-shadow: 0 4px 15px rgba(235, 51, 73, 0.3);
         }
 
-        .btn-unknown:hover {
-            box-shadow: 0 6px 20px rgba(235, 51, 73, 0.4);
-        }
-
-        .btn-uncertain {
-            background: linear-gradient(135deg, #f7971e, #ffd200);
-            color: #333;
-            box-shadow: 0 4px 15px rgba(247, 151, 30, 0.3);
-        }
-
-        .btn-uncertain:hover {
-            box-shadow: 0 6px 20px rgba(247, 151, 30, 0.4);
-        }
-
         .uncertain-hint {
             text-align: center;
-            font-size: 0.8em;
-            color: rgba(255, 255, 255, 0.5);
-            margin-top: 10px;
+            font-size: 0.82em;
+            color: rgba(255, 255, 255, 0.58);
+            margin-top: 12px;
+        }
+
+        .keyboard-hints {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 0.84em;
+            color: rgba(255, 255, 255, 0.48);
+        }
+
+        kbd {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-family: inherit;
+            margin: 0 3px;
         }
 
         /* Results UI */
         .results-container {
             display: none;
-            text-align: center;
         }
 
-        .result-number {
-            font-size: 4em;
+        .core-estimate-hero {
+            text-align: center;
+            background: rgba(0, 0, 0, 0.24);
+            border: 1px solid rgba(0, 210, 255, 0.22);
+            border-radius: 16px;
+            padding: 22px 18px;
+            margin-bottom: 18px;
+        }
+
+        .core-estimate-label {
+            font-size: 0.95em;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .core-estimate-number {
+            font-size: 3em;
             font-weight: 700;
             background: linear-gradient(90deg, #00d2ff, #3a7bd5);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            margin: 20px 0 10px;
+            margin: 8px 0 6px;
+            font-variant-numeric: tabular-nums;
         }
 
-        .result-range {
-            font-size: 1.2em;
-            color: rgba(255, 255, 255, 0.7);
-            margin-bottom: 30px;
+        .core-estimate-range {
+            font-size: 0.95em;
+            color: rgba(255, 255, 255, 0.82);
+            margin-bottom: 6px;
+            font-variant-numeric: tabular-nums;
         }
 
-        .result-label {
-            font-size: 1.1em;
-            color: rgba(255, 255, 255, 0.6);
-            margin-bottom: 5px;
+        .core-estimate-subnote {
+            font-size: 0.78em;
+            color: rgba(255, 255, 255, 0.52);
+            line-height: 1.45;
+        }
+
+        .section-box {
+            background: rgba(0, 0, 0, 0.22);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .section-title {
+            font-size: 1.05em;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .section-note {
+            font-size: 0.82em;
+            color: rgba(255, 255, 255, 0.62);
+            line-height: 1.5;
+            margin-bottom: 14px;
         }
 
         .stats-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            margin: 30px 0;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .saved-profile-banner {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: rgba(0, 210, 255, 0.1);
+            border: 1px solid rgba(0, 210, 255, 0.28);
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-bottom: 16px;
+            font-size: 0.85em;
+            color: rgba(255, 255, 255, 0.88);
+        }
+
+        .spot-options-grid {
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .btn-spot-choice {
+            width: 100%;
+            text-align: left;
+            padding: 14px 18px;
+            border-radius: 11px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s, transform 0.12s;
+        }
+
+        .btn-spot-choice:hover {
+            background: rgba(0, 210, 255, 0.18);
+            border-color: rgba(0, 210, 255, 0.5);
+            transform: translateY(-1px);
+        }
+
+        .btn-spot-optout {
+            border-color: rgba(255, 210, 0, 0.32);
+            color: #ffd200;
+            background: rgba(247, 151, 30, 0.1);
+        }
+
+        .calibration-strip {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 11px 14px;
+            margin-bottom: 18px;
+            font-size: 0.83em;
+            color: rgba(255, 255, 255, 0.78);
+            line-height: 1.55;
         }
 
         .stat-box {
-            background: rgba(0, 0, 0, 0.2);
+            background: rgba(0, 0, 0, 0.22);
             border-radius: 12px;
-            padding: 15px;
+            padding: 14px 10px;
+            text-align: center;
         }
 
         .stat-value {
-            font-size: 1.5em;
+            font-size: 1.35em;
             font-weight: 600;
             color: #00d2ff;
         }
 
         .stat-label {
-            font-size: 0.85em;
+            font-size: 0.8em;
             color: rgba(255, 255, 255, 0.6);
-            margin-top: 5px;
+            margin-top: 4px;
+        }
+
+        /* Band recognition bars */
+        .band-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 9px;
+            font-size: 0.84em;
+        }
+
+        .band-name {
+            width: 118px;
+            text-align: right;
+            color: rgba(255, 255, 255, 0.78);
+            flex-shrink: 0;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .band-track {
+            flex: 1;
+            height: 16px;
+            background: rgba(0, 0, 0, 0.35);
+            border-radius: 6px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .band-fill-strict {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            background: rgba(56, 239, 125, 0.72);
+            border-radius: 6px 0 0 6px;
+        }
+
+        .band-fill-range {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            background: rgba(255, 210, 0, 0.55);
+        }
+
+        .band-meta {
+            width: 155px;
+            text-align: right;
+            color: rgba(255, 255, 255, 0.72);
+            flex-shrink: 0;
+            font-variant-numeric: tabular-nums;
+            font-size: 0.92em;
+        }
+
+        /* Book Ranking List */
+        .book-input-area {
+            width: 100%;
+            min-height: 92px;
+            background: rgba(0, 0, 0, 0.32);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 10px;
+            padding: 10px 12px;
+            color: #fff;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.82em;
+            resize: vertical;
+            margin-bottom: 10px;
+        }
+
+        .book-input-area:focus {
+            outline: none;
+            border-color: #00d2ff;
+        }
+
+        .small-btn-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .btn-sm {
+            padding: 8px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 0.84em;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .btn-sm:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-sm-primary {
+            background: rgba(0, 210, 255, 0.22);
+            border-color: rgba(0, 210, 255, 0.5);
+        }
+
+        .btn-sm-primary:hover {
+            background: rgba(0, 210, 255, 0.35);
+        }
+
+        .book-rank-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .tier-badge {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-size: 0.78em;
+            font-weight: 600;
+            background: rgba(0, 210, 255, 0.2);
+            color: #00d2ff;
+            margin-right: 8px;
+        }
+
+        .legacy-badge {
+            display: inline-block;
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.74em;
+            background: rgba(247, 151, 30, 0.22);
+            color: #ffd200;
+            margin-left: 6px;
+        }
+
+        .book-title-text {
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        .book-detail-text {
+            font-size: 0.82em;
+            color: rgba(255, 255, 255, 0.68);
+            margin-top: 4px;
+        }
+
+        .book-metric-right {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .book-unk-main {
+            font-size: 1.02em;
+            font-weight: 600;
+            color: #38ef7d;
+        }
+
+        .book-unk-range {
+            font-size: 0.78em;
+            color: rgba(255, 255, 255, 0.56);
+            margin-top: 2px;
+        }
+
+        .footer-actions {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 18px;
         }
 
         .btn-restart {
+            flex: 0 1 auto;
             background: linear-gradient(135deg, #667eea, #764ba2);
             color: #fff;
-            padding: 15px 40px;
+            padding: 13px 34px;
             box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
         }
 
-        .btn-restart:hover {
-            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
-        }
-
-        /* Error state */
-        .error {
-            text-align: center;
-            color: #f45c43;
-            padding: 40px 20px;
-        }
-
-        .error-icon {
-            font-size: 3em;
-            margin-bottom: 15px;
-        }
-
-        /* Keyboard hints */
-        .keyboard-hints {
-            text-align: center;
-            margin-top: 20px;
-            font-size: 0.85em;
-            color: rgba(255, 255, 255, 0.5);
-        }
-
-        kbd {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 4px 10px;
-            border-radius: 6px;
-            font-family: inherit;
-            margin: 0 3px;
+        @media (max-width: 560px) {
+            .container { padding: 22px 16px; }
+            .current-word { font-size: 2.2em; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .band-name { width: 88px; font-size: 0.78em; }
+            .band-meta { width: 120px; font-size: 0.78em; }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>词汇量测试</h1>
-        <p class="subtitle">基于 COCA 词频的自适应词汇量估算</p>
+        <h1>选书词汇匹配测试</h1>
+        <p class="subtitle">基于 COCA 首次出现标尺 · 弱单调平滑 · 词义抽检校准 · 学术/文学双维选书</p>
 
         <!-- Loading State -->
         <div class="loading" id="loading">
             <div class="spinner"></div>
-            <p>正在加载词汇表...</p>
+            <p>正在加载并对齐 COCA 词表...</p>
         </div>
 
         <!-- Error State -->
         <div class="error" id="error" style="display: none;">
-            <div class="error-icon">⚠️</div>
-            <p>词汇表加载失败，请刷新页面。</p>
+            <div class="error-icon">!</div>
+            <p>词表加载失败，请检查网络后刷新页面。</p>
         </div>
 
         <!-- Test UI -->
         <div class="test-container" id="testContainer">
+            <div class="saved-profile-banner" id="savedProfileBanner">
+                <span id="savedProfileText">检测到本地已保存/阅读器校准的词汇画像</span>
+                <button class="btn-sm btn-sm-primary" id="btnUseSavedProfile">直接查看与选书</button>
+            </div>
+
             <div class="progress-panel">
                 <div class="progress-row">
-                    <span class="progress-label">已测试单词</span>
-                    <span class="progress-value" id="wordsTestedCount">0</span>
+                    <span class="progress-label">测试进度</span>
+                    <span class="progress-value" id="wordsTestedCount">0 / 64</span>
                 </div>
                 <div class="progress-row">
-                    <span class="progress-label">当前批次</span>
-                    <span class="progress-value" id="batchProgress">1 / 3</span>
+                    <span class="progress-label">当前抽样阶段</span>
+                    <span class="progress-value" id="stageLabel">第 1 阶段：全频段基线摸底</span>
                 </div>
-                <div class="progress-row">
-                    <span class="progress-label">当前估算</span>
-                    <span class="progress-value" id="currentEstimate">—</span>
-                </div>
-                <div class="progress-row">
-                    <span class="progress-label">估算范围</span>
-                    <span class="progress-value" id="estimateRange">—</span>
-                </div>
-                <div class="progress-row">
-                    <span class="progress-label">置信度</span>
-                    <span class="progress-value" id="confidencePercent">0%</span>
-                </div>
-                <div class="confidence-bar-container">
-                    <div class="confidence-bar" id="confidenceBar"></div>
-                    <div class="confidence-marker" id="confidenceMarker"></div>
-                </div>
-                <div class="confidence-labels">
-                    <span>0</span>
-                    <span>15,000</span>
-                    <span>30,000</span>
-                    <span>45,000</span>
-                    <span>60,000</span>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="progressBarFill"></div>
                 </div>
             </div>
 
@@ -366,100 +603,329 @@
                 <div class="word-rank" id="wordRank"></div>
             </div>
 
-            <div class="button-group">
+            <div class="button-group" id="yesNoGroup">
                 <button class="btn btn-know" id="btnKnow">认识</button>
                 <button class="btn btn-uncertain" id="btnUncertain">不确定</button>
                 <button class="btn btn-unknown" id="btnUnknown">不认识</button>
             </div>
-            <div class="uncertain-hint">眼熟但说不出意思的单词请选不认识</div>
 
-            <div class="keyboard-hints">
+            <div class="spot-options-grid" id="spotOptionsGroup"></div>
+
+            <div class="uncertain-hint" id="testHintText">能直接回想起至少一个常见词义选“认识”；眼熟但拿不准选“不确定”或“不认识”</div>
+
+            <div class="keyboard-hints" id="keyboardHintText">
                 按 <kbd>←</kbd> 或 <kbd>Y</kbd> 认识，<kbd>↓</kbd> 或 <kbd>M</kbd> 不确定，<kbd>→</kbd> 或 <kbd>N</kbd> 不认识
             </div>
         </div>
 
         <!-- Results UI -->
         <div class="results-container" id="resultsContainer">
-            <p class="result-label">您的预估词汇量</p>
-            <div class="result-number" id="resultNumber">—</div>
-            <div class="result-range" id="resultRange">—</div>
+            <div class="core-estimate-hero">
+                <div class="core-estimate-label">前 25,000 常用词池预计认识范围</div>
+                <div class="core-estimate-number" id="coreEstimateMain">—</div>
+                <div class="core-estimate-range" id="coreEstimateRange">—</div>
+                <div class="core-estimate-subnote" id="coreEstimateSubnote">—</div>
+            </div>
 
             <div class="stats-grid">
                 <div class="stat-box">
                     <div class="stat-value" id="statWordsTested">—</div>
-                    <div class="stat-label">测试单词数</div>
+                    <div class="stat-label">自评词数 + 抽检</div>
                 </div>
                 <div class="stat-box">
-                    <div class="stat-value" id="statAccuracy">—</div>
-                    <div class="stat-label">认识单词数</div>
+                    <div class="stat-value" id="statKnownSummary">—</div>
+                    <div class="stat-label">认识 / 不确定 / 不认识</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="statSpotVerify">—</div>
+                    <div class="stat-label">词义抽检核验</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="statRegisterBias">—</div>
+                    <div class="stat-label">体裁词汇倾向</div>
                 </div>
             </div>
 
-            <button class="btn btn-restart" id="btnRestart">重新测试</button>
+            <div class="calibration-strip" id="calibrationSummaryStrip">—</div>
+
+            <div class="section-box">
+                <div class="section-header">
+                    <span class="section-title">一、各词频段认词概率分布（PAVA 弱单调平滑 · 严格下界 — 宽松上界）</span>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <button class="btn-sm btn-sm-primary" id="btnCopyProfile">复制读者词频画像 JSON</button>
+                        <button class="btn-sm" id="btnImportProfile">粘贴阅读器校准画像</button>
+                    </div>
+                </div>
+                <p class="section-note">
+                    绿色条表示经词义抽检、反应时犹豫折算与跨频段弱单调平滑（PAVA）后的严格下界，黄色段表示将“不确定”按上下文半认识计入后的宽松上界。与 <code>epub-reader.html</code> 同源打开时会自动融合真实阅读悬停查词率。
+                </p>
+                <div id="bandBarsContainer"></div>
+            </div>
+
+            <div class="section-box">
+                <div class="section-header">
+                    <span class="section-title">二、候选书籍相对生词密度排序与同档判定</span>
+                </div>
+                <p class="section-note">
+                    粘贴从 <code>epub-word-extractor.html</code> 导出的书籍难度画像 JSON（支持多本书组成的 JSON 数组或每行一个 JSON），也兼容输入旧版粗筛行 <code>书名, P95, P98</code>。当“不确定”解释或抽样误差可能改变两本书的先后顺序时，系统自动将其归为<strong>同档</strong>。
+                </p>
+                <textarea class="book-input-area" id="bookInputArea" placeholder="在此粘贴书籍画像 JSON，或按“书名, P95, P98”每行输入一本旧书..."></textarea>
+                <div class="small-btn-row">
+                    <button class="btn-sm btn-sm-primary" id="btnRankBooks">添加并重新排序</button>
+                    <button class="btn-sm" id="btnLoadDemoBooks">载入示例候选书单</button>
+                    <button class="btn-sm" id="btnClearBooks">清空候选书单</button>
+                </div>
+                <div id="bookRankingContainer"></div>
+            </div>
+
+            <div class="footer-actions">
+                <button class="btn btn-restart" id="btnRestart">重新测试</button>
+            </div>
         </div>
     </div>
 
     <script>
-        // ============================================
-        // Vocabulary Test - Bayesian Adaptive Algorithm
-        // ============================================
+        // ============================================================
+        // Shared 8-Band Schema on Original COCA60000 1-Based Coordinates
+        // Matches epub-word-extractor.html first-occurrence rank ruler
+        // ============================================================
+        const COCA_BANDS = [
+            { id: '1-300',       label: '1–300',         min: 1,     max: 300,   stage1: 8, importance: 0.52 },
+            { id: '301-1000',    label: '301–1,000',     min: 301,   max: 1000,  stage1: 5, importance: 0.19 },
+            { id: '1001-2500',   label: '1,001–2,500',   min: 1001,  max: 2500,  stage1: 4, importance: 0.11 },
+            { id: '2501-5000',   label: '2,501–5,000',   min: 2501,  max: 5000,  stage1: 4, importance: 0.075 },
+            { id: '5001-9000',   label: '5,001–9,000',   min: 5001,  max: 9000,  stage1: 3, importance: 0.045 },
+            { id: '9001-15000',  label: '9,001–15,000',  min: 9001,  max: 15000, stage1: 3, importance: 0.030 },
+            { id: '15001-25000', label: '15,001–25,000', min: 15001, max: 25000, stage1: 2, importance: 0.018 },
+            { id: '25001-60022', label: '25,001–60,022', min: 25001, max: 60022, stage1: 1, importance: 0.012 }
+        ];
 
-        class VocabularyTest {
+        const STAGE1_TOTAL = COCA_BANDS.reduce((s, b) => s + b.stage1, 0); // 30 words
+        const STAGE2_TOTAL = 34; // 34 Neyman-allocated words -> 64 total words
+        const TOTAL_BUDGET = STAGE1_TOTAL + STAGE2_TOTAL;
+        const SPOT_CHECK_MAX = 6; // Up to 6 lightweight meaning verification items
+        const SPOT_BAND_SENSITIVITY = [0.35, 0.60, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0];
+
+        // Shared Coxhead AWL + NAWL academic word-family set in COCA 1,001–15,000 (matches epub-word-extractor.html)
+        const ACADEMIC_WORDS_RAW = 'abandon abandoned abandonment abstract academic academically academy access accessible accessory accommodate accompany accompanying accumulate accumulated accurate achieve acknowledge acknowledged acknowledgment acquire adapt adaptation adapter adaptive adequate adjacent adjust adjustable adjustment advocate aggregate aid albeit allocate alter alteration altered alternative ambiguous amend amendment analogy analytical analyze annual anomaly anthology anthropological anthropologist anthropology anticipate anticipated apology apparatus apparent appreciate appreciative appropriate approximate arbitrary archaeological archaeology aristocracy aristocratic aspect assemble assembled assess assessment assign assigned assignment assist assistance assisted assume assurance assure assured attach attachment attain attainment attitude attributable attribute autonomy aware behalf bias bilateral biological biology biotechnology bond brief briefing bulk bureaucracy bureaucratic capable capacity capitalism capitalist catalyst category causality cease census channel chapter chart charter chemical chronological chronology circumstance cite civil civility clarify classic classical clause coalition code cognitive coherent coincide coincidence collapse colleague colonial colonialism commence comment commentary commission commissioner commit commitment commodity communicate communicator communism comparative compatible compensate compensatory competence compilation compile complement complementary complex complexity compliance component compound comprehensive comprise computation computational compute computing conceivable conceive concentrate concentrated concept conceptual conceptualize conclude concurrent conduct conductor confer confine confirm confirmation conflict conflicting conform conformity consensus consent considerable consist constant constituent constitute constitutional constrain constraint construct constructive consult consultation consulting consume consumer contact contemporary context continuum contract contracting contractor contradict contradictory contrary contrast contrasting contribute contributing contributor controversy convene convention conversation converse convert converted convertible convince convinced convincing cooperate cooperative coordinate coordinated coordinator core corporate correlation correspond correspondence corresponding cosmology cosmopolitan credibility credit creditor criteria critique crucial currency curriculum cycle debate decline declining deduce deduction define defined defining definite definition definitive democracy demographic demonstrate demonstrator denote deny depress depressed depressing depressive deregulation derive detect detective detector determinant deviate device devote devoted dialectic dichotomy differentiate dimension diminish diminished diminishing discourse discrete discriminate discriminatory disparity displace displaced display disposable disposal dispose disposition dissertation distinct distinctive distort distorted distribute distributor diverse diversity doctrinal doctrine document documentary documentation dogma domain domestic domestically dominate draft drama duration dynamic ecological ecology economics economist ecosystem edit efficacy egalitarian element elemental elementary eliminate elite emerge emergence emerging emphasis empirical enable encompass encounter enforce enhance enhanced enormous ensure enterprise entity epistemological equate equator equilibrium equip equipment equitable equivalent erode erratic error estate ethic ethical ethically ethnic ethnically ethnicity evaluate eventual evident evolutionary evolve evolving exceed exclude exhibit exhibitor expand expanded expanding expenditure explicit exploit exploitation export exporter expose exposed exposition external extract extrapolate facilitate facilitator fascism feature federation fee feminist file finance financing finite fiscal flexible fluctuate format formative formula formulation forthcoming found foundation founder founding fragmentation framework function functional functioning fundamental fundamentalism fundamentalist furthermore futuristic gender generate generating generation generational generator geological geology geometric geopolitical globalization globe governance grade grant guarantee guaranteed guideline hegemony hence hierarchy highlight homogeneous humanities hypothesis hypothetical identical ideological ideology ignorant illustrate illustrator immigrate imperialism implement implementation implicate implicit imply impose imposing imposition incentive incidence inclination incline inclined income incoming incorporate incremental index indicator indigenous induce induction industrialization inequality inevitable infer inference inflation infrastructure inherent inhibit inhibitor initial initiate initiative injure injured input insert insight inspect inspector instance institute institutionalize instruct instructive instructor instrumental integral integrate integrated integrative integrity intelligence intense intensity intensive interact interactive interdisciplinary intermediary intermediate internal internalize interpret interpretation interpreter interpretive interval intervene intervening intervention intrinsic intrinsically invest investigate investigative investigator investing investment investor invoke isolate isolated item journal journalism journalist jurisdiction justify label labeled labor laborer layer layered lecture lecturer legislate legislative legislator legitimacy legitimate levy liberal liberalism license licensed licensing likewise linguistic link literacy locate logic logical logically magistrate mandate mandatory manipulate manipulative manual margin marginal marginalize marginally mature maturity maximize mechanism mediate mediator medium mental mentality metaphor metaphorical methodological methodology migrate migratory minimal minimize minimum ministry minor minority mobilization mobilize mode modernization modify monetary monitor monitoring monopoly morality motivation motive multilateral mutual mythology nationalism negate negative neurological neutral neutrality neutralize nevertheless nonetheless norm normal normalize normative notion notwithstanding nuclear objective objectivity obtain obvious occupy odd offset ongoing option optional orient oriental orientation orthodoxy outcome output overall overlap overseas panel panelist paradigm paradoxical paragraph parallel parameter participate participating participatory partner passive pathological pathology pedagogy perceive perceived periphery persist persistence perspective phase phenomenon philosophical philosophy physiological physiology pluralism plus polarization populace portion pose positive postcolonial potential practitioner pragmatic pragmatism precede precedence precedent preceding precise predicament predict predictable predicted predictive predictor predominant preliminary presume presuppose previous primary prime principal principle prior priority privatization proceed professional professionalism prohibit proliferation promote promoter propaganda proportion proportional proposition prospect prospective protocol psychological psychology publication publish published publisher publishing purchase purchaser purchasing pursue qualitative quantitative quote radical random ratio rational rationality rationalize react reactive reactor reciprocity recover redistribution referendum refinance refine refined regime register registered regression regulate regulated regulator regulatory reinforce reject relativism relax relaxation relaxed relaxing release relevant reluctance rely repertoire republic reside residence resolve restoration restore restored restoring restrain restrict restricted restrictive retain revenue reversal reverse revise revised revolution revolutionary revolutionize rhetoric rhetorical rigid rigor rigorous route sanction scenario schedule scheduled scheduling scheme scope sector secure select selected selective sequence sequencing shift shifting simulate simulated simulator so-called sociological sociology sole somewhat sovereignty specify speculative sphere stable statistic statistical statistically status straightforward stress stressor subjectivity submit subordinate subsequent subsidy substantiate substitute successor sufficient sum summary supplement supplemental survey surveyor survival survive surviving survivor suspend suspended sustain sustainable sustained symbol symbolic symbolism symbolize synthesis systemic tape target targeted task taxonomy technical technique technological temporal temporary tense tenure terminate terminology text theme theological theology theoretical thereby thesis topic topical totalitarian trace tradition traditionally trajectory transfer transform transformation transit transmit transnational transport transportation treatise trend trigger ultimate undergo underlie undertake undertaking uniform uniformed uniformity unify unifying unique utilization utilize valid validation validity variable variance vary vehicle version via violate virtual visible vision visionary visual visualize volume voluntary welfare whereas whereby widespread';
+        const ACADEMIC_WORD_SET = new Set(ACADEMIC_WORDS_RAW.split(' '));
+
+        // Clean built-in bilingual glossary (offline fallback across all 8 COCA bands; supplemented non-blockingly by EPUBReaderDB / ECDICT)
+        const OFFLINE_SPOT_GLOSSARY = {
+            abide: '停留、遵守', able: '能干的、能够的', accept: '接受、承认', accumulator: '积聚者、蓄能器',
+            acquaintance: '认识、相识者', adjust: '调整、适应', advise: '劝告、通知', affair: '事件、事务',
+            aftershock: '余震', agency: '代理机构', agree: '同意、赞成', agreeable: '令人愉快的',
+            anode: '阳极、正极', applicable: '合适的、适用的', apposite: '贴切的、恰当的', asexual: '无性的',
+            asset: '资产、优势', astonished: '吃惊的', atmosphere: '大气、氛围', audibility: '清晰度、可闻度',
+            autocracy: '独裁统治', badly: '严重地、恶劣地', barrage: '弹幕、密集火力', basal: '基础的、基本的',
+            battering: '猛击、撞击', battle: '战役、战斗', believe: '相信、认为', below: '在下面',
+            biologically: '生物学上', biopic: '传记片', blank: '空白、茫然的', blooming: '盛开的',
+            blue: '蓝色、忧郁的', breakage: '破损、裂口', breakfast: '早餐', breathing: '呼吸',
+            cable: '电缆、缆绳', calculation: '计算、权衡', call: '呼叫、拜访', castle: '城堡',
+            casualness: '随意、漫不经心', caustically: '尖刻地、讥讽地', caution: '小心、警告', center: '中心',
+            century: '世纪、百年', champagne: '香槟酒', charge: '指控、收费', chickweed: '繁缕草',
+            client: '客户、委托人', cockroach: '蟑螂', coercion: '强迫、威压', communique: '公报',
+            company: '公司、陪伴', compassionate: '富有同情心的', congregate: '集合、聚集', consistently: '一贯地、始终',
+            contaminated: '受污染的', cortical: '皮层的', costless: '无成本的', crash: '猛撞、坠毁',
+            creditor: '债权人', crone: '干瘪老妇', cufflink: '袖扣', dampen: '弄湿、抑制',
+            deal: '交易、处理', decade: '十年', decently: '得体地、像样地', definitive: '权威的、最终的',
+            demarcate: '划界、区分', democrat: '民主主义者', describe: '描述、形容', difference: '差异、分歧',
+            dimension: '维度、尺寸', directorate: '董事会、管理局', discursively: '散漫地、推论地', disseminate: '散布、传播',
+            dissertation: '学位论文', distinguish: '区分、辨别', dust: '灰尘、粉末', easygoing: '随和的',
+            erode: '侵蚀、削弱', exactly: '确切地、恰好', expect: '预期、盼望', exploit: '开发、利用',
+            exploration: '探索、勘探', exploratory: '探索性的', facsimile: '摹本、传真', family: '家庭、家族',
+            fawn: '小鹿、奉承', final: '最终的、决赛', find: '发现、找到', finely: '精细地、优雅地',
+            finger: '手指', fleet: '舰队、车队', flit: '掠过、轻快飞过', floating: '漂浮的、流动的',
+            floor: '地板、楼层', formation: '形成、编队', former: '从前的、前者', frustrate: '挫败、使懊恼',
+            frustrated: '沮丧的、受挫的', gangrene: '坏疽', general: '普遍的、将军', girl: '女孩',
+            glass: '玻璃、水杯', government: '政府', group: '群体、团队', guess: '猜测',
+            guide: '向导、指南', halftime: '中场休息', happen: '发生、碰巧', harbor: '港口、庇护',
+            have: '拥有、进行', heaven: '天堂', help: '帮助', hesitant: '犹豫的、迟疑的',
+            highly: '高度地、非常', hilltop: '山顶', homicide: '凶杀、杀人', hoot: '鸣响、哄笑',
+            hypothesis: '假说、假设', importance: '重要性', inadequacy: '不足、不称职', inconvenience: '不便、麻烦',
+            indulgently: '宽容地、纵容地', industry: '工业、勤奋', infrequent: '罕见的、稀少的', instigate: '煽动、发起',
+            interceptor: '拦截机、截击者', interview: '面试、采访', intoxication: '陶醉、醉酒', invincible: '不可战胜的',
+            involve: '涉及、卷入', itinerary: '行程、路线', jurisdiction: '司法权、管辖权', keep: '保持、维持',
+            kinswoman: '女性亲属', knee: '膝盖', knitwear: '针织衫', large: '巨大的、广泛的',
+            lecture: '讲座、训诫', lifetime: '一生、终生', like: '相似的、喜欢', malaria: '疟疾',
+            many: '许多的', mercury: '水银、水星', methylene: '亚甲基', might: '力量、可能',
+            milieu: '社会环境、氛围', minimalism: '极简主义', mitigate: '缓解、减轻', mixed: '混合的',
+            mood: '情绪、气氛', mother: '母亲', move: '移动、搬迁', noisily: '喧闹地',
+            northeastern: '东北部的', occasionally: '偶尔、间或', office: '办公室、公职', ordnance: '军械、火炮',
+            otherwise: '否则、另外', outgrowth: '自然结果、副产物', panic: '恐慌、惊慌', paradigm: '范式、典范',
+            parliamentarian: '国会议员', patch: '补丁、小块土地', pendant: '吊坠、垂饰', perfection: '完美、极致',
+            performer: '表演者', peripheral: '外围的、次要的', perpetuation: '延续、永存', personify: '拟人化、化身',
+            pertain: '属于、关于', piety: '虔诚、孝敬', pipe: '管道、烟斗', planning: '规划、筹划',
+            plant: '植物、工厂', pleased: '高兴的、满意的', plenty: '充足、大量', polity: '政体、国家组织',
+            possible: '可能的', postcard: '明信片', price: '价格、代价', prison: '监狱',
+            problem: '问题、难题', proceed: '继续进行、着手', program: '程序、节目', publish: '出版、发表',
+            pupil: '小学生、瞳孔', pyre: '火葬柴堆', quantum: '量子、定量', readout: '读数、数据显示',
+            really: '真正地、确实', rear: '后部、抚养', recover: '恢复、找回', refined: '精致的、提炼的',
+            registry: '登记处、注册表', relapse: '旧病复发、倒退', relate: '关联、讲述', relentless: '不懈的、无情的',
+            reluctant: '不情愿的、勉强的', removal: '移除、免职', reserve: '储备、预订', restart: '重新开始',
+            reunion: '重聚、团聚', riboflavin: '核黄素', roam: '漫游、徜徉', root: '根源、树根',
+            rusty: '生锈的、荒疏的', secret: '秘密', sentinel: '哨兵、守卫', share: '分享、份额',
+            shortcoming: '缺点、短处', shiver: '颤抖、战栗', silica: '二氧化硅、硅石', skeletal: '骨骼的、骨瘦如柴的',
+            social: '社会的、社交的', sofa: '沙发', soothing: '抚慰的、舒缓的', specifically: '明确地、专门地',
+            spittle: '唾沫', split: '分裂、劈开', staff: '全体职员', state: '状态、国家',
+            step: '步骤、脚步', stolidly: '木然地、沉着地', story: '故事、报道', study: '研究、书房',
+            subsequent: '随后的、后来的', such: '这样的', sunflower: '向日葵', supper: '晚餐',
+            survey: '调查、勘测', suspenders: '背带、吊袜带', take: '拿取、采取', tangent: '切线、离题',
+            teak: '柚木', thermal: '热量的、保暖的', think: '思考、认为', thinking: '思维、见解',
+            threshold: '门槛、临界点', tightly: '紧紧地', timing: '时机、计时', tractable: '易处理的、温顺的',
+            transplantation: '移植、迁徙', tribute: '致敬、贡品', tricky: '棘手的、狡猾的', trigger: '触发、扳机',
+            trilobite: '三叶虫', ubiquitous: '无处不在的', unanimous: '全体一致的', under: '在下面、低于',
+            ungrateful: '忘恩负义的', vengeance: '复仇', verdict: '裁决、定论', very: '非常、正是',
+            viciousness: '恶毒、凶残', wander: '漫步、走神', want: '想要、缺乏', weather: '天气、经受住',
+            whirl: '旋转、眩晕', whisper: '低语、耳语', white: '白色的', will: '意志、遗嘱',
+            winner: '获胜者', witless: '愚蠢的', woman: '女性', wonderful: '精彩的、极好的',
+            work: '工作、作品', would: '将会、愿意', wrapping: '包装纸', writhe: '扭动、翻滚'
+        };
+
+        const DICT_CDN_URLS = [
+            'https://cdn.jsdelivr.net/gh/weirany/ecdict_json_import@master/words_bnc_only.json',
+            'https://raw.githubusercontent.com/weirany/ecdict_json_import/master/words_bnc_only.json'
+        ];
+
+        const DEMO_BOOKS = [
+            {
+                schema: 'wc-book-vocab-profile-v2',
+                title: '示例：分级桥梁故事书 (Graded Story)',
+                totalTokens: 25000,
+                bands: [
+                    { id: '1-300', share: 0.6163, academicShare: 0.0 },
+                    { id: '301-1000', share: 0.2137, academicShare: 0.0 },
+                    { id: '1001-2500', share: 0.0944, academicShare: 0.0085 },
+                    { id: '2501-5000', share: 0.0378, academicShare: 0.0032 },
+                    { id: '5001-9000', share: 0.0159, academicShare: 0.0009 },
+                    { id: '9001-15000', share: 0.0080, academicShare: 0.0003 },
+                    { id: '15001-25000', share: 0.0040, academicShare: 0.0 },
+                    { id: '25001-60022', share: 0.0020, academicShare: 0.0 }
+                ],
+                midBandAcademicRatio: 0.0826,
+                entityShare: 0.0059,
+                oovShare: 0.0020
+            },
+            {
+                schema: 'wc-book-vocab-profile-v2',
+                title: '示例：儿童奇幻小说 (高频对话多，文学描写与造词多)',
+                totalTokens: 78000,
+                bands: [
+                    { id: '1-300', share: 0.5856, academicShare: 0.0 },
+                    { id: '301-1000', share: 0.2067, academicShare: 0.0 },
+                    { id: '1001-2500', share: 0.0866, academicShare: 0.0042 },
+                    { id: '2501-5000', share: 0.0374, academicShare: 0.0019 },
+                    { id: '5001-9000', share: 0.0217, academicShare: 0.0008 },
+                    { id: '9001-15000', share: 0.0157, academicShare: 0.0004 },
+                    { id: '15001-25000', share: 0.0108, academicShare: 0.0 },
+                    { id: '25001-60022', share: 0.0059, academicShare: 0.0 }
+                ],
+                midBandAcademicRatio: 0.0452,
+                entityShare: 0.0158,
+                oovShare: 0.0138
+            },
+            {
+                schema: 'wc-book-vocab-profile-v2',
+                title: '示例：大众社科畅销书 (中频学术词密集，生僻造词极少)',
+                totalTokens: 64000,
+                bands: [
+                    { id: '1-300', share: 0.5528, academicShare: 0.0 },
+                    { id: '301-1000', share: 0.1992, academicShare: 0.0 },
+                    { id: '1001-2500', share: 0.1145, academicShare: 0.0390 },
+                    { id: '2501-5000', share: 0.0717, academicShare: 0.0265 },
+                    { id: '5001-9000', share: 0.0339, academicShare: 0.0112 },
+                    { id: '9001-15000', share: 0.0129, academicShare: 0.0038 },
+                    { id: '15001-25000', share: 0.0060, academicShare: 0.0 },
+                    { id: '25001-60022', share: 0.0030, academicShare: 0.0 }
+                ],
+                midBandAcademicRatio: 0.3455,
+                entityShare: 0.0040,
+                oovShare: 0.0020
+            },
+            {
+                legacy: true,
+                title: '示例旧书数据：经典悬疑小说 (仅含 P95/P98)',
+                p95: 6260,
+                p98: 12815
+            }
+        ];
+
+        function nowPerf() {
+            return (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+        }
+
+        const BAD_GLOSS_RE = /人名|姓氏|地名|过去式|过去分词|现在分词|复数|比较级|最高级|缩写|字母/;
+
+        function cleanDictTranslation(rawTr) {
+            if (!rawTr || typeof rawTr !== 'string') return null;
+            const norm = rawTr.replace(/\\r\\n/g, '\n').replace(/\\n/g, '\n');
+            const lines = norm.split('\n').map((s) => s.trim()).filter(Boolean);
+            const parts = [];
+            for (const line of lines) {
+                if (/^(abbr\.|int\.|pron\.|art\.|prep\.|conj\.|num\.)/i.test(line)) continue;
+                if (BAD_GLOSS_RE.test(line)) continue;
+                let p = line.replace(/^[a-zA-Z]+\.\s*/, '');
+                p = p.replace(/\[[^\]]*\]|\([^)]*\)|（[^）]*）/g, '');
+                if (/[A-Za-z]{2,}/.test(p)) continue;
+                const segs = p.split(/[；;,，、]/).map((s) => s.replace(/^[.\s:：。]+|[.\s:：。]+$/g, '').trim());
+                for (const seg of segs) {
+                    if (seg.length >= 2 && seg.length <= 9 && /^[\u4e00-\u9fff]+$/.test(seg) && !BAD_GLOSS_RE.test(seg)) {
+                        if (!parts.includes(seg)) parts.push(seg);
+                    }
+                    if (parts.length >= 2) break;
+                }
+                if (parts.length >= 2) break;
+            }
+            return parts.length > 0 ? parts.slice(0, 2).join('、').slice(0, 15) : null;
+        }
+
+        class VocabularyBookMatcherTest {
             constructor() {
-                this.words = [];
-                this.totalWords = 0;
-                
-                // Bayesian inference parameters
-                this.k = 800; // Transition smoothness
-                this.binSize = 100; // Discretize vocabulary sizes into bins
-                this.numBins = 0;
-                this.logPosterior = []; // Log probabilities for numerical stability
-                
-                // Test state
-                this.testedWords = new Map(); // rank -> known (boolean)
-                this.currentWordRank = 0;
+                this.bandPools = COCA_BANDS.map(() => []);
+                this.bandCdfs = COCA_BANDS.map(() => []);
+                this.rawLineCount = 0;
+                this.uniqueValidCount = 0;
+
+                // Glossary & background ECDICT cache for Stage 3 meaning spot-checks
+                this.glossMap = new Map(Object.entries(OFFLINE_SPOT_GLOSSARY));
+                this.bgDictLoaded = false;
+
+                // Deduplication & anti-repeat tracking
+                this.testedSpellings = new Set();
+                this.testedRanks = new Set();
+                this.responses = []; // [{ word, rank, bandIndex, isAcademic, response, rtMs }]
+
+                // Stage 3 spot-check state
+                this.spotQueue = []; // [{ word, rank, bandIndex, responseIdx, correctGloss, choices }]
+                this.spotIndex = 0;
+                this.spotResults = [];
+
+                // Per-band counters
+                this.bandStats = [];
+                this.queue = [];
+                this.queueIndex = 0;
+                this.stage = 1; // 1 = baseline, 2 = Neyman adaptive, 3 = meaning spot-check
                 this.isComplete = false;
-                
-                // Batch sampling parameters (reduces randomness by updating after multiple samples)
-                // Early batches are larger to quickly narrow down the estimate
-                this.initialBatchSize = 8; // First batch size
-                this.minBatchSize = 1; // Minimum batch size for later batches
-                this.batchCount = 0; // Number of batches completed
-                this.pendingResponses = []; // Accumulate responses: [{rank, response}]
-                this.currentBatch = []; // Current batch of words to test
-                this.currentBatchIndex = 0; // Index within current batch
-                
-                // Stopping criteria
-                this.minWords = 10;
-                this.maxWords = 200;
-                this.targetConfidenceWidth = 0.10; // 10% of estimate
-                
-                // Boundary validation state
-                this.boundaryValidationDone = false;
-                this.boundaryValidationInProgress = false;
-                this.boundaryValidationResults = []; // Track results of boundary checks
-                
-                // Error tolerance parameters (accounts for user mistakes)
-                // slip: probability of saying "don't know" when actually knowing
-                // guess: probability of saying "know" when actually not knowing
-                this.slip = 0.02;  // 2% chance of accidental "don't know"
-                this.guess = 0.10; // 10% chance of accidental "know" (or lucky guess)
-                
-                // UI elements
+                this.itemShownAt = 0;
+
+                // Candidate books stored in localStorage
+                this.candidateBooks = this.loadStoredBooks();
                 this.elements = {};
-                
+
                 this.init();
             }
 
             async init() {
                 this.cacheElements();
                 this.bindEvents();
-                
+
                 try {
                     await this.loadWordList();
                     this.startTest();
+                    // Load full dictionary non-blockingly in background for richer Stage 3 spot-checks
+                    setTimeout(() => { this.loadBackgroundGlosses(); }, 120);
                 } catch (error) {
-                    console.error('Failed to initialize:', error);
+                    console.error('Failed to initialize vocabulary test:', error);
                     this.showError();
                 }
             }
@@ -470,23 +936,38 @@
                     error: document.getElementById('error'),
                     testContainer: document.getElementById('testContainer'),
                     resultsContainer: document.getElementById('resultsContainer'),
+                    savedProfileBanner: document.getElementById('savedProfileBanner'),
+                    savedProfileText: document.getElementById('savedProfileText'),
+                    btnUseSavedProfile: document.getElementById('btnUseSavedProfile'),
                     wordsTestedCount: document.getElementById('wordsTestedCount'),
-                    batchProgress: document.getElementById('batchProgress'),
-                    currentEstimate: document.getElementById('currentEstimate'),
-                    estimateRange: document.getElementById('estimateRange'),
-                    confidencePercent: document.getElementById('confidencePercent'),
-                    confidenceBar: document.getElementById('confidenceBar'),
-                    confidenceMarker: document.getElementById('confidenceMarker'),
+                    stageLabel: document.getElementById('stageLabel'),
+                    progressBarFill: document.getElementById('progressBarFill'),
                     currentWord: document.getElementById('currentWord'),
                     wordRank: document.getElementById('wordRank'),
+                    yesNoGroup: document.getElementById('yesNoGroup'),
+                    spotOptionsGroup: document.getElementById('spotOptionsGroup'),
+                    testHintText: document.getElementById('testHintText'),
+                    keyboardHintText: document.getElementById('keyboardHintText'),
                     btnKnow: document.getElementById('btnKnow'),
                     btnUncertain: document.getElementById('btnUncertain'),
                     btnUnknown: document.getElementById('btnUnknown'),
                     btnRestart: document.getElementById('btnRestart'),
-                    resultNumber: document.getElementById('resultNumber'),
-                    resultRange: document.getElementById('resultRange'),
+                    coreEstimateMain: document.getElementById('coreEstimateMain'),
+                    coreEstimateRange: document.getElementById('coreEstimateRange'),
+                    coreEstimateSubnote: document.getElementById('coreEstimateSubnote'),
                     statWordsTested: document.getElementById('statWordsTested'),
-                    statAccuracy: document.getElementById('statAccuracy')
+                    statKnownSummary: document.getElementById('statKnownSummary'),
+                    statSpotVerify: document.getElementById('statSpotVerify'),
+                    statRegisterBias: document.getElementById('statRegisterBias'),
+                    calibrationSummaryStrip: document.getElementById('calibrationSummaryStrip'),
+                    bandBarsContainer: document.getElementById('bandBarsContainer'),
+                    btnCopyProfile: document.getElementById('btnCopyProfile'),
+                    btnImportProfile: document.getElementById('btnImportProfile'),
+                    bookInputArea: document.getElementById('bookInputArea'),
+                    btnRankBooks: document.getElementById('btnRankBooks'),
+                    btnLoadDemoBooks: document.getElementById('btnLoadDemoBooks'),
+                    btnClearBooks: document.getElementById('btnClearBooks'),
+                    bookRankingContainer: document.getElementById('bookRankingContainer')
                 };
             }
 
@@ -494,621 +975,1252 @@
                 this.elements.btnKnow.addEventListener('click', () => this.respond('know'));
                 this.elements.btnUncertain.addEventListener('click', () => this.respond('uncertain'));
                 this.elements.btnUnknown.addEventListener('click', () => this.respond('unknown'));
-                this.elements.btnRestart.addEventListener('click', () => this.restart());
-                
+                this.elements.btnRestart.addEventListener('click', () => this.startTest());
+
+                this.elements.btnUseSavedProfile.addEventListener('click', () => this.openSavedProfileDirectly());
+                this.elements.btnCopyProfile.addEventListener('click', () => this.copyReaderProfile());
+                this.elements.btnImportProfile.addEventListener('click', () => this.promptImportProfile());
+                this.elements.btnRankBooks.addEventListener('click', () => this.handleAddBooks());
+                this.elements.btnLoadDemoBooks.addEventListener('click', () => {
+                    this.candidateBooks = JSON.parse(JSON.stringify(DEMO_BOOKS));
+                    this.saveStoredBooks();
+                    this.renderBookRanking();
+                });
+                this.elements.btnClearBooks.addEventListener('click', () => {
+                    this.candidateBooks = [];
+                    this.saveStoredBooks();
+                    this.renderBookRanking();
+                });
+
                 document.addEventListener('keydown', (e) => {
                     if (this.isComplete) return;
+                    if (e.target && (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT')) return;
+                    if (this.stage === 3) {
+                        if (['1', '2', '3', '4'].includes(e.key)) {
+                            e.preventDefault();
+                            this.respondSpotCheck(parseInt(e.key, 10) - 1);
+                        }
+                        return;
+                    }
                     if (e.key === 'ArrowLeft' || e.key === 'y' || e.key === 'Y') {
+                        e.preventDefault();
                         this.respond('know');
                     } else if (e.key === 'ArrowDown' || e.key === 'm' || e.key === 'M') {
+                        e.preventDefault();
                         this.respond('uncertain');
                     } else if (e.key === 'ArrowRight' || e.key === 'n' || e.key === 'N') {
+                        e.preventDefault();
                         this.respond('unknown');
                     }
                 });
             }
 
+            async loadBackgroundGlosses() {
+                if (this.bgDictLoaded) return;
+                // 1. Try reading shared IndexedDB cache populated by epub-reader.html (EPUBReaderDB -> offlineDict)
+                try {
+                    if (typeof indexedDB !== 'undefined') {
+                        const cachedObj = await new Promise((resolve) => {
+                            const req = indexedDB.open('EPUBReaderDB');
+                            req.onerror = () => resolve(null);
+                            req.onsuccess = () => {
+                                try {
+                                    const db = req.result;
+                                    if (!db.objectStoreNames.contains('offlineDict')) {
+                                        db.close();
+                                        resolve(null);
+                                        return;
+                                    }
+                                    const tx = db.transaction('offlineDict', 'readonly');
+                                    const getReq = tx.objectStore('offlineDict').get('ecdict');
+                                    getReq.onsuccess = () => {
+                                        db.close();
+                                        resolve(getReq.result?.data || null);
+                                    };
+                                    getReq.onerror = () => { db.close(); resolve(null); };
+                                } catch (_) { resolve(null); }
+                            };
+                        });
+                        if (cachedObj && typeof cachedObj === 'object') {
+                            for (const [w, tr] of Object.entries(cachedObj)) {
+                                const lw = w.toLowerCase();
+                                if (!this.glossMap.has(lw)) {
+                                    const cl = cleanDictTranslation(tr);
+                                    if (cl) this.glossMap.set(lw, cl);
+                                }
+                            }
+                            if (this.glossMap.size > 1000) {
+                                this.bgDictLoaded = true;
+                                return;
+                            }
+                        }
+                    }
+                } catch (_) { /* fallback to CDN */ }
+
+                // 2. Non-blocking CDN load of ECDICT BNC subset
+                for (const url of DICT_CDN_URLS) {
+                    try {
+                        const resp = await fetch(url);
+                        if (!resp.ok) continue;
+                        const data = await resp.json();
+                        if (Array.isArray(data)) {
+                            for (const item of data) {
+                                if (!item.word || !item.translation || /^[A-Z]/.test(item.word)) continue;
+                                const lw = item.word.toLowerCase().trim();
+                                if (!this.glossMap.has(lw)) {
+                                    const cl = cleanDictTranslation(item.translation);
+                                    if (cl) this.glossMap.set(lw, cl);
+                                }
+                            }
+                        }
+                        this.bgDictLoaded = true;
+                        return;
+                    } catch (_) { /* fallback to built-in OFFLINE_SPOT_GLOSSARY */ }
+                }
+            }
+
+            // Load COCA60000.txt using exact same first-occurrence 1-based rank rule as epub-word-extractor.html & epub-reader.html
             async loadWordList() {
                 const response = await fetch('https://huiget.github.io/COCA60000.txt');
-                if (!response.ok) throw new Error('Failed to fetch word list');
-                
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
                 const text = await response.text();
-                this.words = text.split('\n')
-                    .map(line => line.trim())
-                    .filter(word => word.length > 0);
-                
-                this.totalWords = this.words.length;
-                this.numBins = Math.ceil(this.totalWords / this.binSize);
-                
-                console.log(`Loaded ${this.totalWords} words`);
+                const lines = text.split(/\r?\n/);
+                this.rawLineCount = lines.length;
+
+                const seenSpellings = new Set();
+                this.bandPools = COCA_BANDS.map(() => []);
+
+                for (let i = 0; i < lines.length; i++) {
+                    const word = lines[i].trim();
+                    if (!word) continue;
+
+                    const lowerWord = word.toLowerCase();
+                    if (seenSpellings.has(lowerWord)) continue;
+                    seenSpellings.add(lowerWord);
+
+                    if (!/^[a-z]+(-[a-z]+)*$/.test(lowerWord)) continue;
+
+                    const rank = i + 1;
+                    const bandIdx = this.findBandIndex(rank);
+                    if (bandIdx !== -1) {
+                        const isAcademic = ACADEMIC_WORD_SET.has(lowerWord);
+                        this.bandPools[bandIdx].push({ word: lowerWord, rank, bandIndex: bandIdx, isAcademic });
+                        this.uniqueValidCount++;
+                    }
+                }
+
+                // Precompute Zipf token-frequency CDF 1 / (rank + 15) within each band
+                this.bandCdfs = this.bandPools.map((pool) => {
+                    const weights = pool.map((entry) => 1 / (entry.rank + 15));
+                    const total = weights.reduce((a, b) => a + b, 0);
+                    let cum = 0;
+                    return weights.map((w) => {
+                        cum += w / total;
+                        return cum;
+                    });
+                });
+            }
+
+            findBandIndex(rank) {
+                for (let i = 0; i < COCA_BANDS.length; i++) {
+                    if (rank >= COCA_BANDS[i].min && rank <= COCA_BANDS[i].max) {
+                        return i;
+                    }
+                }
+                return -1;
+            }
+
+            // Sample one untested word from bandIdx proportional to Zipf frequency, with optional register/glossary constraints
+            drawWordFromBand(bandIdx, opts = {}) {
+                const pool = this.bandPools[bandIdx];
+                const cdf = this.bandCdfs[bandIdx];
+                if (!pool || pool.length === 0) return null;
+
+                const { preferAcademic = null, requireGloss = false } = opts;
+
+                const matchesPrefs = (cand) => {
+                    if (this.testedSpellings.has(cand.word) || this.testedRanks.has(cand.rank)) return false;
+                    if (preferAcademic !== null && cand.isAcademic !== preferAcademic) return false;
+                    if (requireGloss && !this.glossMap.has(cand.word)) return false;
+                    return true;
+                };
+
+                for (let attempt = 0; attempt < 90; attempt++) {
+                    const u = Math.random();
+                    let lo = 0;
+                    let hi = cdf.length - 1;
+                    while (lo < hi) {
+                        const mid = (lo + hi) >> 1;
+                        if (cdf[mid] < u) lo = mid + 1;
+                        else hi = mid;
+                    }
+                    const cand = pool[lo];
+                    if (matchesPrefs(cand)) {
+                        this.testedSpellings.add(cand.word);
+                        this.testedRanks.add(cand.rank);
+                        return cand;
+                    }
+                }
+
+                // Relax constraints smoothly if specific register/gloss subpool is tight
+                for (const cand of pool) {
+                    if (matchesPrefs(cand)) {
+                        this.testedSpellings.add(cand.word);
+                        this.testedRanks.add(cand.rank);
+                        return cand;
+                    }
+                }
+                for (const cand of pool) {
+                    if (!this.testedSpellings.has(cand.word) && !this.testedRanks.has(cand.rank)) {
+                        this.testedSpellings.add(cand.word);
+                        this.testedRanks.add(cand.rank);
+                        return cand;
+                    }
+                }
+                return null;
+            }
+
+            shuffleArray(arr) {
+                for (let i = arr.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [arr[i], arr[j]] = [arr[j], arr[i]];
+                }
+                return arr;
+            }
+
+            checkSavedProfileBanner() {
+                try {
+                    const raw = localStorage.getItem('wc_latest_reader_profile');
+                    if (!raw) {
+                        this.elements.savedProfileBanner.style.display = 'none';
+                        return;
+                    }
+                    const prof = JSON.parse(raw);
+                    if (prof && Array.isArray(prof.bands) && prof.bands.length === COCA_BANDS.length) {
+                        const isReaderCal = Boolean(prof.readerCalibration);
+                        const pt = prof.core25kEstimate?.point;
+                        this.elements.savedProfileText.textContent = isReaderCal
+                            ? `检测到 epub-reader.html 校准后的词汇画像${pt ? `（前25k约 ${pt.toLocaleString()} 词）` : ''}`
+                            : `检测到上次保存的测试画像${pt ? `（前25k约 ${pt.toLocaleString()} 词）` : ''}`;
+                        this.elements.savedProfileBanner.style.display = 'flex';
+                    }
+                } catch (_) {
+                    this.elements.savedProfileBanner.style.display = 'none';
+                }
+            }
+
+            openSavedProfileDirectly() {
+                try {
+                    const raw = localStorage.getItem('wc_latest_reader_profile');
+                    if (!raw) return;
+                    const prof = JSON.parse(raw);
+                    if (prof && Array.isArray(prof.bands) && prof.bands.length === COCA_BANDS.length) {
+                        this.isComplete = true;
+                        this.currentProfile = prof;
+                        this.renderProfileResults(prof);
+                    }
+                } catch (e) {
+                    console.warn('Failed to open saved profile:', e);
+                }
+            }
+
+            startTest() {
+                this.testedSpellings.clear();
+                this.testedRanks.clear();
+                this.responses = [];
+                this.spotQueue = [];
+                this.spotIndex = 0;
+                this.spotResults = [];
+                this.bandStats = COCA_BANDS.map(() => ({ know: 0, uncertain: 0, unknown: 0, total: 0 }));
+                this.queue = [];
+                this.queueIndex = 0;
+                this.stage = 1;
+                this.isComplete = false;
+
+                // Build Stage 1 stratified baseline queue (30 words, balanced academic/literary in mid-bands 2..5)
+                const stage1Items = [];
+                for (let b = 0; b < COCA_BANDS.length; b++) {
+                    const cnt = COCA_BANDS[b].stage1;
+                    for (let c = 0; c < cnt; c++) {
+                        const isMidBand = b >= 2 && b <= 5;
+                        const preferAcademic = isMidBand ? (c === 0) : null;
+                        // Guarantee at least 1 glossary-backed word per band for offline Stage 3 resilience
+                        const requireGloss = (c === cnt - 1 && !this.bgDictLoaded);
+                        const item = this.drawWordFromBand(b, { preferAcademic, requireGloss });
+                        if (item) stage1Items.push(item);
+                    }
+                }
+                this.shuffleArray(stage1Items);
+                this.queue = stage1Items;
+
+                this.elements.loading.style.display = 'none';
+                this.elements.error.style.display = 'none';
+                this.elements.resultsContainer.style.display = 'none';
+                this.elements.testContainer.style.display = 'block';
+                this.elements.yesNoGroup.style.display = 'flex';
+                this.elements.spotOptionsGroup.style.display = 'none';
+                this.checkSavedProfileBanner();
+
+                this.updateTestUI();
+            }
+
+            // Build Stage 2 Neyman optimal allocation queue based on Stage 1 band variance
+            appendStage2Queue() {
+                this.stage = 2;
+                const sdWeights = COCA_BANDS.map((band, i) => {
+                    const st = this.bandStats[i];
+                    const pHat = (st.know + 0.2 * st.uncertain + 0.25) / (st.total + 0.5);
+                    return band.importance * Math.sqrt(pHat * (1 - pHat));
+                });
+
+                const sumSd = sdWeights.reduce((a, b) => a + b, 0) || 1e-9;
+                const extraCounts = sdWeights.map((w) => Math.round((STAGE2_TOTAL * w) / sumSd));
+
+                while (extraCounts.reduce((a, b) => a + b, 0) > STAGE2_TOTAL) {
+                    let maxIdx = 0;
+                    for (let i = 1; i < extraCounts.length; i++) {
+                        if (extraCounts[i] > extraCounts[maxIdx]) maxIdx = i;
+                    }
+                    extraCounts[maxIdx]--;
+                }
+                while (extraCounts.reduce((a, b) => a + b, 0) < STAGE2_TOTAL) {
+                    let bestIdx = 0;
+                    for (let i = 1; i < sdWeights.length; i++) {
+                        if (sdWeights[i] > sdWeights[bestIdx]) bestIdx = i;
+                    }
+                    extraCounts[bestIdx]++;
+                }
+
+                const stage2Items = [];
+                for (let b = 0; b < COCA_BANDS.length; b++) {
+                    for (let c = 0; c < extraCounts[b]; c++) {
+                        const isMidBand = b >= 2 && b <= 5;
+                        const preferAcademic = isMidBand ? (c % 3 === 0) : null;
+                        const requireGloss = (c === 0 && b >= 2 && !this.bgDictLoaded);
+                        const item = this.drawWordFromBand(b, { preferAcademic, requireGloss });
+                        if (item) stage2Items.push(item);
+                    }
+                }
+                this.shuffleArray(stage2Items);
+                this.queue.push(...stage2Items);
+            }
+
+            respond(responseType) {
+                if (this.isComplete || this.stage === 3 || this.queueIndex >= this.queue.length) return;
+
+                const rtMs = Math.max(0, Math.round(nowPerf() - this.itemShownAt));
+                const currentItem = this.queue[this.queueIndex];
+                const st = this.bandStats[currentItem.bandIndex];
+                st.total++;
+                if (responseType === 'know') st.know++;
+                else if (responseType === 'uncertain') st.uncertain++;
+                else st.unknown++;
+
+                this.responses.push({
+                    word: currentItem.word,
+                    rank: currentItem.rank,
+                    bandIndex: currentItem.bandIndex,
+                    isAcademic: Boolean(currentItem.isAcademic),
+                    response: responseType,
+                    rtMs
+                });
+
+                this.queueIndex++;
+
+                // Transition from Stage 1 to Stage 2
+                if (this.stage === 1 && this.queueIndex >= this.queue.length) {
+                    this.appendStage2Queue();
+                }
+
+                // Transition from Stage 2 to Stage 3 meaning spot-checks (or finish if insufficient "know" items)
+                if (this.queueIndex >= this.queue.length) {
+                    if (this.prepareSpotCheckStage()) {
+                        this.stage = 3;
+                        this.updateSpotCheckUI();
+                    } else {
+                        this.completeTest();
+                    }
+                    return;
+                }
+
+                this.updateTestUI();
+            }
+
+            // Build up to 6 meaning spot-check items from user's "know" responses
+            prepareSpotCheckStage() {
+                const knowEntries = this.responses
+                    .map((r, idx) => ({ ...r, responseIdx: idx, gloss: this.glossMap.get(r.word) || null }))
+                    .filter((r) => r.response === 'know' && r.gloss);
+
+                if (knowEntries.length < 2) return false;
+
+                // Prioritize mid/low-frequency "know" claims (bandIndex >= 2) and slower reaction times
+                knowEntries.sort((a, b) => {
+                    const tierA = a.bandIndex >= 2 ? 1 : 0;
+                    const tierB = b.bandIndex >= 2 ? 1 : 0;
+                    if (tierB !== tierA) return tierB - tierA;
+                    return (b.bandIndex * 1000 + Math.min(b.rtMs, 8000)) - (a.bandIndex * 1000 + Math.min(a.rtMs, 8000));
+                });
+
+                // Diversify across bands so we don't draw all 6 from a single band if multiple bands exist
+                const selected = [];
+                const usedBands = new Set();
+                for (const item of knowEntries) {
+                    if (selected.length >= SPOT_CHECK_MAX) break;
+                    if (!usedBands.has(item.bandIndex)) {
+                        selected.push(item);
+                        usedBands.add(item.bandIndex);
+                    }
+                }
+                for (const item of knowEntries) {
+                    if (selected.length >= SPOT_CHECK_MAX) break;
+                    if (!selected.some((s) => s.word === item.word)) {
+                        selected.push(item);
+                    }
+                }
+
+                const builtQuestions = [];
+                for (const target of selected) {
+                    const distractors = this.pickDistractorGlosses(target.bandIndex, target.word, target.gloss, 2);
+                    if (distractors.length < 2) continue;
+                    const meaningChoices = this.shuffleArray([
+                        { text: target.gloss, isCorrect: true, isOptOut: false },
+                        { text: distractors[0], isCorrect: false, isOptOut: false },
+                        { text: distractors[1], isCorrect: false, isOptOut: false }
+                    ]);
+                    meaningChoices.push({ text: '其实不确定 / 记混了', isCorrect: false, isOptOut: true });
+                    builtQuestions.push({
+                        word: target.word,
+                        rank: target.rank,
+                        bandIndex: target.bandIndex,
+                        responseIdx: target.responseIdx,
+                        correctGloss: target.gloss,
+                        choices: meaningChoices
+                    });
+                }
+
+                if (builtQuestions.length < 2) return false;
+                this.spotQueue = this.shuffleArray(builtQuestions);
+                this.spotIndex = 0;
+                return true;
+            }
+
+            pickDistractorGlosses(bandIdx, targetWord, targetGloss, count) {
+                const candidateBands = [bandIdx, Math.max(0, bandIdx - 1), Math.min(COCA_BANDS.length - 1, bandIdx + 1), 3, 4];
+                const chosen = [];
+                const seenGlosses = new Set([targetGloss]);
+
+                for (const b of candidateBands) {
+                    const pool = this.bandPools[b] || [];
+                    // Random offset scan for variety
+                    const start = Math.floor(Math.random() * Math.max(1, pool.length));
+                    for (let step = 0; step < pool.length && chosen.length < count; step++) {
+                        const entry = pool[(start + step * 7) % pool.length];
+                        if (entry.word === targetWord || this.testedSpellings.has(entry.word)) continue;
+                        const gl = this.glossMap.get(entry.word);
+                        if (!gl || seenGlosses.has(gl)) continue;
+                        // Avoid sharing identical Chinese characters with target gloss
+                        const sharesChar = [...gl].some((ch) => ch !== '、' && ch !== '的' && targetGloss.includes(ch));
+                        if (sharesChar) continue;
+                        seenGlosses.add(gl);
+                        chosen.push(gl);
+                    }
+                    if (chosen.length >= count) break;
+                }
+                return chosen;
+            }
+
+            updateSpotCheckUI() {
+                const q = this.spotQueue[this.spotIndex];
+                if (!q) return;
+
+                this.elements.yesNoGroup.style.display = 'none';
+                this.elements.spotOptionsGroup.style.display = 'flex';
+                this.elements.wordsTestedCount.textContent = `抽检 ${this.spotIndex + 1} / ${this.spotQueue.length}`;
+                this.elements.stageLabel.textContent = '第 3 阶段：轻量词义核验（校准虚报率）';
+                this.elements.progressBarFill.style.width = `${Math.round(((TOTAL_BUDGET + this.spotIndex) / (TOTAL_BUDGET + this.spotQueue.length)) * 100)}%`;
+
+                this.elements.currentWord.textContent = q.word;
+                this.elements.wordRank.textContent = '';
+                this.elements.testHintText.textContent = '请选择该词最贴近的常见中文释义；若刚才点快了或拿不准，请直接选第 4 项';
+                this.elements.keyboardHintText.innerHTML = '支持数字键 <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> 选择释义，<kbd>4</kbd> 表示其实不确定';
+
+                this.elements.spotOptionsGroup.innerHTML = q.choices.map((ch, idx) => {
+                    const cls = ch.isOptOut ? 'btn-spot-choice btn-spot-optout' : 'btn-spot-choice';
+                    return `<button type="button" class="${cls}" data-spot-idx="${idx}">${idx + 1}. ${this.escapeHtml(ch.text)}</button>`;
+                }).join('');
+
+                this.elements.spotOptionsGroup.querySelectorAll('button').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        this.respondSpotCheck(parseInt(btn.dataset.spotIdx, 10));
+                    });
+                });
+
+                this.itemShownAt = nowPerf();
+            }
+
+            respondSpotCheck(choiceIdx) {
+                if (this.isComplete || this.stage !== 3 || this.spotIndex >= this.spotQueue.length) return;
+                const q = this.spotQueue[this.spotIndex];
+                const picked = q.choices[choiceIdx];
+                if (!picked) return;
+
+                const rtMs = Math.max(0, Math.round(nowPerf() - this.itemShownAt));
+                this.spotResults.push({
+                    word: q.word,
+                    rank: q.rank,
+                    bandIndex: q.bandIndex,
+                    responseIdx: q.responseIdx,
+                    isCorrect: Boolean(picked.isCorrect),
+                    isOptOut: Boolean(picked.isOptOut),
+                    isWrong: !picked.isCorrect && !picked.isOptOut,
+                    rtMs
+                });
+
+                this.spotIndex++;
+                if (this.spotIndex >= this.spotQueue.length) {
+                    this.completeTest();
+                    return;
+                }
+                this.updateSpotCheckUI();
+            }
+
+            updateTestUI() {
+                const tested = this.responses.length;
+                const currentItem = this.queue[this.queueIndex];
+
+                this.elements.yesNoGroup.style.display = 'flex';
+                this.elements.spotOptionsGroup.style.display = 'none';
+                this.elements.wordsTestedCount.textContent = `${tested} / ${TOTAL_BUDGET}`;
+                this.elements.stageLabel.textContent = this.stage === 1
+                    ? '第 1 阶段：全频段基线摸底'
+                    : '第 2 阶段：重点频段自适应加密';
+                this.elements.progressBarFill.style.width = `${Math.round((tested / (TOTAL_BUDGET + SPOT_CHECK_MAX)) * 100)}%`;
+                this.elements.testHintText.textContent = '能直接回想起至少一个常见词义选“认识”；眼熟但拿不准选“不确定”或“不认识”';
+                this.elements.keyboardHintText.innerHTML = '按 <kbd>←</kbd> 或 <kbd>Y</kbd> 认识，<kbd>↓</kbd> 或 <kbd>M</kbd> 不确定，<kbd>→</kbd> 或 <kbd>N</kbd> 不认识';
+
+                this.elements.currentWord.textContent = currentItem ? currentItem.word : '—';
+                // Keep wordRank empty and hidden during test administration
+                this.elements.wordRank.textContent = '';
+                this.itemShownAt = nowPerf();
+            }
+
+            // Sample-size-weighted decreasing Pool-Adjacent-Violators Algorithm (PAVA) with signal-aware shrinkage
+            applyWeakPava(rawValues, sampleWeights) {
+                const blocks = rawValues.map((val, i) => ({
+                    sumW: Math.max(sampleWeights[i] || 1, 0.5),
+                    val,
+                    indices: [i]
+                }));
+
+                let idx = 0;
+                while (idx < blocks.length - 1) {
+                    if (blocks[idx].val < blocks[idx + 1].val) {
+                        const w1 = blocks[idx].sumW;
+                        const w2 = blocks[idx + 1].sumW;
+                        const merged = {
+                            sumW: w1 + w2,
+                            val: (w1 * blocks[idx].val + w2 * blocks[idx + 1].val) / (w1 + w2),
+                            indices: blocks[idx].indices.concat(blocks[idx + 1].indices)
+                        };
+                        blocks.splice(idx, 2, merged);
+                        if (idx > 0) idx--;
+                    } else {
+                        idx++;
+                    }
+                }
+
+                const isoVal = new Array(rawValues.length).fill(0);
+                const isoWeight = new Array(rawValues.length).fill(1);
+                for (const blk of blocks) {
+                    for (const j of blk.indices) {
+                        isoVal[j] = blk.val;
+                        isoWeight[j] = blk.sumW;
+                    }
+                }
+
+                const smoothed = [];
+                const variances = [];
+                for (let i = 0; i < rawValues.length; i++) {
+                    const nRaw = Math.max(sampleWeights[i] || 1, 1);
+                    const pLap = (rawValues[i] * nRaw + 0.5) / (nRaw + 1);
+                    const varRaw = (pLap * (1 - pLap)) / nRaw;
+                    const seRaw = Math.sqrt(varRaw);
+
+                    const z = Math.abs(rawValues[i] - isoVal[i]) / Math.max(seRaw, 0.03);
+                    // Exact isotonic projection within normal binomial noise (z <= 2.0); smooth relaxation for >2 SD real anomalies
+                    const lam = z <= 2.0 ? 1.0 : 1.0 / (1.0 + Math.pow((z - 2.0) / 1.5, 2));
+                    const pOut = Math.max(0, Math.min(1, (1 - lam) * rawValues[i] + lam * isoVal[i]));
+
+                    const pIsoLap = (isoVal[i] * isoWeight[i] + 0.5) / (isoWeight[i] + 1);
+                    const varIso = (pIsoLap * (1 - pIsoLap)) / Math.max(isoWeight[i], nRaw);
+                    const varCombined = Math.pow(1 - lam, 2) * varRaw + (2 * lam - lam * lam) * varIso;
+
+                    smoothed.push(pOut);
+                    variances.push(varCombined);
+                }
+
+                return { smoothed, variances };
+            }
+
+            // Compute reader profile integrating RT hesitation, Stage 3 spot-check, epub-reader telemetry, PAVA, and 2D register split
+            getReaderProfile() {
+                // 1. Reaction-time median for "know" responses (excluding <150ms clicks or >20s AFK pauses)
+                const validKnowRts = this.responses
+                    .filter((r) => r.response === 'know' && r.rtMs >= 150 && r.rtMs <= 20000)
+                    .map((r) => r.rtMs)
+                    .sort((a, b) => a - b);
+                const medianKnowRt = validKnowRts.length >= 5
+                    ? validKnowRts[Math.floor(validKnowRts.length / 2)]
+                    : null;
+                const hesitateThresholdMs = medianKnowRt !== null ? Math.max(2200, Math.round(medianKnowRt * 2.4)) : Infinity;
+
+                // 2. Stage 3 spot-check verification discount (unbiased 3-choice guessing correction + Empirical Bayes Beta shrinkage)
+                const spotByRespIdx = new Map();
+                let spotCorrect = 0, spotWrong = 0, spotOptOut = 0;
+                for (const sr of this.spotResults) {
+                    spotByRespIdx.set(sr.responseIdx, sr);
+                    if (sr.isCorrect) spotCorrect++;
+                    else if (sr.isOptOut) spotOptOut++;
+                    else spotWrong++;
+                }
+                const spotTotal = this.spotResults.length;
+                const netVerified = Math.max(0, spotCorrect - 0.5 * spotWrong);
+                const gammaPoint = spotTotal > 0 ? Math.min(1.0, (1.5 + netVerified) / (1.5 + spotTotal)) : 1.0;
+                const gammaStrict = spotTotal > 0 ? Math.min(1.0, (1.35 + netVerified) / (1.5 + spotTotal)) : 1.0;
+
+                // 3. Per-item calibrated weights before cross-band PAVA
+                const bandAccum = COCA_BANDS.map(() => ({ sumStrict: 0, sumPoint: 0, sumLenient: 0, n: 0, hesitantCount: 0 }));
+                let totalHesitantKnow = 0;
+
+                this.responses.forEach((item, idx) => {
+                    const b = item.bandIndex;
+                    const acc = bandAccum[b];
+                    acc.n++;
+
+                    if (item.response === 'unknown') return;
+                    if (item.response === 'uncertain') {
+                        acc.sumPoint += 0.15;
+                        acc.sumLenient += 0.50;
+                        return;
+                    }
+
+                    // item.response === 'know'
+                    const isHesitant = item.rtMs > hesitateThresholdMs && item.rtMs <= 20000;
+                    if (isHesitant) {
+                        acc.hesitantCount++;
+                        totalHesitantKnow++;
+                    }
+                    const rtStrictMul = isHesitant ? 0.65 : 1.0;
+                    const rtPointMul = isHesitant ? 0.85 : 1.0;
+
+                    if (spotByRespIdx.has(idx)) {
+                        // Directly verified item: use observed outcome directly (zero double-discount)
+                        const ver = spotByRespIdx.get(idx);
+                        if (ver.isCorrect) {
+                            acc.sumStrict += 1.0 * rtStrictMul;
+                            acc.sumPoint += 1.0 * rtPointMul;
+                            acc.sumLenient += 1.0;
+                        } else if (ver.isOptOut) {
+                            acc.sumPoint += 0.10;
+                            acc.sumLenient += 0.35;
+                        }
+                        // Wrong meaning choice -> 0 across strict/point/lenient
+                    } else {
+                        const sens = SPOT_BAND_SENSITIVITY[b];
+                        const effPointMul = (1 - (1 - gammaPoint) * sens) * rtPointMul;
+                        const effStrictMul = (1 - (1 - gammaStrict) * sens) * rtStrictMul;
+                        const effLenientMul = 1 - (1 - Math.min(1, gammaPoint + 0.08)) * (sens * 0.6);
+                        acc.sumStrict += effStrictMul;
+                        acc.sumPoint += effPointMul;
+                        acc.sumLenient += effLenientMul;
+                    }
+                });
+
+                // 4. Optional closed-loop blending with epub-reader.html telemetry in same-origin localStorage
+                let telemetryUsed = null;
+                try {
+                    const rawTel = localStorage.getItem('wc_reader_telemetry_v1');
+                    if (rawTel) {
+                        const tel = JSON.parse(rawTel);
+                        if (tel && Array.isArray(tel.bandAnnotatedExposed)) {
+                            const totExp = tel.bandAnnotatedExposed.reduce((a, b) => a + (Number(b) || 0), 0);
+                            if (totExp >= 4) telemetryUsed = tel;
+                        }
+                    }
+                } catch (_) { telemetryUsed = null; }
+
+                const rawStrictArr = [];
+                const rawPointArr = [];
+                const rawLenientArr = [];
+                const effWeights = [];
+
+                COCA_BANDS.forEach((_, i) => {
+                    const acc = bandAccum[i];
+                    const nTest = Math.max(acc.n, 1);
+                    let pSt = acc.sumStrict / nTest;
+                    let pPt = acc.sumPoint / nTest;
+                    let pLn = acc.sumLenient / nTest;
+
+                    const exposed = telemetryUsed ? (Number(telemetryUsed.bandAnnotatedExposed[i]) || 0) : 0;
+                    const hovers = telemetryUsed ? Math.min(exposed, Number(telemetryUsed.bandHoverLookups?.[i]) || 0) : 0;
+                    const empN = exposed >= 4 ? Math.min(14, exposed / 3.5) : 0;
+
+                    if (empN > 0) {
+                        const empRate = Math.max(0, Math.min(1, 1 - hovers / exposed));
+                        const wTot = nTest + empN;
+                        pPt = (nTest * pPt + empN * empRate) / wTot;
+                        pSt = (nTest * pSt + empN * Math.max(0, empRate - 0.04)) / wTot;
+                        pLn = (nTest * pLn + empN * Math.min(1, empRate + 0.04)) / wTot;
+                        effWeights.push(wTot);
+                    } else {
+                        effWeights.push(nTest);
+                    }
+
+                    rawStrictArr.push(pSt);
+                    rawPointArr.push(pPt);
+                    rawLenientArr.push(pLn);
+                });
+
+                // 5. Apply Cross-Band Weak Isotonic Smoothing (PAVA)
+                const pavaStrict = this.applyWeakPava(rawStrictArr, effWeights);
+                const pavaPoint = this.applyWeakPava(rawPointArr, effWeights);
+                const pavaLenient = this.applyWeakPava(rawLenientArr, effWeights);
+
+                const bands = COCA_BANDS.map((band, i) => {
+                    const st = this.bandStats[i];
+                    const pPt = pavaPoint.smoothed[i];
+                    const pSt = Math.min(pavaStrict.smoothed[i], pPt);
+                    const pLn = Math.max(pavaLenient.smoothed[i], pPt);
+                    return {
+                        id: band.id,
+                        label: band.label,
+                        min: band.min,
+                        max: band.max,
+                        poolSize: this.bandPools[i].length,
+                        tested: st.total,
+                        know: st.know,
+                        uncertain: st.uncertain,
+                        unknown: st.unknown,
+                        pStrict: Number(pSt.toFixed(4)),
+                        pPoint: Number(pPt.toFixed(4)),
+                        pLenient: Number(pLn.toFixed(4)),
+                        variance: Number(pavaPoint.variances[i].toFixed(6))
+                    };
+                });
+
+                // 6. Compute 2D Register Offsets (Academic/Social-Science vs. General/Literary in mid-bands 1,001–15,000)
+                let acadResidualSum = 0, acadCount = 0;
+                let genResidualSum = 0, genCount = 0;
+                this.responses.forEach((item, idx) => {
+                    if (item.bandIndex < 2 || item.bandIndex > 5) return;
+                    let y = 0;
+                    if (item.response === 'uncertain') y = 0.15;
+                    else if (item.response === 'know') {
+                        const ver = spotByRespIdx.get(idx);
+                        y = ver ? (ver.isCorrect ? 1.0 : (ver.isOptOut ? 0.10 : 0.0)) : gammaPoint;
+                    }
+                    const resid = y - bands[item.bandIndex].pPoint;
+                    if (item.isAcademic) {
+                        acadResidualSum += resid;
+                        acadCount++;
+                    } else {
+                        genResidualSum += resid;
+                        genCount++;
+                    }
+                });
+
+                const deltaAcademic = acadResidualSum / (acadCount + 4);
+                const deltaGeneral = genResidualSum / (genCount + 4);
+                const netAcadDiff = deltaAcademic - deltaGeneral;
+                const registerLabel = netAcadDiff >= 0.08
+                    ? '偏强：社科/学术'
+                    : (netAcadDiff <= -0.08 ? '偏强：文学/叙事' : '均衡型');
+
+                // 7. Compute COCA 1-25,000 core pool estimate
+                let corePoolSize = 0, sumPoint = 0, sumStrict = 0, sumLenient = 0, sumVar = 0;
+                for (const b of bands) {
+                    if (b.max <= 25000) {
+                        corePoolSize += b.poolSize;
+                        sumPoint += b.poolSize * b.pPoint;
+                        sumStrict += b.poolSize * b.pStrict;
+                        sumLenient += b.poolSize * b.pLenient;
+                        sumVar += b.poolSize * b.poolSize * b.variance;
+                    }
+                }
+                const se25k = Math.sqrt(sumVar);
+                const core25kEstimate = {
+                    maxRank: 25000,
+                    poolSize: corePoolSize,
+                    point: Math.round(sumPoint),
+                    low: Math.max(0, Math.round(sumStrict - 1.28 * se25k)),
+                    high: Math.min(corePoolSize, Math.round(sumLenient + 1.28 * se25k))
+                };
+
+                return {
+                    schema: 'wc-reader-vocab-profile-v2',
+                    createdAt: new Date().toISOString(),
+                    totalTested: this.responses.length,
+                    spotCheck: {
+                        tested: spotTotal,
+                        correct: spotCorrect,
+                        optOut: spotOptOut,
+                        wrong: spotWrong,
+                        gammaPoint: Number(gammaPoint.toFixed(4)),
+                        medianKnowRtMs: medianKnowRt,
+                        hesitantKnowCount: totalHesitantKnow
+                    },
+                    registerProfile: {
+                        midAcademicTested: acadCount,
+                        midGeneralTested: genCount,
+                        deltaAcademic: Number(deltaAcademic.toFixed(4)),
+                        deltaGeneral: Number(deltaGeneral.toFixed(4)),
+                        label: registerLabel
+                    },
+                    readerCalibration: telemetryUsed ? {
+                        totalReadWords: Number(telemetryUsed.totalReadWords) || 0,
+                        annotatedExposed: telemetryUsed.bandAnnotatedExposed.reduce((a, b) => a + (Number(b) || 0), 0),
+                        hoverLookups: (telemetryUsed.bandHoverLookups || []).reduce((a, b) => a + (Number(b) || 0), 0)
+                    } : null,
+                    core25kEstimate,
+                    bands
+                };
+            }
+
+            completeTest() {
+                this.isComplete = true;
+                this.currentProfile = this.getReaderProfile();
+
+                try {
+                    localStorage.setItem('wc_latest_reader_profile', JSON.stringify(this.currentProfile));
+                } catch (e) { /* ignore storage quota errors */ }
+
+                this.renderProfileResults(this.currentProfile);
+            }
+
+            renderProfileResults(profile) {
+                this.elements.testContainer.style.display = 'none';
+                this.elements.resultsContainer.style.display = 'block';
+
+                const c25 = profile.core25kEstimate || this.recomputeCore25kFallback(profile.bands);
+                this.elements.coreEstimateMain.textContent = `约 ${c25.point.toLocaleString()} 词`;
+                this.elements.coreEstimateRange.textContent =
+                    `参考区间：${c25.low.toLocaleString()} — ${c25.high.toLocaleString()} 词`;
+                this.elements.coreEstimateSubnote.textContent =
+                    `统计范围：COCA 前 25,000 名去重后的 ${c25.poolSize.toLocaleString()} 个常用词形（经 PAVA 弱单调平滑与抽检校准）`;
+
+                const sp = profile.spotCheck;
+                if (this.responses.length > 0) {
+                    const numKnow = this.responses.filter((r) => r.response === 'know').length;
+                    const numUnc = this.responses.filter((r) => r.response === 'uncertain').length;
+                    const numUnk = this.responses.filter((r) => r.response === 'unknown').length;
+                    this.elements.statWordsTested.textContent = sp?.tested
+                        ? `${this.responses.length} + ${sp.tested}核验`
+                        : `${this.responses.length} 词`;
+                    this.elements.statKnownSummary.textContent = `${numKnow} / ${numUnc} / ${numUnk}`;
+                } else {
+                    this.elements.statWordsTested.textContent = profile.totalTested ? `${profile.totalTested} 词` : '阅读器画像';
+                    const sumK = profile.bands.reduce((s, b) => s + (b.know || 0), 0);
+                    const sumU = profile.bands.reduce((s, b) => s + (b.uncertain || 0), 0);
+                    const sumN = profile.bands.reduce((s, b) => s + (b.unknown || 0), 0);
+                    this.elements.statKnownSummary.textContent = `${sumK} / ${sumU} / ${sumN}`;
+                }
+
+                this.elements.statSpotVerify.textContent = sp && sp.tested > 0
+                    ? `${sp.correct}/${sp.tested} (系数 ${(sp.gammaPoint * 100).toFixed(0)}%)`
+                    : (profile.readerCalibration ? '阅读实测校准' : '未触发');
+
+                this.elements.statRegisterBias.textContent = profile.registerProfile?.label || '均衡型';
+
+                // Summary strip explaining active calibrations
+                const notes = ['已启用跨频段 PAVA 弱单调平滑'];
+                if (sp && sp.tested > 0) {
+                    notes.push(`词义抽检答对 ${sp.correct}/${sp.tested} 题（真实度校准系数 ${(sp.gammaPoint * 100).toFixed(0)}%）`);
+                }
+                if (sp && sp.medianKnowRtMs) {
+                    notes.push(`“认识”中位反应时 ${sp.medianKnowRtMs} ms${sp.hesitantKnowCount > 0 ? `（识别 ${sp.hesitantKnowCount} 次长耗时犹豫点击并折算下界）` : ''}`);
+                }
+                if (profile.registerProfile) {
+                    const da = (profile.registerProfile.deltaAcademic * 100).toFixed(1);
+                    const dg = (profile.registerProfile.deltaGeneral * 100).toFixed(1);
+                    notes.push(`中频段学术词偏移 ${Number(da) >= 0 ? '+' : ''}${da}% / 通用文学词偏移 ${Number(dg) >= 0 ? '+' : ''}${dg}%`);
+                }
+                if (profile.readerCalibration && profile.readerCalibration.annotatedExposed > 0) {
+                    const rc = profile.readerCalibration;
+                    notes.push(`已融合 epub-reader.html 实测数据（标注曝光 ${rc.annotatedExposed} 次，悬停查词 ${rc.hoverLookups} 次）`);
+                }
+                this.elements.calibrationSummaryStrip.textContent = '校准摘要：' + notes.join(' · ');
+
+                this.renderBandBars();
+                if (this.candidateBooks.length === 0) {
+                    this.candidateBooks = JSON.parse(JSON.stringify(DEMO_BOOKS));
+                }
+                this.renderBookRanking();
+            }
+
+            recomputeCore25kFallback(bands) {
+                let poolSize = 0, pt = 0, st = 0, ln = 0, vr = 0;
+                bands.forEach((b, i) => {
+                    if (b.max <= 25000) {
+                        const ps = b.poolSize || this.bandPools[i]?.length || 0;
+                        poolSize += ps;
+                        pt += ps * b.pPoint;
+                        st += ps * b.pStrict;
+                        ln += ps * b.pLenient;
+                        vr += ps * ps * (b.variance || 0);
+                    }
+                });
+                const se = Math.sqrt(vr);
+                return {
+                    maxRank: 25000,
+                    poolSize,
+                    point: Math.round(pt),
+                    low: Math.max(0, Math.round(st - 1.28 * se)),
+                    high: Math.min(poolSize, Math.round(ln + 1.28 * se))
+                };
+            }
+
+            promptImportProfile() {
+                const raw = prompt('请粘贴从 epub-reader.html（“🎯 校准并复制选书画像”）或本页导出的读者画像 JSON：');
+                if (!raw || !raw.trim()) return;
+                try {
+                    const parsed = JSON.parse(raw.trim());
+                    if (!parsed || !Array.isArray(parsed.bands) || parsed.bands.length !== COCA_BANDS.length) {
+                        alert('画像 JSON 格式不匹配：需要包含 8 个 COCA 词频段数据。');
+                        return;
+                    }
+                    this.currentProfile = parsed;
+                    localStorage.setItem('wc_latest_reader_profile', JSON.stringify(parsed));
+                    this.renderProfileResults(parsed);
+                } catch (e) {
+                    alert('解析 JSON 失败：' + e.message);
+                }
+            }
+
+            renderBandBars() {
+                const html = this.currentProfile.bands.map((b) => {
+                    const strictPct = Math.round(b.pStrict * 100);
+                    const lenientPct = Math.round(b.pLenient * 100);
+                    const rangeWidth = Math.max(0, lenientPct - strictPct);
+                    const textRange = strictPct === lenientPct
+                        ? `${strictPct}% (${b.know}/${b.tested})`
+                        : `${strictPct}%–${lenientPct}% (测${b.tested})`;
+
+                    return `<div class="band-row">
+                        <span class="band-name">COCA ${b.label}</span>
+                        <div class="band-track">
+                            <div class="band-fill-strict" style="width:${strictPct}%"></div>
+                            <div class="band-fill-range" style="left:${strictPct}%;width:${rangeWidth}%"></div>
+                        </div>
+                        <span class="band-meta">${textRange}</span>
+                    </div>`;
+                }).join('');
+
+                this.elements.bandBarsContainer.innerHTML = html;
+            }
+
+            copyReaderProfile() {
+                if (!this.currentProfile) return;
+                navigator.clipboard.writeText(JSON.stringify(this.currentProfile, null, 2)).then(() => {
+                    const btn = this.elements.btnCopyProfile;
+                    const prev = btn.textContent;
+                    btn.textContent = '已复制画像 JSON';
+                    setTimeout(() => { btn.textContent = prev; }, 1800);
+                });
+            }
+
+            // Convert legacy (P95, P98) book data into coarse 3-region band weights without claiming exact OOV
+            approximateLegacyBookWeights(p95, p98) {
+                const clampedP95 = Math.max(100, Math.min(60022, p95));
+                const clampedP98 = Math.max(clampedP95 + 1, Math.min(60022, p98));
+
+                const regionMass = (regionLo, regionHi, targetShare) => {
+                    const raw = COCA_BANDS.map((band) => {
+                        const lo = Math.max(band.min, regionLo);
+                        const hi = Math.min(band.max, regionHi);
+                        if (lo > hi) return 0;
+                        // Integral of 1 / (r + 8)^1.18 dr: exact P95/P98 quantiles + empirical ~60% top-300 token share
+                        return (Math.pow(lo + 7.5, -0.18) - Math.pow(hi + 8.5, -0.18)) / 0.18;
+                    });
+                    const sum = raw.reduce((a, b) => a + b, 0) || 1;
+                    return raw.map((v) => (v / sum) * targetShare);
+                };
+
+                const w1 = regionMass(1, clampedP95, 0.95);
+                const w2 = regionMass(clampedP95 + 1, clampedP98, 0.03);
+                const w3 = regionMass(clampedP98 + 1, 60022, 0.02);
+
+                return COCA_BANDS.map((_, i) => w1[i] + w2[i] + w3[i]);
+            }
+
+            evaluateBookForReader(book) {
+                const readerBands = this.currentProfile.bands;
+                const regProf = this.currentProfile.registerProfile;
+                const deltaAcad = Number(regProf?.deltaAcademic) || 0;
+                const deltaGen = Number(regProf?.deltaGeneral) || 0;
+
+                let weights;
+                let acadWeights = COCA_BANDS.map(() => null);
+                let oovStrict;
+                let oovLenient;
+                let oovPoint;
+                let isLegacy = false;
+                let hasGenreSplit = false;
+
+                if (book.legacy || (!book.bands && book.p95 && book.p98)) {
+                    isLegacy = true;
+                    weights = this.approximateLegacyBookWeights(Number(book.p95), Number(book.p98));
+                    // Legacy P95/P98 lacks out-of-list unknown rate; model [0%, 1.0%] range for tiering
+                    oovLenient = 0.0;
+                    oovPoint = 0.005;
+                    oovStrict = 0.010;
+                } else {
+                    const bandMap = new Map((book.bands || []).map((b) => [b.id, b]));
+                    weights = COCA_BANDS.map((b) => Number(bandMap.get(b.id)?.share) || 0);
+                    acadWeights = COCA_BANDS.map((b, idx) => {
+                        const entry = bandMap.get(b.id);
+                        if (entry && typeof entry.academicShare === 'number' && idx >= 2 && idx <= 5) {
+                            hasGenreSplit = true;
+                            return Math.max(0, Math.min(weights[idx], Number(entry.academicShare)));
+                        }
+                        return null;
+                    });
+                    const oov = Number(book.oovShare) || 0;
+                    oovStrict = oov;
+                    oovLenient = oov;
+                    oovPoint = oov;
+                }
+
+                const adjustRegProb = (pBase, delta) => {
+                    const scale = 4 * pBase * (1 - pBase);
+                    return Math.max(0, Math.min(1, pBase + delta * scale));
+                };
+
+                let unkPoint = oovPoint;
+                let unkHigh = oovStrict;
+                let unkLow = oovLenient;
+
+                for (let i = 0; i < COCA_BANDS.length; i++) {
+                    const rb = readerBands[i];
+                    if (acadWeights[i] !== null && (deltaAcad !== 0 || deltaGen !== 0)) {
+                        const wAcad = acadWeights[i];
+                        const wGen = Math.max(0, weights[i] - wAcad);
+
+                        const pPtAcad = adjustRegProb(rb.pPoint, deltaAcad);
+                        const pPtGen = adjustRegProb(rb.pPoint, deltaGen);
+                        unkPoint += wAcad * (1 - pPtAcad) + wGen * (1 - pPtGen);
+
+                        const pStAcad = Math.min(pPtAcad, adjustRegProb(rb.pStrict, deltaAcad));
+                        const pStGen = Math.min(pPtGen, adjustRegProb(rb.pStrict, deltaGen));
+                        unkHigh += wAcad * (1 - pStAcad) + wGen * (1 - pStGen);
+
+                        const pLnAcad = Math.max(pPtAcad, adjustRegProb(rb.pLenient, deltaAcad));
+                        const pLnGen = Math.max(pPtGen, adjustRegProb(rb.pLenient, deltaGen));
+                        unkLow += wAcad * (1 - pLnAcad) + wGen * (1 - pLnGen);
+                    } else {
+                        unkPoint += weights[i] * (1 - rb.pPoint);
+                        unkHigh += weights[i] * (1 - rb.pStrict);
+                        unkLow += weights[i] * (1 - rb.pLenient);
+                    }
+                }
+
+                const midTotal = weights[2] + weights[3] + weights[4] + weights[5];
+                const midAcadSum = (acadWeights[2] || 0) + (acadWeights[3] || 0) + (acadWeights[4] || 0) + (acadWeights[5] || 0);
+                const midBandAcademicRatio = typeof book.midBandAcademicRatio === 'number'
+                    ? book.midBandAcademicRatio
+                    : (hasGenreSplit && midTotal > 0 ? midAcadSum / midTotal : null);
+
+                return {
+                    title: book.title || '未命名书籍',
+                    isLegacy,
+                    hasGenreSplit,
+                    midBandAcademicRatio,
+                    p95: book.p95 || book.legacyP95 || null,
+                    p98: book.p98 || book.legacyP98 || null,
+                    oovShare: isLegacy ? null : (Number(book.oovShare) || 0),
+                    entityShare: isLegacy ? null : (Number(book.entityShare) || 0),
+                    weights,
+                    unkPoint: unkPoint * 100,
+                    unkLow: unkLow * 100,
+                    unkHigh: unkHigh * 100
+                };
+            }
+
+            // Rank candidate books and group indistinguishable pairs into the same tier ("同档")
+            rankCandidateBooks() {
+                if (!this.currentProfile || this.candidateBooks.length === 0) return [];
+
+                const evaluated = this.candidateBooks.map((b) => this.evaluateBookForReader(b));
+                evaluated.sort((a, b) => a.unkPoint - b.unkPoint);
+
+                const readerBands = this.currentProfile.bands;
+                let currentTier = 1;
+                let anchor = evaluated[0];
+                evaluated[0].tier = 1;
+
+                for (let idx = 1; idx < evaluated.length; idx++) {
+                    const cand = evaluated[idx];
+                    // Compare cand (B) vs anchor (A): positive diff means cand has MORE unknown words
+                    const diffStrict = cand.unkHigh - anchor.unkHigh;
+                    const diffLenient = cand.unkLow - anchor.unkLow;
+                    const diffPoint = cand.unkPoint - anchor.unkPoint;
+
+                    let varSum = 0;
+                    for (let m = 0; m < COCA_BANDS.length; m++) {
+                        const dw = cand.weights[m] - anchor.weights[m];
+                        varSum += dw * dw * readerBands[m].variance;
+                    }
+                    const legacyVar = (cand.isLegacy || anchor.isLegacy) ? (0.006 * 0.006) : 0;
+                    const seDiff = 100 * Math.sqrt(varSum + legacyVar);
+
+                    const lowerBoundDiff = Math.min(diffStrict, diffLenient) - 1.28 * seDiff;
+                    const sameTier = lowerBoundDiff <= 0 || Math.abs(diffPoint) < 0.25;
+
+                    if (sameTier) {
+                        cand.tier = currentTier;
+                    } else {
+                        currentTier++;
+                        cand.tier = currentTier;
+                        anchor = cand;
+                    }
+                }
+
+                return evaluated;
+            }
+
+            renderBookRanking() {
+                if (!this.currentProfile) return;
+                const ranked = this.rankCandidateBooks();
+
+                if (ranked.length === 0) {
+                    this.elements.bookRankingContainer.innerHTML =
+                        '<p class="section-note" style="margin:8px 0 0;">暂无候选书籍。可粘贴书籍画像 JSON 或点击“载入示例候选书单”。</p>';
+                    return;
+                }
+
+                // Count how many books share each tier to label "同档"
+                const tierCounts = new Map();
+                for (const item of ranked) {
+                    tierCounts.set(item.tier, (tierCounts.get(item.tier) || 0) + 1);
+                }
+
+                this.elements.bookRankingContainer.innerHTML = ranked.map((item) => {
+                    const isTied = (tierCounts.get(item.tier) || 0) > 1;
+                    const tierText = isTied ? `第 ${item.tier} 档（同档）` : `第 ${item.tier} 档`;
+
+                    if (item.isLegacy) {
+                        return `<div class="book-rank-card">
+                            <div>
+                                <span class="tier-badge">${tierText}</span>
+                                <span class="book-title-text">${this.escapeHtml(item.title)}</span>
+                                <span class="legacy-badge">旧版 P95/P98 粗筛</span>
+                                <div class="book-detail-text">P95: #${Number(item.p95).toLocaleString()} · P98: #${Number(item.p98).toLocaleString()}（缺少词表外词例占比，仅输出粗筛档位）</div>
+                            </div>
+                            <div class="book-metric-right">
+                                <div class="book-unk-main" style="color:#ffd200;">仅参与粗排分档</div>
+                                <div class="book-unk-range">不输出精确生词密度</div>
+                            </div>
+                        </div>`;
+                    }
+
+                    const oovPct = (item.oovShare * 100).toFixed(2);
+                    const entPct = (item.entityShare * 100).toFixed(2);
+                    const genreText = item.midBandAcademicRatio !== null
+                        ? ` · 中频学术词占比: ${(item.midBandAcademicRatio * 100).toFixed(0)}%`
+                        : '';
+                    return `<div class="book-rank-card">
+                        <div>
+                            <span class="tier-badge">${tierText}</span>
+                            <span class="book-title-text">${this.escapeHtml(item.title)}</span>
+                            <div class="book-detail-text">词表外生词: ${oovPct}% · 专名实体(已单列豁免): ${entPct}%${genreText}</div>
+                        </div>
+                        <div class="book-metric-right">
+                            <div class="book-unk-main">预计 ${item.unkPoint.toFixed(1)} 生词 / 百词</div>
+                            <div class="book-unk-range">区间 [${item.unkLow.toFixed(1)}, ${item.unkHigh.toFixed(1)}] / 百词</div>
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+
+            handleAddBooks() {
+                const raw = this.elements.bookInputArea.value.trim();
+                if (!raw) return;
+
+                const parsedBooks = [];
+                try {
+                    const asJson = JSON.parse(raw);
+                    if (Array.isArray(asJson)) parsedBooks.push(...asJson);
+                    else if (asJson && typeof asJson === 'object') parsedBooks.push(asJson);
+                } catch (_) {
+                    // Parse line-by-line: either NDJSON or "Title, P95, P98"
+                    const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+                    for (const line of lines) {
+                        if (line.startsWith('{')) {
+                            try {
+                                parsedBooks.push(JSON.parse(line));
+                                continue;
+                            } catch (e) { /* fall through */ }
+                        }
+                        const parts = line.split(/[,，\t]/).map((s) => s.trim());
+                        if (parts.length >= 3) {
+                            const p95 = parseInt(parts[parts.length - 2], 10);
+                            const p98 = parseInt(parts[parts.length - 1], 10);
+                            const title = parts.slice(0, parts.length - 2).join(', ');
+                            if (title && !isNaN(p95) && !isNaN(p98) && p95 > 0 && p98 >= p95) {
+                                parsedBooks.push({ legacy: true, title, p95, p98 });
+                            }
+                        }
+                    }
+                }
+
+                if (parsedBooks.length === 0) {
+                    alert('未能解析输入内容。请粘贴书籍画像 JSON，或按“书名, P95, P98”格式输入。');
+                    return;
+                }
+
+                for (const bk of parsedBooks) {
+                    const existingIdx = this.candidateBooks.findIndex((x) => x.title === bk.title);
+                    if (existingIdx >= 0) this.candidateBooks[existingIdx] = bk;
+                    else this.candidateBooks.push(bk);
+                }
+
+                this.elements.bookInputArea.value = '';
+                this.saveStoredBooks();
+                this.renderBookRanking();
+            }
+
+            loadStoredBooks() {
+                try {
+                    const raw = localStorage.getItem('wc_candidate_books_v1');
+                    if (raw) {
+                        const arr = JSON.parse(raw);
+                        if (Array.isArray(arr)) return arr;
+                    }
+                } catch (e) { /* ignore */ }
+                return [];
+            }
+
+            saveStoredBooks() {
+                try {
+                    localStorage.setItem('wc_candidate_books_v1', JSON.stringify(this.candidateBooks));
+                } catch (e) { /* ignore */ }
+            }
+
+            escapeHtml(str) {
+                const div = document.createElement('div');
+                div.textContent = String(str);
+                return div.innerHTML;
             }
 
             showError() {
                 this.elements.loading.style.display = 'none';
                 this.elements.error.style.display = 'block';
             }
-
-            startTest() {
-                // Initialize uniform prior (log probabilities)
-                this.logPosterior = new Array(this.numBins).fill(-Math.log(this.numBins));
-                this.testedWords.clear();
-                this.isComplete = false;
-                
-                // Reset batch state
-                this.batchCount = 0;
-                this.pendingResponses = [];
-                this.currentBatch = [];
-                this.currentBatchIndex = 0;
-                
-                // Reset boundary validation state
-                this.boundaryValidationDone = false;
-                this.boundaryValidationInProgress = false;
-                this.boundaryValidationResults = [];
-                
-                // Show test UI
-                this.elements.loading.style.display = 'none';
-                this.elements.error.style.display = 'none';
-                this.elements.resultsContainer.style.display = 'none';
-                this.elements.testContainer.style.display = 'block';
-                
-                this.selectNextBatch();
-                this.showCurrentWord();
-                this.updateUI();
-            }
-
-            // Raw sigmoid function: P(actually know word at rank r | vocabulary size V)
-            sigmoidRaw(r, V) {
-                const x = (V - r) / this.k;
-                // Numerical stability
-                if (x > 20) return 1;
-                if (x < -20) return 0;
-                return 1 / (1 + Math.exp(-x));
-            }
-
-            // P(say "know" | rank r, vocab V) with error tolerance
-            // Accounts for: guessing when don't know, slipping when do know
-            // P(say know) = guess + (1 - guess - slip) * P(actually know)
-            pSayKnow(r, V) {
-                const pActuallyKnow = this.sigmoidRaw(r, V);
-                return this.guess + (1 - this.guess - this.slip) * pActuallyKnow;
-            }
-
-            // Get vocabulary size for a bin index
-            binToVocab(binIndex) {
-                return (binIndex + 0.5) * this.binSize;
-            }
-
-            // Get posterior probabilities from log probabilities
-            getPosterior() {
-                const maxLog = Math.max(...this.logPosterior);
-                return this.logPosterior.map(lp => Math.exp(lp - maxLog));
-            }
-
-            // Calculate mean and confidence interval
-            getEstimate() {
-                const posterior = this.getPosterior();
-                const sum = posterior.reduce((a, b) => a + b, 0);
-                
-                // Normalize
-                const normalized = posterior.map(p => p / sum);
-                
-                // Mean
-                let mean = 0;
-                for (let i = 0; i < this.numBins; i++) {
-                    mean += normalized[i] * this.binToVocab(i);
-                }
-                
-                // Find 95% confidence interval (2.5% and 97.5% quantiles)
-                let cumSum = 0;
-                let lower = 0;
-                let upper = this.totalWords;
-                
-                for (let i = 0; i < this.numBins; i++) {
-                    cumSum += normalized[i];
-                    if (cumSum >= 0.025 && lower === 0) {
-                        lower = this.binToVocab(i);
-                    }
-                    if (cumSum >= 0.975) {
-                        upper = this.binToVocab(i);
-                        break;
-                    }
-                }
-                
-                return { mean, lower, upper };
-            }
-
-            // Select first batch with distribution optimized for users with <20k vocabulary
-            // This provides better initial coverage for the expected user population
-            selectFirstBatch() {
-                const batchSize = this.initialBatchSize; // 8 words
-                const selectedBatch = [];
-                
-                // Strategic distribution assuming most users have vocabulary under 20k:
-                // - 2 words from 1-3000 (basic vocabulary, most should know)
-                // - 2 words from 3000-8000 (intermediate, many should know)
-                // - 2 words from 8000-15000 (advanced intermediate)
-                // - 1 word from 15000-25000 (advanced, fewer will know)
-                // - 1 word from 25000-45000 (high level, to detect advanced users)
-                
-                const ranges = [
-                    { min: 500, max: 3000, count: 2 },    // Basic vocabulary
-                    { min: 3000, max: 8000, count: 2 },   // Intermediate
-                    { min: 8000, max: 15000, count: 2 },  // Advanced intermediate
-                    { min: 15000, max: 25000, count: 1 }, // Advanced
-                    { min: 25000, max: 45000, count: 1 }, // High level (for advanced users)
-                ];
-                
-                for (const range of ranges) {
-                    for (let i = 0; i < range.count; i++) {
-                        // Random selection within range
-                        let attempts = 0;
-                        let rank;
-                        do {
-                            rank = Math.floor(Math.random() * (range.max - range.min)) + range.min;
-                            attempts++;
-                        } while (this.testedWords.has(rank) && attempts < 50);
-                        
-                        if (!this.testedWords.has(rank) && rank <= this.totalWords) {
-                            selectedBatch.push(rank);
-                        }
-                    }
-                }
-                
-                // Shuffle the batch for variety in presentation order
-                for (let i = selectedBatch.length - 1; i > 0; i--) {
-                    const j = Math.floor(Math.random() * (i + 1));
-                    [selectedBatch[i], selectedBatch[j]] = [selectedBatch[j], selectedBatch[i]];
-                }
-                
-                this.currentBatch = selectedBatch;
-                this.currentBatchIndex = 0;
-            }
-            
-            // Calculate dynamic batch size based on test progress
-            getCurrentBatchSize() {
-                // First few batches are larger to quickly narrow down the estimate
-                // Gradually decrease: 8 → 6 → 5 → 4 → 3 → 2 → 2 → 2 → 1...
-                if (this.batchCount === 0) return this.initialBatchSize;
-                if (this.batchCount === 1) return 6;
-                if (this.batchCount === 2) return 5;
-                if (this.batchCount === 3) return 4;
-                if (this.batchCount === 4) return 3;
-                if (this.batchCount <= 7) return 2;
-                return this.minBatchSize;
-            }
-
-            // Select a batch of words with randomness while maintaining adaptive nature
-            selectNextBatch() {
-                const estimate = this.getEstimate();
-                const mean = estimate.mean;
-                const currentBatchSize = this.getCurrentBatchSize();
-                
-                // First batch: use strategic distribution assuming most users have <20k vocabulary
-                // This provides better initial coverage for the expected user population
-                if (this.batchCount === 0) {
-                    this.selectFirstBatch();
-                    return;
-                }
-                
-                // Strategy: collect candidates near the boundary, then randomly select
-                // multiple words for the batch
-                
-                // Define search range with random offset for variety
-                // Larger range for early batches to explore more broadly
-                const baseRange = this.batchCount < 2 ? 8000 : 4000;
-                const searchRange = Math.max(baseRange, (estimate.upper - estimate.lower) * 1.5);
-                const randomOffset = (Math.random() - 0.5) * 500; // Random shift ±250
-                const searchCenter = Math.max(1, Math.min(this.totalWords, mean + randomOffset));
-                
-                // Collect more candidates for batch selection
-                // Need more candidates for larger batches
-                const minCandidates = Math.max(40, currentBatchSize * 5);
-                const candidates = [];
-                const stepSize = 15 + Math.floor(Math.random() * 25); // Random step 15-40
-                
-                for (let offset = 0; offset < searchRange; offset += stepSize) {
-                    // Add randomness to each offset
-                    const jitter = Math.floor(Math.random() * stepSize);
-                    const ranks = [
-                        Math.round(searchCenter + offset + jitter),
-                        Math.round(searchCenter - offset - jitter)
-                    ];
-                    
-                    for (const rank of ranks) {
-                        if (rank > 0 && rank <= this.totalWords && !this.testedWords.has(rank)) {
-                            candidates.push(rank);
-                        }
-                    }
-                    
-                    if (candidates.length >= minCandidates) break;
-                }
-                
-                // If no candidates near mean, search more broadly with random start
-                if (candidates.length === 0) {
-                    const randomStart = 1 + Math.floor(Math.random() * 100);
-                    for (let rank = randomStart; rank <= this.totalWords; rank += 100) {
-                        if (!this.testedWords.has(rank)) {
-                            candidates.push(rank);
-                        }
-                    }
-                }
-                
-                // Score candidates by information gain (closer to P=0.5 is better)
-                const scored = candidates.map(rank => {
-                    const p = this.pSayKnow(rank, mean);
-                    // Information gain score: higher is better (max at p=0.5)
-                    const entropy = -p * Math.log2(p + 1e-10) - (1-p) * Math.log2(1-p + 1e-10);
-                    return { rank, score: entropy };
-                });
-                
-                // Sort by score and take more top candidates for batch selection
-                scored.sort((a, b) => b.score - a.score);
-                const topCandidates = scored.slice(0, Math.min(currentBatchSize * 3, scored.length));
-                
-                // Weighted random selection of batchSize words from top candidates
-                // Use softmax-like weighting
-                const temperature = 0.5;
-                const selectedBatch = [];
-                const usedIndices = new Set();
-                
-                for (let b = 0; b < currentBatchSize && topCandidates.length > usedIndices.size; b++) {
-                    // Calculate weights excluding already selected
-                    const availableCandidates = topCandidates
-                        .map((c, i) => ({ ...c, index: i }))
-                        .filter(c => !usedIndices.has(c.index));
-                    
-                    if (availableCandidates.length === 0) break;
-                    
-                    const weights = availableCandidates.map(c => Math.exp(c.score / temperature));
-                    const totalWeight = weights.reduce((a, b) => a + b, 0);
-                    
-                    let random = Math.random() * totalWeight;
-                    let selectedIdx = 0;
-                    
-                    for (let i = 0; i < availableCandidates.length; i++) {
-                        random -= weights[i];
-                        if (random <= 0) {
-                            selectedIdx = i;
-                            break;
-                        }
-                    }
-                    
-                    const selected = availableCandidates[selectedIdx];
-                    usedIndices.add(selected.index);
-                    selectedBatch.push(selected.rank);
-                }
-                
-                // Fallback if batch is empty
-                if (selectedBatch.length === 0) {
-                    selectedBatch.push(Math.round(mean));
-                }
-                
-                // Shuffle the batch for variety in presentation order
-                for (let i = selectedBatch.length - 1; i > 0; i--) {
-                    const j = Math.floor(Math.random() * (i + 1));
-                    [selectedBatch[i], selectedBatch[j]] = [selectedBatch[j], selectedBatch[i]];
-                }
-                
-                this.currentBatch = selectedBatch;
-                this.currentBatchIndex = 0;
-                
-            }
-
-            // Show the current word from the batch
-            showCurrentWord() {
-                if (this.currentBatchIndex < this.currentBatch.length) {
-                    this.currentWordRank = this.currentBatch[this.currentBatchIndex];
-                }
-            }
-
-            // Check if we should stop testing
-            shouldStop() {
-                const numTested = this.testedWords.size;
-                
-                if (numTested < this.minWords) return false;
-                if (numTested >= this.maxWords) return true;
-                
-                const estimate = this.getEstimate();
-                const width = estimate.upper - estimate.lower;
-                const relativeWidth = width / Math.max(estimate.mean, 1000);
-                
-                const confidenceReached = relativeWidth < this.targetConfidenceWidth;
-                
-                // If confidence reached but boundary validation not done, trigger it
-                if (confidenceReached && !this.boundaryValidationDone && !this.boundaryValidationInProgress) {
-                    return this.triggerBoundaryValidation();
-                }
-                
-                // If boundary validation is in progress, don't stop yet
-                if (this.boundaryValidationInProgress) {
-                    return false;
-                }
-                
-                return confidenceReached && this.boundaryValidationDone;
-            }
-            
-            // Trigger boundary validation to verify the estimate
-            triggerBoundaryValidation() {
-                const estimate = this.getEstimate();
-                const testedRanks = Array.from(this.testedWords.keys());
-                const minTestedRank = Math.min(...testedRanks);
-                
-                // Check if we've tested words significantly below the estimate
-                // If the lowest tested word is too close to the estimate, we need to validate
-                const validationNeeded = minTestedRank > estimate.lower * 0.7;
-                
-                if (!validationNeeded) {
-                    // Already tested words well below the estimate, no validation needed
-                    this.boundaryValidationDone = true;
-                    return true; // Can stop now
-                }
-                
-                // Need to validate - select boundary validation batch
-                this.boundaryValidationInProgress = true;
-                this.selectBoundaryValidationBatch();
-                return false; // Don't stop yet
-            }
-            
-            // Select words for boundary validation
-            // Test words at different levels below the current estimate
-            selectBoundaryValidationBatch() {
-                const estimate = this.getEstimate();
-                const mean = estimate.mean;
-                const lower = estimate.lower;
-                
-                // Test at multiple levels: 30%, 50%, 70% of the estimated lower bound
-                const validationLevels = [0.3, 0.5, 0.7, 0.85];
-                const validationBatch = [];
-                
-                for (const level of validationLevels) {
-                    const targetRank = Math.round(lower * level);
-                    // Find an untested word near this rank
-                    for (let offset = 0; offset < 500; offset += 10) {
-                        const candidates = [targetRank + offset, targetRank - offset].filter(
-                            r => r > 0 && r <= this.totalWords && !this.testedWords.has(r)
-                        );
-                        if (candidates.length > 0) {
-                            validationBatch.push(candidates[0]);
-                            break;
-                        }
-                    }
-                }
-                
-                // Also add a couple words between lower bound and mean
-                const midLevels = [0.9, 0.95];
-                for (const level of midLevels) {
-                    const targetRank = Math.round(lower + (mean - lower) * level);
-                    for (let offset = 0; offset < 200; offset += 5) {
-                        const candidates = [targetRank + offset, targetRank - offset].filter(
-                            r => r > 0 && r <= this.totalWords && !this.testedWords.has(r)
-                        );
-                        if (candidates.length > 0) {
-                            validationBatch.push(candidates[0]);
-                            break;
-                        }
-                    }
-                }
-                
-                this.currentBatch = validationBatch;
-                this.currentBatchIndex = 0;
-                this.boundaryValidationResults = [];
-            }
-            
-            // Process boundary validation results
-            processBoundaryValidationResults() {
-                const estimate = this.getEstimate();
-                const lower = estimate.lower;
-                
-                // Count how many "should know" words the user actually knows
-                let shouldKnowCount = 0;
-                let actuallyKnowCount = 0;
-                
-                for (const result of this.boundaryValidationResults) {
-                    // Words well below the estimate (< 70% of lower) should be known
-                    if (result.rank < lower * 0.8) {
-                        shouldKnowCount++;
-                        if (result.response === 'know') {
-                            actuallyKnowCount++;
-                        }
-                    }
-                }
-                
-                // If user doesn't know many words they "should" know, the estimate is too high
-                const knowRatio = shouldKnowCount > 0 ? actuallyKnowCount / shouldKnowCount : 1;
-                const estimateNeedsAdjustment = knowRatio < 0.6; // Less than 60% known
-                
-                this.boundaryValidationInProgress = false;
-                this.boundaryValidationDone = true;
-                
-                if (estimateNeedsAdjustment) {
-                    // Continue testing to refine the estimate
-                    this.boundaryValidationDone = false; // Will need to validate again
-                    return false; // Don't stop
-                }
-                
-                return true; // Can stop now
-            }
-
-            // Process user response: 'know', 'uncertain', or 'unknown'
-            respond(response) {
-                if (this.isComplete) return;
-                
-                // Record response
-                this.testedWords.set(this.currentWordRank, response);
-                this.pendingResponses.push({ rank: this.currentWordRank, response });
-                
-                // Track boundary validation results if in progress
-                if (this.boundaryValidationInProgress) {
-                    this.boundaryValidationResults.push({ rank: this.currentWordRank, response });
-                }
-                
-                // Move to next word in batch
-                this.currentBatchIndex++;
-                
-                // Check if batch is complete
-                if (this.currentBatchIndex >= this.currentBatch.length) {
-                    // Batch complete - update posterior with all responses
-                    this.updatePosteriorBatch(this.pendingResponses);
-                    this.pendingResponses = [];
-                    this.batchCount++;
-                    
-                    // If boundary validation batch just completed, process results
-                    if (this.boundaryValidationInProgress) {
-                        const canStop = this.processBoundaryValidationResults();
-                        if (canStop && this.shouldStop()) {
-                            this.completeTest();
-                            return;
-                        }
-                        // Continue with normal batch selection
-                        this.selectNextBatch();
-                    } else {
-                        // Check stopping criteria (may trigger boundary validation)
-                        const wasValidationInProgress = this.boundaryValidationInProgress;
-                        if (this.shouldStop()) {
-                            this.completeTest();
-                            return;
-                        }
-                        
-                        // If boundary validation was just triggered, don't override the batch
-                        if (this.boundaryValidationInProgress && !wasValidationInProgress) {
-                            // Boundary validation batch was just set by triggerBoundaryValidation
-                            // Don't call selectNextBatch - use the validation batch
-                        } else {
-                            // Select next batch normally
-                            this.selectNextBatch();
-                        }
-                    }
-                }
-                
-                // Show next word
-                this.showCurrentWord();
-                this.updateUI();
-            }
-
-            // Update posterior with a batch of responses (reduces noise from individual responses)
-            updatePosteriorBatch(responses) {
-                if (responses.length === 0) return;
-                
-                // Accumulate log likelihoods from all responses in the batch
-                const batchLogLikelihoods = new Array(this.numBins).fill(0);
-                
-                // Weight for uncertain responses (lower weight = less influence on posterior)
-                const uncertainWeight = 0.3;
-                
-                for (const { rank, response } of responses) {
-                    for (let i = 0; i < this.numBins; i++) {
-                        const V = this.binToVocab(i);
-                        const pKnow = this.pSayKnow(rank, V);
-                        
-                        let likelihood;
-                        let weight = 1.0;
-                        
-                        if (response === 'know') {
-                            likelihood = pKnow;
-                        } else if (response === 'unknown') {
-                            likelihood = 1 - pKnow;
-                        } else {
-                            // Uncertain: treat as weak evidence towards 50-50
-                            // Use a likelihood closer to 0.5 to reduce impact
-                            likelihood = 0.4 * pKnow + 0.3; // Maps pKnow [0,1] to [0.3, 0.7]
-                            weight = uncertainWeight;
-                        }
-                        
-                        batchLogLikelihoods[i] += weight * Math.log(Math.max(likelihood, 1e-10));
-                    }
-                }
-                
-                // Update log posterior with batch likelihoods
-                for (let i = 0; i < this.numBins; i++) {
-                    this.logPosterior[i] += batchLogLikelihoods[i];
-                }
-                
-                // Normalize (log-sum-exp trick)
-                const maxLog = Math.max(...this.logPosterior);
-                const sumExp = this.logPosterior.reduce((sum, lp) => sum + Math.exp(lp - maxLog), 0);
-                const logNorm = maxLog + Math.log(sumExp);
-                
-                for (let i = 0; i < this.numBins; i++) {
-                    this.logPosterior[i] -= logNorm;
-                }
-                
-            }
-
-            // Update the UI with current state
-            updateUI() {
-                const estimate = this.getEstimate();
-                const numTested = this.testedWords.size;
-                
-                // Words tested
-                this.elements.wordsTestedCount.textContent = numTested;
-                
-                // Batch progress
-                const batchNum = this.currentBatchIndex + 1;
-                const batchTotal = this.currentBatch.length;
-                this.elements.batchProgress.textContent = `${batchNum} / ${batchTotal}`;
-                
-                // Current estimate
-                this.elements.currentEstimate.textContent = 
-                    numTested > 0 ? Math.round(estimate.mean).toLocaleString() : '—';
-                
-                // Estimate range (lower - upper bounds)
-                this.elements.estimateRange.textContent = 
-                    numTested > 0 ? `${Math.round(estimate.lower).toLocaleString()} — ${Math.round(estimate.upper).toLocaleString()}` : '—';
-                
-                // Confidence (inverse of relative interval width)
-                const width = estimate.upper - estimate.lower;
-                const relativeWidth = width / Math.max(estimate.mean, 1000);
-                const confidence = Math.max(0, Math.min(100, (1 - relativeWidth / 0.5) * 100));
-                this.elements.confidencePercent.textContent = `${Math.round(confidence)}%`;
-                
-                // Confidence bar
-                const barLeft = (estimate.lower / this.totalWords) * 100;
-                const barWidth = ((estimate.upper - estimate.lower) / this.totalWords) * 100;
-                const markerPos = (estimate.mean / this.totalWords) * 100;
-                
-                this.elements.confidenceBar.style.left = `${barLeft}%`;
-                this.elements.confidenceBar.style.width = `${barWidth}%`;
-                this.elements.confidenceMarker.style.left = `${markerPos}%`;
-                
-                // Current word
-                const word = this.words[this.currentWordRank - 1] || '—';
-                this.elements.currentWord.textContent = word;
-                this.elements.wordRank.textContent = `排名：${this.currentWordRank.toLocaleString()} / ${this.totalWords.toLocaleString()}`;
-            }
-
-            // Complete the test and show results
-            completeTest() {
-                this.isComplete = true;
-                
-                const estimate = this.getEstimate();
-                const numTested = this.testedWords.size;
-                const responses = Array.from(this.testedWords.values());
-                const numKnown = responses.filter(v => v === 'know').length;
-                const numUncertain = responses.filter(v => v === 'uncertain').length;
-                
-                // Show results
-                this.elements.testContainer.style.display = 'none';
-                this.elements.resultsContainer.style.display = 'block';
-                
-                this.elements.resultNumber.textContent = Math.round(estimate.mean).toLocaleString();
-                this.elements.resultRange.textContent = 
-                    `95% 置信区间：${Math.round(estimate.lower).toLocaleString()} — ${Math.round(estimate.upper).toLocaleString()} 个单词`;
-                
-                this.elements.statWordsTested.textContent = numTested;
-                this.elements.statAccuracy.textContent = numUncertain > 0 
-                    ? `${numKnown} 认识 / ${numUncertain} 不确定`
-                    : `${numKnown} / ${numTested}`;
-            }
-
-            // Restart the test
-            restart() {
-                this.startTest();
-            }
         }
 
-        // Initialize the test when DOM is ready
         document.addEventListener('DOMContentLoaded', () => {
-            new VocabularyTest();
+            new VocabularyBookMatcherTest();
         });
     </script>
 </body>

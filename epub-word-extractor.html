@@ -679,6 +679,10 @@
                     <span class="stat-value" id="stat-coca-p98">-</span>
                     <span class="stat-label">COCA P98 分位</span>
                 </div>
+                <div class="stat-item" id="stat-coca-oov-share-container" style="display: none;">
+                    <span class="stat-value" id="stat-coca-oov-share">-</span>
+                    <span class="stat-label">词表外生词词例占比</span>
+                </div>
             </div>
         </div>
 
@@ -686,6 +690,7 @@
             <div class="result-header">
                 <h3>📝 提取的单词列表</h3>
                 <div class="action-buttons">
+                    <button class="btn btn-primary" id="copy-profile-btn" style="display: none;">📊 复制选书画像 JSON</button>
                     <button class="btn btn-primary" id="copy-btn">📋 复制到剪贴板</button>
                     <button class="btn btn-secondary" id="download-btn">💾 下载为 TXT</button>
                 </div>
@@ -698,6 +703,22 @@
         // 设置 PDF.js worker
         pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
+        // 与 vocab-test.html 对齐的 8 个阅读词频段（基于 COCA60000 首次出现 1-based 原始排名）
+        const BOOK_PROFILE_BANDS = [
+            { id: '1-300',       min: 1,     max: 300 },
+            { id: '301-1000',    min: 301,   max: 1000 },
+            { id: '1001-2500',   min: 1001,  max: 2500 },
+            { id: '2501-5000',   min: 2501,  max: 5000 },
+            { id: '5001-9000',   min: 5001,  max: 9000 },
+            { id: '9001-15000',  min: 9001,  max: 15000 },
+            { id: '15001-25000', min: 15001, max: 25000 },
+            { id: '25001-60022', min: 25001, max: 60022 }
+        ];
+
+        // 与 vocab-test.html 共享的中频学术/社科核心词族集合（Coxhead AWL + NAWL，覆盖 COCA 1,001–15,000）
+        const ACADEMIC_WORDS_RAW = 'abandon abandoned abandonment abstract academic academically academy access accessible accessory accommodate accompany accompanying accumulate accumulated accurate achieve acknowledge acknowledged acknowledgment acquire adapt adaptation adapter adaptive adequate adjacent adjust adjustable adjustment advocate aggregate aid albeit allocate alter alteration altered alternative ambiguous amend amendment analogy analytical analyze annual anomaly anthology anthropological anthropologist anthropology anticipate anticipated apology apparatus apparent appreciate appreciative appropriate approximate arbitrary archaeological archaeology aristocracy aristocratic aspect assemble assembled assess assessment assign assigned assignment assist assistance assisted assume assurance assure assured attach attachment attain attainment attitude attributable attribute autonomy aware behalf bias bilateral biological biology biotechnology bond brief briefing bulk bureaucracy bureaucratic capable capacity capitalism capitalist catalyst category causality cease census channel chapter chart charter chemical chronological chronology circumstance cite civil civility clarify classic classical clause coalition code cognitive coherent coincide coincidence collapse colleague colonial colonialism commence comment commentary commission commissioner commit commitment commodity communicate communicator communism comparative compatible compensate compensatory competence compilation compile complement complementary complex complexity compliance component compound comprehensive comprise computation computational compute computing conceivable conceive concentrate concentrated concept conceptual conceptualize conclude concurrent conduct conductor confer confine confirm confirmation conflict conflicting conform conformity consensus consent considerable consist constant constituent constitute constitutional constrain constraint construct constructive consult consultation consulting consume consumer contact contemporary context continuum contract contracting contractor contradict contradictory contrary contrast contrasting contribute contributing contributor controversy convene convention conversation converse convert converted convertible convince convinced convincing cooperate cooperative coordinate coordinated coordinator core corporate correlation correspond correspondence corresponding cosmology cosmopolitan credibility credit creditor criteria critique crucial currency curriculum cycle debate decline declining deduce deduction define defined defining definite definition definitive democracy demographic demonstrate demonstrator denote deny depress depressed depressing depressive deregulation derive detect detective detector determinant deviate device devote devoted dialectic dichotomy differentiate dimension diminish diminished diminishing discourse discrete discriminate discriminatory disparity displace displaced display disposable disposal dispose disposition dissertation distinct distinctive distort distorted distribute distributor diverse diversity doctrinal doctrine document documentary documentation dogma domain domestic domestically dominate draft drama duration dynamic ecological ecology economics economist ecosystem edit efficacy egalitarian element elemental elementary eliminate elite emerge emergence emerging emphasis empirical enable encompass encounter enforce enhance enhanced enormous ensure enterprise entity epistemological equate equator equilibrium equip equipment equitable equivalent erode erratic error estate ethic ethical ethically ethnic ethnically ethnicity evaluate eventual evident evolutionary evolve evolving exceed exclude exhibit exhibitor expand expanded expanding expenditure explicit exploit exploitation export exporter expose exposed exposition external extract extrapolate facilitate facilitator fascism feature federation fee feminist file finance financing finite fiscal flexible fluctuate format formative formula formulation forthcoming found foundation founder founding fragmentation framework function functional functioning fundamental fundamentalism fundamentalist furthermore futuristic gender generate generating generation generational generator geological geology geometric geopolitical globalization globe governance grade grant guarantee guaranteed guideline hegemony hence hierarchy highlight homogeneous humanities hypothesis hypothetical identical ideological ideology ignorant illustrate illustrator immigrate imperialism implement implementation implicate implicit imply impose imposing imposition incentive incidence inclination incline inclined income incoming incorporate incremental index indicator indigenous induce induction industrialization inequality inevitable infer inference inflation infrastructure inherent inhibit inhibitor initial initiate initiative injure injured input insert insight inspect inspector instance institute institutionalize instruct instructive instructor instrumental integral integrate integrated integrative integrity intelligence intense intensity intensive interact interactive interdisciplinary intermediary intermediate internal internalize interpret interpretation interpreter interpretive interval intervene intervening intervention intrinsic intrinsically invest investigate investigative investigator investing investment investor invoke isolate isolated item journal journalism journalist jurisdiction justify label labeled labor laborer layer layered lecture lecturer legislate legislative legislator legitimacy legitimate levy liberal liberalism license licensed licensing likewise linguistic link literacy locate logic logical logically magistrate mandate mandatory manipulate manipulative manual margin marginal marginalize marginally mature maturity maximize mechanism mediate mediator medium mental mentality metaphor metaphorical methodological methodology migrate migratory minimal minimize minimum ministry minor minority mobilization mobilize mode modernization modify monetary monitor monitoring monopoly morality motivation motive multilateral mutual mythology nationalism negate negative neurological neutral neutrality neutralize nevertheless nonetheless norm normal normalize normative notion notwithstanding nuclear objective objectivity obtain obvious occupy odd offset ongoing option optional orient oriental orientation orthodoxy outcome output overall overlap overseas panel panelist paradigm paradoxical paragraph parallel parameter participate participating participatory partner passive pathological pathology pedagogy perceive perceived periphery persist persistence perspective phase phenomenon philosophical philosophy physiological physiology pluralism plus polarization populace portion pose positive postcolonial potential practitioner pragmatic pragmatism precede precedence precedent preceding precise predicament predict predictable predicted predicted predictive predictor predominant preliminary presume presuppose previous primary prime principal principle prior priority privatization proceed professional professionalism prohibit proliferation promote promoter propaganda proportion proportional proposition prospect prospective protocol psychological psychology publication publish published publisher publishing purchase purchaser purchasing pursue qualitative quantitative quote radical random ratio rational rationality rationalize react reactive reactor reciprocity recover redistribution referendum refinance refine refined regime register registered regression regulate regulated regulator regulatory reinforce reject relativism relax relaxation relaxed relaxing release relevant reluctance rely repertoire republic reside residence resolve restoration restore restored restoring restrain restrict restricted restrictive retain revenue reversal reverse revise revised revolution revolutionary revolutionize rhetoric rhetorical rigid rigor rigorous route sanction scenario schedule scheduled scheduling scheme scope sector secure select selected selective sequence sequencing shift shifting simulate simulated simulator so-called sociological sociology sole somewhat sovereignty specify speculative sphere stable statistic statistical statistically status straightforward stress stressor subjectivity submit subordinate subsequent subsidy substantiate substitute successor sufficient sum summary supplement supplemental survey surveyor survival survive surviving survivor suspend suspended sustain sustainable sustained symbol symbolic symbolism symbolize synthesis systemic tape target targeted task taxonomy technical technique technological temporal temporary tense tenure terminate terminology text theme theological theology theoretical thereby thesis topic topical totalitarian trace tradition traditionally trajectory transfer transform transformation transit transmit transnational transport transportation treatise trend trigger ultimate undergo underlie undertake undertaking uniform uniformed uniformity unify unifying unique utilization utilize valid validation validity variable variance vary vehicle version via violate virtual visible vision visionary visual visualize volume voluntary welfare whereas whereby widespread';
+        const ACADEMIC_WORD_SET = new Set(ACADEMIC_WORDS_RAW.split(' '));
+
         class WordExtractor {
             constructor() {
                 this.zip = null;
@@ -708,6 +729,7 @@
                 this.extractedWords = [];
                 this.currentFileName = '';
                 this.currentBookTitle = '';
+                this.latestBookVocabProfile = null;
                 
                 // COCA 词频表
                 this.cocaMap = null;
@@ -932,6 +954,11 @@
                             alert('请上传 EPUB、PDF 或 TXT 文件');
                         }
                     }
+                });
+
+                // 复制选书画像按钮
+                document.getElementById('copy-profile-btn').addEventListener('click', () => {
+                    this.copyBookProfileToClipboard();
                 });
 
                 // 复制按钮
@@ -1884,6 +1911,68 @@
                         console.log(`(基于 ${allRanks.length} 个 COCA 词汇的所有出现，过滤了 ${nonCocaCount} 个非 COCA 词汇出现)`);
                     }
                     
+                    // 按全书原始词例出现次数（不受短词筛选影响）统计 8 个词频段占比、中频学术/通用双维占比，并单列专名实体与非实体词表外词例
+                    const totalRunningTokens = Math.max(this.extractedWords.length, 1);
+                    const bandCounts = BOOK_PROFILE_BANDS.map(() => 0);
+                    const bandAcademicCounts = BOOK_PROFILE_BANDS.map(() => 0);
+                    let runningEntityTokens = 0;
+                    let runningOovTokens = 0;
+
+                    for (const rawPair of this.extractedWords) {
+                        const lowerLemma = rawPair.lemma.toLowerCase();
+                        const rank = this.getCOCARank(lowerLemma);
+                        if (rank !== null) {
+                            for (let b = 0; b < BOOK_PROFILE_BANDS.length; b++) {
+                                if (rank >= BOOK_PROFILE_BANDS[b].min && rank <= BOOK_PROFILE_BANDS[b].max) {
+                                    bandCounts[b]++;
+                                    if (ACADEMIC_WORD_SET.has(lowerLemma)) {
+                                        bandAcademicCounts[b]++;
+                                    }
+                                    break;
+                                }
+                            }
+                        } else {
+                            let isEntToken;
+                            if (entityCache.has(lowerLemma)) {
+                                isEntToken = entityCache.get(lowerLemma);
+                            } else {
+                                isEntToken = isEntity(rawPair.original);
+                                entityCache.set(lowerLemma, isEntToken);
+                            }
+                            if (isEntToken) {
+                                runningEntityTokens++;
+                            } else {
+                                runningOovTokens++;
+                            }
+                        }
+                    }
+
+                    const midTotalCount = bandCounts[2] + bandCounts[3] + bandCounts[4] + bandCounts[5];
+                    const midAcadCount = bandAcademicCounts[2] + bandAcademicCounts[3] + bandAcademicCounts[4] + bandAcademicCounts[5];
+
+                    this.latestBookVocabProfile = {
+                        schema: 'wc-book-vocab-profile-v2',
+                        title: this.currentBookTitle || this.currentFileName || '未命名书籍',
+                        totalTokens: this.extractedWords.length,
+                        bands: BOOK_PROFILE_BANDS.map((band, idx) => ({
+                            id: band.id,
+                            min: band.min,
+                            max: band.max,
+                            count: bandCounts[idx],
+                            share: Number((bandCounts[idx] / totalRunningTokens).toFixed(6)),
+                            academicCount: bandAcademicCounts[idx],
+                            academicShare: Number((bandAcademicCounts[idx] / totalRunningTokens).toFixed(6)),
+                            generalShare: Number(((bandCounts[idx] - bandAcademicCounts[idx]) / totalRunningTokens).toFixed(6))
+                        })),
+                        midBandAcademicRatio: midTotalCount > 0 ? Number((midAcadCount / midTotalCount).toFixed(4)) : 0,
+                        entityCount: runningEntityTokens,
+                        entityShare: Number((runningEntityTokens / totalRunningTokens).toFixed(6)),
+                        oovCount: runningOovTokens,
+                        oovShare: Number((runningOovTokens / totalRunningTokens).toFixed(6)),
+                        legacyP95: p95Rank,
+                        legacyP98: p98Rank
+                    };
+
                     // 筛选：只保留 COCA 范围内的词
                     groupedWords = groupedWords.filter(item => {
                         if (item.cocaRank === null) return false;
@@ -1896,18 +1985,25 @@
                     document.getElementById('stat-coca-entity-container').style.display = 'block';
                     document.getElementById('stat-coca-p95-container').style.display = 'block';
                     document.getElementById('stat-coca-p98-container').style.display = 'block';
+                    document.getElementById('stat-coca-oov-share-container').style.display = 'block';
+                    document.getElementById('copy-profile-btn').style.display = 'inline-flex';
                     document.getElementById('stat-coca-in-range').textContent = cocaInRangeCount.toLocaleString();
                     document.getElementById('stat-coca-unknown').textContent = cocaUnknownCount.toLocaleString();
                     document.getElementById('stat-coca-entity').textContent = entityWords.length.toLocaleString();
                     document.getElementById('stat-coca-p95').textContent = p95Rank !== null ? p95Rank.toLocaleString() : '-';
                     document.getElementById('stat-coca-p98').textContent = p98Rank !== null ? p98Rank.toLocaleString() : '-';
+                    document.getElementById('stat-coca-oov-share').textContent =
+                        `${(this.latestBookVocabProfile.oovShare * 100).toFixed(2)}%`;
                 } else {
+                    this.latestBookVocabProfile = null;
                     // 隐藏 COCA 统计
                     document.getElementById('stat-coca-container').style.display = 'none';
                     document.getElementById('stat-coca-unknown-container').style.display = 'none';
                     document.getElementById('stat-coca-entity-container').style.display = 'none';
                     document.getElementById('stat-coca-p95-container').style.display = 'none';
                     document.getElementById('stat-coca-p98-container').style.display = 'none';
+                    document.getElementById('stat-coca-oov-share-container').style.display = 'none';
+                    document.getElementById('copy-profile-btn').style.display = 'none';
                 }
 
                 // 排序
@@ -2001,6 +2097,25 @@
                     
                     return line;
                 }).join('\n');
+            }
+
+            copyBookProfileToClipboard() {
+                if (!this.latestBookVocabProfile) {
+                    alert('当前尚无可用的选书画像，请先启用 COCA 词频并提取书籍。');
+                    return;
+                }
+                const jsonText = JSON.stringify(this.latestBookVocabProfile, null, 2);
+                navigator.clipboard.writeText(jsonText).then(() => {
+                    const btn = document.getElementById('copy-profile-btn');
+                    const originalText = btn.textContent;
+                    btn.textContent = '✅ 已复制画像！';
+                    setTimeout(() => {
+                        btn.textContent = originalText;
+                    }, 2000);
+                }).catch(err => {
+                    console.error('复制选书画像失败:', err);
+                    alert('复制失败，请检查浏览器剪贴板权限。');
+                });
             }
 
             copyToClipboard() {
