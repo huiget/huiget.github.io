@@ -1,12 +1,397 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>huiget 工具箱</title>
+    <style>
+        :root {
+            --bg-top: #e8f1ff;
+            --bg-mid: #f7f9fc;
+            --bg-bottom: #ffffff;
+            --surface: #ffffff;
+            --surface-border: #e5ebf3;
+            --text-primary: #1f2d3d;
+            --text-secondary: #5c6f82;
+            --text-muted: #8492a6;
+            --accent: #2563eb;
+            --accent-soft: #eff6ff;
+            --accent-border: #bfdbfe;
+            --shadow-sm: 0 2px 10px rgba(31, 45, 61, 0.05);
+            --shadow-md: 0 10px 28px rgba(37, 99, 235, 0.10);
+            --radius-lg: 16px;
+            --radius-md: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            color: var(--text-primary);
+            background: radial-gradient(circle at top, var(--bg-top) 0%, var(--bg-mid) 45%, var(--bg-bottom) 100%);
+            min-height: 100vh;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 56px 24px 80px;
+        }
+
+        header {
+            margin-bottom: 44px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            color: var(--accent);
+            background: var(--accent-soft);
+            border: 1px solid var(--accent-border);
+            border-radius: 999px;
+            padding: 4px 12px;
+            margin-bottom: 14px;
+        }
+
+        h1 {
+            font-size: 2.1rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 10px;
+        }
+
+        .lead {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            max-width: 660px;
+        }
+
+        section {
+            margin-bottom: 40px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        h2 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .section-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            background: var(--surface);
+            border: 1px solid var(--surface-border);
+            border-radius: var(--radius-lg);
+            padding: 22px 24px;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--accent-border);
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .card-title {
+            font-size: 1.08rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .badge {
+            flex-shrink: 0;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--accent);
+            background: var(--accent-soft);
+            padding: 2px 9px;
+            border-radius: 999px;
+        }
+
+        .card-desc {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            margin-bottom: 14px;
+            flex: 1;
+        }
+
+        .card-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+
+        .card-arrow {
+            color: var(--accent);
+            font-family: inherit;
+            font-weight: 600;
+        }
+
+        .resource-list {
+            background: var(--surface);
+            border: 1px solid var(--surface-border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .resource-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--surface-border);
+        }
+
+        .resource-item:last-child {
+            border-bottom: none;
+        }
+
+        .resource-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .resource-sub {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .resource-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .chip-link {
+            font-size: 0.82rem;
+            color: var(--accent);
+            background: var(--accent-soft);
+            border: 1px solid var(--accent-border);
+            border-radius: 8px;
+            padding: 4px 10px;
+            text-decoration: none;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+
+        .chip-link:hover {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        footer {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--surface-border);
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        @media (max-width: 720px) {
+            .container {
+                padding: 36px 16px 56px;
+            }
+
+            h1 {
+                font-size: 1.7rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .resource-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
 <body>
-<h1>GRAMMAR PATTERNS 1: VERBS</h1>
-<ul>
-  <li><a href="http://arts-ccr-002.bham.ac.uk/ccr/patgram/"> Original table of contents </a></li>
-  <li><a href="vpch1.html">Chapter 1: Simple Patterns</a></li>
-</ul>
-  
-  
+    <main class="container">
+        <header>
+            <span class="eyebrow">huiget.github.io</span>
+            <h1>英文阅读与词汇工具</h1>
+            <p class="lead">基于 COCA 词频数据的英文选书、词汇测试、电子书阅读与文本分析工具集合。</p>
+        </header>
+
+        <section>
+            <div class="section-header">
+                <h2>核心工具</h2>
+                <span class="section-desc">测试词汇画像、匹配书单与沉浸阅读的完整闭环</span>
+            </div>
+            <div class="grid">
+                <a class="card" href="stats.html">
+                    <div class="card-top">
+                        <span class="card-title">英文甜区</span>
+                        <span class="badge">选书推荐</span>
+                    </div>
+                    <p class="card-desc">内置词汇量测试与书单库，按个人词频画像筛选 90%–98% 词汇覆盖率的英文原版书。</p>
+                    <div class="card-meta">
+                        <span>stats.html</span>
+                        <span class="card-arrow">进入 →</span>
+                    </div>
+                </a>
+
+                <a class="card" href="vocab-test.html">
+                    <div class="card-top">
+                        <span class="card-title">选书词汇匹配测试</span>
+                        <span class="badge">词汇画像</span>
+                    </div>
+                    <p class="card-desc">基于 COCA 首次出现标尺、弱单调平滑与词义抽检，支持导入书籍画像进行学术/文学双维排序。</p>
+                    <div class="card-meta">
+                        <span>vocab-test.html</span>
+                        <span class="card-arrow">进入 →</span>
+                    </div>
+                </a>
+
+                <a class="card" href="epub-reader.html">
+                    <div class="card-top">
+                        <span class="card-title">电子书阅读器</span>
+                        <span class="badge">沉浸阅读</span>
+                    </div>
+                    <p class="card-desc">支持 EPUB、PDF 与 TXT，提供词频生词标注、离线查词、本地 WebLLM 上下文翻译与阅读画像校准。</p>
+                    <div class="card-meta">
+                        <span>epub-reader.html</span>
+                        <span class="card-arrow">进入 →</span>
+                    </div>
+                </a>
+
+                <a class="card" href="epub-word-extractor.html">
+                    <div class="card-top">
+                        <span class="card-title">单词提取器</span>
+                        <span class="badge">书籍分析</span>
+                    </div>
+                    <p class="card-desc">解析 EPUB、PDF 或 TXT 中的英文词频分布，提取生词并导出书籍难度画像 JSON。</p>
+                    <div class="card-meta">
+                        <span>epub-word-extractor.html</span>
+                        <span class="card-arrow">进入 →</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-header">
+                <h2>辅助工具</h2>
+                <span class="section-desc">分频段测试与字数统计</span>
+            </div>
+            <div class="grid">
+                <a class="card" href="vocab-bin-test.html">
+                    <div class="card-top">
+                        <span class="card-title">分频段词汇测试</span>
+                        <span class="badge">贝叶斯估计</span>
+                    </div>
+                    <p class="card-desc">基于 COCA 词频与 Beta-Binomial 模型，分频段独立估计各区间单词的认识概率。</p>
+                    <div class="card-meta">
+                        <span>vocab-bin-test.html</span>
+                        <span class="card-arrow">进入 →</span>
+                    </div>
+                </a>
+
+                <a class="card" href="word%20count.html">
+                    <div class="card-top">
+                        <span class="card-title">PDF / EPUB 单词统计</span>
+                        <span class="badge">字数统计</span>
+                    </div>
+                    <p class="card-desc">上传本地 PDF 或 EPUB 文件，在浏览器中快速统计全书单词总数。</p>
+                    <div class="card-meta">
+                        <span>word count.html</span>
+                        <span class="card-arrow">进入 →</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-header">
+                <h2>阅读与学习资料</h2>
+                <span class="section-desc">仓库中的其他文档页面</span>
+            </div>
+            <div class="resource-list">
+                <div class="resource-item">
+                    <div>
+                        <div class="resource-title">给大一学生的 Galois 理论（修订版问题序列）</div>
+                        <div class="resource-sub">共四讲：预备、群与域、对应、可解性</div>
+                    </div>
+                    <div class="resource-links">
+                        <a class="chip-link" href="galois-for-freshmen.html">I 预备</a>
+                        <a class="chip-link" href="galois-for-freshmen-2.html">II 群与域</a>
+                        <a class="chip-link" href="galois-for-freshmen-3.html">III 对应</a>
+                        <a class="chip-link" href="galois-for-freshmen-4.html">IV 可解性</a>
+                    </div>
+                </div>
+
+                <div class="resource-item">
+                    <div>
+                        <div class="resource-title">Grammar Patterns 1: Verbs</div>
+                        <div class="resource-sub">原首页收录的动词句型章节</div>
+                    </div>
+                    <div class="resource-links">
+                        <a class="chip-link" href="vpch1.html">Chapter 1: Simple Patterns</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <span>所有工具均在浏览器本地运行</span>
+            <span>huiget.github.io</span>
+        </footer>
+    </main>
 </body>
 </html>
